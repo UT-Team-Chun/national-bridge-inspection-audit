@@ -2317,8 +2317,9 @@ def analyse_national_office_cross_year_persistence(
             reg_ipw_std.append(ipw_s / wa_n if wa_n else 0.0)
 
         off_tw_pool, off_tw24_pool, off_nv_pool, off_ipw_pool, off_loo_pool = [], [], [], [], []
-        off_tw_std, off_nv_std, off_ipw_std, off_loo_std = [], [], [], []
-        tot25_arr, wor25_arr, pair25_arr = [], [], []
+        off_tw_std, off_nv_std, off_ipw_std, off_reg_std, off_loo_std = [], [], [], [], []
+        complete_g_mask = []
+        tot25_arr, wor25_arr, pair25_arr, wor_pair25_arr, chg_pair25_arr = [], [], [], [], []
         hk_same25 = []
         for o in elig:
             rg = str(o["region"])
@@ -2335,9 +2336,12 @@ def analyse_national_office_cross_year_persistence(
             w25_n = sum(d25.get("worse", {}).get(g, {}).get("damages", 0) for g in ("b", "c", "d"))
             p25 = sum(d25.get(ch, {}).get(g, {}).get(field, 0) for ch in ("worse", "same", "better") for g in ("b", "c", "d"))
             wp25 = sum(d25.get("worse", {}).get(g, {}).get(field, 0) for g in ("b", "c", "d"))
+            bp25 = sum(d25.get("better", {}).get(g, {}).get(field, 0) for g in ("b", "c", "d"))
             tot25_arr.append(t25)
             wor25_arr.append(w25_n)
             pair25_arr.append(p25)
+            wor_pair25_arr.append(wp25)
+            chg_pair25_arr.append(wp25 + bp25)
             off_tw_pool.append(w25_n / t25 if t25 else 0.0)
             off_tw24_pool.append(w24_n / t24 if t24 else 0.0)
             off_nv_pool.append(wp25 / p25 if p25 else 0.0)
@@ -2364,8 +2368,22 @@ def analyse_national_office_cross_year_persistence(
             off_ipw_pool.append(es_op["worse"] / sum(es_op.values()) if sum(es_op.values()) > 0 else 0.0)
             off_loo_pool.append(es_lp["worse"] / sum(es_lp.values()) if sum(es_lp.values()) > 0 else 0.0)
 
-            tw_s = nv_s = o_s = l_s = 0.0
+            ro_elig = [x for x in elig if str(x["region"]) == rg]
+            rm_reg_g = {
+                ch: (
+                    sum(x["fy2024"]["all"].get(ch, {}).get(g, {}).get(field, 0) for x in ro_elig for g in ("b", "c", "d"))
+                    + 0.5
+                )
+                / (
+                    sum(x["fy2024"]["all"].get(ch, {}).get(g, {}).get("damages", 0) for x in ro_elig for g in ("b", "c", "d"))
+                    + 1.0
+                )
+                for ch in ("worse", "same", "better")
+            }
+
+            tw_s = nv_s = o_s = r_s = l_s = 0.0
             wa_t = wa_n = 0.0
+            n_g_paired = 0
             for g in ("b", "c", "d"):
                 n25g = sum(d25.get(ch, {}).get(g, {}).get("damages", 0) for ch in ("worse", "same", "better"))
                 p25g = sum(d25.get(ch, {}).get(g, {}).get(field, 0) for ch in ("worse", "same", "better"))
@@ -2375,11 +2393,15 @@ def analyse_national_office_cross_year_persistence(
                 if p25g > 0:
                     nv_s += w24[g] * (d25.get("worse", {}).get(g, {}).get(field, 0) / p25g)
                     wa_n += w24[g]
-                es_og, es_lg = {}, {}
+                    n_g_paired += 1
+                es_og, es_rg, es_lg = {}, {}, {}
                 for ch in ("worse", "same", "better"):
                     rc = d24.get(ch, {}).get(g, {}).get(field, 0)
                     rd = d24.get(ch, {}).get(g, {}).get("damages", 0)
                     pr_o = (rc + 10.0 * nat_m24_g[g][ch]) / (rd + 10.0)
+                    reg_full_c = sum(x["fy2024"]["all"].get(ch, {}).get(g, {}).get(field, 0) for x in ro_elig)
+                    reg_full_d = sum(x["fy2024"]["all"].get(ch, {}).get(g, {}).get("damages", 0) for x in ro_elig)
+                    pr_r = (reg_full_c + 10.0 * rm_reg_g[ch]) / (reg_full_d + 10.0)
                     reg_c = sum(
                         x.get("fy2024", {}).get("all", {}).get(ch, {}).get(g, {}).get(field, 0)
                         for x in offices if str(x["region"]) == rg and x["office_id"] != o["office_id"]
@@ -2391,19 +2413,40 @@ def analyse_national_office_cross_year_persistence(
                     pr_l = (reg_c + 10.0 * nat_m24_g[g][ch]) / (reg_d + 10.0)
                     pc = d25.get(ch, {}).get(g, {}).get(field, 0)
                     es_og[ch] = pc / max(pr_o, 1e-4)
+                    es_rg[ch] = pc / max(pr_r, 1e-4)
                     es_lg[ch] = pc / max(pr_l, 1e-4)
                 if sum(es_og.values()) > 0:
                     o_s += w24[g] * (es_og["worse"] / sum(es_og.values()))
+                if sum(es_rg.values()) > 0:
+                    r_s += w24[g] * (es_rg["worse"] / sum(es_rg.values()))
                 if sum(es_lg.values()) > 0:
                     l_s += w24[g] * (es_lg["worse"] / sum(es_lg.values()))
+            complete_g_mask.append(n_g_paired == 3)
             off_tw_std.append(tw_s / wa_t if wa_t else 0.0)
             off_nv_std.append(nv_s / wa_n if wa_n else 0.0)
             off_ipw_std.append(o_s / wa_n if wa_n else 0.0)
+            off_reg_std.append(r_s / wa_n if wa_n else 0.0)
             off_loo_std.append(l_s / wa_n if wa_n else 0.0)
 
         def _topk_match(truth: Sequence[float], pred: Sequence[float], k: int) -> int:
             k_eff = min(k, len(truth))
             return len(set(np.argsort(truth)[-k_eff:]) & set(np.argsort(pred)[-k_eff:]))
+
+        def _waterfill_equal_quotas(caps: np.ndarray, total_budget: int) -> np.ndarray:
+            alloc = np.zeros_like(caps)
+            target = min(int(total_budget), int(caps.sum()))
+            while int(alloc.sum()) < target:
+                open_idx = np.flatnonzero(alloc < caps)
+                if len(open_idx) == 0:
+                    break
+                rem_b = target - int(alloc.sum())
+                q, r = divmod(rem_b, len(open_idx))
+                if q == 0:
+                    alloc[open_idx[:r]] += 1
+                    break
+                step = np.minimum(caps[open_idx] - alloc[open_idx], q)
+                alloc[open_idx] += step
+            return alloc
 
         k10 = max(1, int(round(0.10 * n_off)))
         k20 = max(1, int(round(0.20 * n_off)))
@@ -2414,12 +2457,13 @@ def analyse_national_office_cross_year_persistence(
         tot_np = np.asarray(tot25_arr, dtype=np.int64)
         wor_np = np.asarray(wor25_arr, dtype=np.int64)
         pair_np = np.asarray(pair25_arr, dtype=np.int64)
+        wor_pair_np = np.asarray(wor_pair25_arr, dtype=np.int64)
+        chg_pair_np = np.asarray(chg_pair25_arr, dtype=np.int64)
         tw_np = np.asarray(off_tw_pool, dtype=np.float64)
 
-        eq_np = np.full(n_off, int(pair_np.sum()) // n_off, dtype=np.int64)
-        rem = int(pair_np.sum()) - int(eq_np.sum())
-        eq_np[:rem] += 1
-        eq_np = np.minimum(eq_np, tot_np)
+        eq_np = _waterfill_equal_quotas(tot_np, int(pair_np.sum()))
+        audit_budget = max(int(pair_np.sum() - chg_pair_np.sum()), n_off)
+        audit_np = _waterfill_equal_quotas(tot_np, audit_budget)
 
         r_true = rankdata(tw_np)
         r_true_c = r_true - r_true.mean()
@@ -2427,10 +2471,11 @@ def analyse_national_office_cross_year_persistence(
         top10_set = set(np.argsort(tw_np)[-k10:])
         top20_set = set(np.argsort(tw_np)[-k20:])
 
-        def _run_policy_sim(counts_np: np.ndarray) -> dict[str, Any]:
-            draws = rng.hypergeometric(
+        def _run_policy_sim(counts_np: np.ndarray, keep_existing_changed: bool = False) -> dict[str, Any]:
+            w_drawn = rng.hypergeometric(
                 wor_np[None, :], (tot_np - wor_np)[None, :], counts_np[None, :], size=(n_sim, n_off)
-            ) / np.maximum(counts_np[None, :], 1)
+            )
+            draws = w_drawn / np.maximum(counts_np[None, :], 1)
             r_d = rankdata(draws, axis=1)
             r_dc = r_d - r_d.mean(axis=1, keepdims=True)
             r_dn = np.sqrt(np.sum(r_dc ** 2, axis=1))
@@ -2438,26 +2483,45 @@ def analyse_national_office_cross_year_persistence(
             rhos = np.zeros(n_sim, dtype=np.float64)
             rhos[valid] = (r_dc[valid] @ r_true_c) / (r_dn[valid] * r_true_n)
             maes = 100.0 * np.mean(np.abs(draws - tw_np[None, :]), axis=1)
-            ord_idx = np.argsort(draws, axis=1)
+            # Symmetric random tie-breaking for top-k selection when small offices hit ties (e.g., 0 worsenings)
+            jitter = rng.uniform(-1e-12, 1e-12, size=draws.shape)
+            ord_idx = np.argsort(draws + jitter, axis=1)
             t10 = [len(top10_set & set(row[-k10:])) for row in ord_idx]
             t20 = [len(top20_set & set(row[-k20:])) for row in ord_idx]
+            if keep_existing_changed:
+                # Track 1 retains all wor_pair_np paired worsened defects; Track 2 adds newly sampled unpaired worsened defects
+                unpaired_wor = np.maximum(wor_np - wor_pair_np, 0)
+                # Expected new worsened pairs = w_drawn * (unpaired_wor / max(wor_np, 1))
+                w_frac = np.where(wor_np > 0, unpaired_wor / np.maximum(wor_np, 1), 0.0)
+                retained_wor = float(wor_pair_np.sum() + np.mean(np.sum(w_drawn * w_frac[None, :], axis=1)))
+                total_used = int(chg_pair_np.sum() + counts_np.sum())
+            else:
+                retained_wor = float(np.mean(np.sum(w_drawn, axis=1)))
+                total_used = int(counts_np.sum())
             return {
+                "photo_pairs_allocated": total_used,
+                "audit_photo_pairs": int(counts_np.sum()),
                 "mean_spearman": round(float(np.mean(rhos)), 4),
                 "q95_spearman": [round(float(np.quantile(rhos, 0.025)), 4), round(float(np.quantile(rhos, 0.975)), 4)],
                 "mean_mae_pt": round(float(np.mean(maes)), 2),
                 f"mean_top{k10}_match": round(float(np.mean(t10)), 2),
                 f"mean_top{k20}_match": round(float(np.mean(t20)), 2),
+                "mean_retained_worsened_pairs": round(retained_wor, 1),
             }
 
         hk_low = [x for x in hk_same25 if x < 0.10]
         hk_high = [x for x in hk_same25 if x > 0.50]
+        cg_idx = [i for i, ok in enumerate(complete_g_mask) if ok]
 
         return {
             "unified_cohort_region_vs_office": {
                 "offices": n_off,
+                "offices_with_all_three_grades_paired": len(cg_idx),
                 "regions": len(regs),
                 "fy2025_damages_bcd": int(sum(tot25_arr)),
                 "fy2025_paired_bcd": int(sum(pair25_arr)),
+                "fy2025_paired_worsened_bcd": int(sum(wor_pair25_arr)),
+                "fy2025_paired_changed_bcd": int(sum(chg_pair25_arr)),
                 "region_level_grade_standardized": {
                     "photo_only_spearman": _safe_corr(spearmanr, reg_tw_std, reg_nv_std)[0],
                     "regional_ipw_spearman": _safe_corr(spearmanr, reg_tw_std, reg_ipw_std)[0],
@@ -2470,9 +2534,15 @@ def analyse_national_office_cross_year_persistence(
                 },
                 "office_level_grade_standardized": {
                     "photo_only_spearman": _safe_corr(spearmanr, off_tw_std, off_nv_std)[0],
+                    "regional_ipw_identical_weights_spearman": _safe_corr(spearmanr, off_tw_std, off_reg_std)[0],
+                    "regional_ipw_complete_grades_spearman": (
+                        _safe_corr(spearmanr, [off_tw_std[i] for i in cg_idx], [off_reg_std[i] for i in cg_idx])[0]
+                        if len(cg_idx) >= 6 else None
+                    ),
                     "office_ipw_spearman": _safe_corr(spearmanr, off_tw_std, off_ipw_std)[0],
                     "loo_regional_ipw_spearman": _safe_corr(spearmanr, off_tw_std, off_loo_std)[0],
                     f"top{k10}_match_photo_only": _topk_match(off_tw_std, off_nv_std, k10),
+                    f"top{k10}_match_regional_ipw_identical_weights": _topk_match(off_tw_std, off_reg_std, k10),
                     f"top{k10}_match_office_ipw": _topk_match(off_tw_std, off_ipw_std, k10),
                     f"top{k10}_match_loo_regional_ipw": _topk_match(off_tw_std, off_loo_std, k10),
                 },
@@ -2499,11 +2569,14 @@ def analyse_national_office_cross_year_persistence(
             },
             "equal_budget_random_sampling_simulation": {
                 "total_photo_pairs_budget": int(pair_np.sum()),
+                "current_retained_worsened_pairs": int(wor_pair_np.sum()),
+                "current_retained_changed_pairs": int(chg_pair_np.sum()),
                 "simulations": n_sim,
                 "top_decile_k": k10,
                 "top_quintile_k": k20,
-                "preserve_office_photo_counts_random": _run_policy_sim(pair_np),
-                "equalize_office_photo_counts_random": _run_policy_sim(eq_np),
+                "preserve_office_photo_counts_random": _run_policy_sim(pair_np, False),
+                "equalize_office_photo_counts_random": _run_policy_sim(eq_np, False),
+                "keep_changed_plus_equal_random_audit": _run_policy_sim(audit_np, True),
             },
         }
 

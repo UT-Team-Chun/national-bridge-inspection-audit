@@ -145,8 +145,8 @@ def main() -> None:
     lines.append(
         f"Unified 71-office scale \\& random budget (${sim['total_photo_pairs_budget']:,}$ pairs)".replace(",", "{,}")
         + f" & Grade-std.\\ 9-reg.\\ {uni['region_level_grade_standardized']['photo_only_spearman']:.3f} $\\to$ {uni['region_level_grade_standardized']['regional_ipw_spearman']:.3f} (3/3 top-3)"
-        + f" & Grade-std.\\ 71-off.\\ {uni['office_level_grade_standardized']['photo_only_spearman']:.3f} $\\to$ {uni['office_level_grade_standardized']['loo_regional_ipw_spearman']:.3f} (0--2/7 top-7)"
-        + f" & Random: office-ct.\\ {sim['preserve_office_photo_counts_random']['mean_spearman']:.3f} ({sim['preserve_office_photo_counts_random']['mean_top7_match']:.1f}/7), eq.\\ {sim['equalize_office_photo_counts_random']['mean_spearman']:.3f} ({sim['equalize_office_photo_counts_random']['mean_top7_match']:.1f}/7) \\\\"
+        + f" & Grade-std.\\ 71-off.\\ {uni['office_level_grade_standardized']['photo_only_spearman']:.3f} $\\to$ {uni['office_level_grade_standardized']['regional_ipw_identical_weights_spearman']:.3f} (0--2/7 top-7)"
+        + f" & Rand.\\ {sim['preserve_office_photo_counts_random']['mean_spearman']:.3f}/{sim['equalize_office_photo_counts_random']['mean_spearman']:.3f}; chg.+audit {sim['keep_changed_plus_equal_random_audit']['mean_spearman']:.3f} ({sim['keep_changed_plus_equal_random_audit']['mean_top7_match']:.1f}/7) \\\\"
     )
 
     lines += [

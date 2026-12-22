@@ -3903,9 +3903,12 @@
       "unified_scale_and_sampling_policy": {
         "unified_cohort_region_vs_office": {
           "offices": 71,
+          "offices_with_all_three_grades_paired": 67,
           "regions": 9,
           "fy2025_damages_bcd": 83405,
           "fy2025_paired_bcd": 14382,
+          "fy2025_paired_worsened_bcd": 1850,
+          "fy2025_paired_changed_bcd": 2828,
           "region_level_grade_standardized": {
             "photo_only_spearman": 0.0167,
             "regional_ipw_spearman": 0.85,
@@ -3918,9 +3921,12 @@
           },
           "office_level_grade_standardized": {
             "photo_only_spearman": 0.3708,
+            "regional_ipw_identical_weights_spearman": 0.4853,
+            "regional_ipw_complete_grades_spearman": 0.4883,
             "office_ipw_spearman": 0.4659,
             "loo_regional_ipw_spearman": 0.467,
             "top7_match_photo_only": 1,
+            "top7_match_regional_ipw_identical_weights": 1,
             "top7_match_office_ipw": 2,
             "top7_match_loo_regional_ipw": 0
           },
@@ -3953,10 +3959,14 @@
         },
         "equal_budget_random_sampling_simulation": {
           "total_photo_pairs_budget": 14382,
+          "current_retained_worsened_pairs": 1850,
+          "current_retained_changed_pairs": 2828,
           "simulations": 10000,
           "top_decile_k": 7,
           "top_quintile_k": 14,
           "preserve_office_photo_counts_random": {
+            "photo_pairs_allocated": 14382,
+            "audit_photo_pairs": 14382,
             "mean_spearman": 0.7618,
             "q95_spearman": [
               0.6369,
@@ -3964,17 +3974,34 @@
             ],
             "mean_mae_pt": 2.25,
             "mean_top7_match": 4.38,
-            "mean_top14_match": 9.76
+            "mean_top14_match": 9.76,
+            "mean_retained_worsened_pairs": 1065.8
           },
           "equalize_office_photo_counts_random": {
-            "mean_spearman": 0.9459,
+            "photo_pairs_allocated": 14382,
+            "audit_photo_pairs": 14382,
+            "mean_spearman": 0.949,
             "q95_spearman": [
-              0.9197,
-              0.9661
+              0.9241,
+              0.9684
             ],
-            "mean_mae_pt": 0.87,
-            "mean_top7_match": 5.94,
-            "mean_top14_match": 11.96
+            "mean_mae_pt": 0.83,
+            "mean_top7_match": 5.99,
+            "mean_top14_match": 12.05,
+            "mean_retained_worsened_pairs": 872.7
+          },
+          "keep_changed_plus_equal_random_audit": {
+            "photo_pairs_allocated": 14382,
+            "audit_photo_pairs": 11554,
+            "mean_spearman": 0.9321,
+            "q95_spearman": [
+              0.9007,
+              0.9568
+            ],
+            "mean_mae_pt": 1.01,
+            "mean_top7_match": 5.83,
+            "mean_top14_match": 11.66,
+            "mean_retained_worsened_pairs": 2290.8
           }
         }
       }

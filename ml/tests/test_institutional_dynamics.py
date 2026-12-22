@@ -159,9 +159,16 @@ def test_national_office_cross_year_persistence() -> None:
     assert "fy2025_office_rank_within_region_perm_p_fy24_office_ipw" in res
     pol = out_all["unified_scale_and_sampling_policy"]
     assert pol["unified_cohort_region_vs_office"]["offices"] == 12
+    sim_block = pol["equal_budget_random_sampling_simulation"]
+    assert sim_block["equalize_office_photo_counts_random"]["photo_pairs_allocated"] == sim_block["total_photo_pairs_budget"]
+    assert sim_block["keep_changed_plus_equal_random_audit"]["photo_pairs_allocated"] == sim_block["total_photo_pairs_budget"]
     assert (
-        pol["equal_budget_random_sampling_simulation"]["equalize_office_photo_counts_random"]["mean_spearman"]
-        >= pol["equal_budget_random_sampling_simulation"]["preserve_office_photo_counts_random"]["mean_spearman"]
+        sim_block["keep_changed_plus_equal_random_audit"]["mean_retained_worsened_pairs"]
+        >= sim_block["current_retained_worsened_pairs"]
+    )
+    assert (
+        sim_block["equalize_office_photo_counts_random"]["mean_spearman"]
+        >= sim_block["preserve_office_photo_counts_random"]["mean_spearman"]
     )
 
 
