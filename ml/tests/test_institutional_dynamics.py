@@ -14,6 +14,7 @@ from cgm_ml.eval.institutional_dynamics import (
     analyse_national_office_cross_year_persistence,
     markov_from_counts,
     parse_chalk_widths_mm,
+    standardized_markov_tertile_years,
     transition_counts_matrix,
 )
 
@@ -162,3 +163,20 @@ def test_national_office_cross_year_persistence() -> None:
         pol["equal_budget_random_sampling_simulation"]["equalize_office_photo_counts_random"]["mean_spearman"]
         >= pol["equal_budget_random_sampling_simulation"]["preserve_office_photo_counts_random"]["mean_spearman"]
     )
+
+
+def test_standardized_markov_tertile_years_removes_confounder() -> None:
+    # Pure regional confounder: region 1 has slower progression AND mostly high-regime offices,
+    # while within each region high_regime=0 and high_regime=1 have identical transition probabilities.
+    g0, dst, h, reg = [], [], [], []
+    for r_val, stay_n, step_n, hi_rep, lo_rep in [(0, 30, 10, 1, 4), (1, 38, 2, 4, 1)]:
+        for h_val, reps in ((0, lo_rep), (1, hi_rep)):
+            for _ in range(reps):
+                g0.extend(["b"] * (stay_n + step_n) + ["c"] * (stay_n + step_n))
+                dst.extend(["b"] * stay_n + ["c"] * step_n + ["c"] * stay_n + ["de"] * step_n)
+                h.extend([h_val] * (2 * (stay_n + step_n)))
+                reg.extend([[float(r_val)]] * (2 * (stay_n + step_n)))
+    unadj = standardized_markov_tertile_years(g0, dst, h, np.empty((len(g0), 0)), l2=0.01)
+    adj = standardized_markov_tertile_years(g0, dst, h, np.asarray(reg), l2=0.01)
+    assert unadj["ratio_high_over_low"] > 1.8
+    assert abs(adj["ratio_high_over_low"] - 1.0) < 0.08

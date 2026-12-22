@@ -990,6 +990,85 @@ def markov_sojourn_years(
     return markov_from_counts(counts, transient_states, cycle_years, sticky_pi)
 
 
+def standardized_markov_tertile_years(
+    initial_grades: Sequence[str],
+    dest_states: Sequence[str],
+    high_regime: Sequence[int],
+    covariates: np.ndarray,
+    l2: float = 1.0,
+    cycle_years: float = 5.0,
+    row_weights: np.ndarray | None = None,
+) -> dict[str, Any]:
+    """Covariate-standardized (G-computation) two-state Markov mean years from 'b' to 'de'
+    comparing low- vs high-carry-over office regimes via L2-regularized multinomial/logistic models."""
+    from scipy.optimize import minimize
+    from scipy.special import logsumexp
+
+    def _fit_mn(X: np.ndarray, y: np.ndarray, n_cls: int, w: np.ndarray | None) -> np.ndarray:
+        n, d = X.shape
+        Xb = np.hstack([X, np.ones((n, 1))])
+        k1 = n_cls - 1
+        wr = np.ones(n, dtype=np.float64) if w is None else w.astype(np.float64)
+
+        def loss_grad(wf: np.ndarray) -> tuple[float, np.ndarray]:
+            W = wf.reshape(d + 1, k1)
+            lg = np.hstack([Xb @ W, np.zeros((n, 1))])
+            lse = logsumexp(lg, axis=1, keepdims=True)
+            pr = np.exp(lg - lse)
+            nll = -np.sum(wr * (lg[np.arange(n), y] - lse[:, 0])) + 0.5 * l2 * np.sum(W[:-1] ** 2)
+            yoh = np.zeros((n, n_cls))
+            yoh[np.arange(n), y] = 1.0
+            G = Xb.T @ (wr[:, None] * (pr[:, :k1] - yoh[:, :k1]))
+            G[:-1] += l2 * W[:-1]
+            return float(nll), G.ravel()
+
+        return minimize(loss_grad, np.zeros((d + 1) * k1), jac=True, method="L-BFGS-B").x.reshape(d + 1, k1)
+
+    def _pred_mn(X: np.ndarray, W: np.ndarray) -> np.ndarray:
+        Xb = np.hstack([X, np.ones((X.shape[0], 1))])
+        lg = np.hstack([Xb @ W, np.zeros((X.shape[0], 1))])
+        lg -= logsumexp(lg, axis=1, keepdims=True)
+        return np.exp(lg)
+
+    models_p = {0: np.zeros((2, 3)), 1: np.zeros((2, 3))}
+    for g0_state in ("b", "c"):
+        idxs = [i for i, g in enumerate(initial_grades) if g == g0_state]
+        w_sub = None if row_weights is None else row_weights[idxs]
+        X_cov = covariates[idxs].astype(np.float64)
+        if X_cov.shape[1] > 0:
+            sd = np.std(X_cov, axis=0)
+            sd[sd == 0] = 1.0
+            X_cov = (X_cov - np.mean(X_cov, axis=0)) / sd
+        H = np.array([[float(high_regime[i])] for i in idxs], dtype=np.float64)
+        X = np.hstack([H, X_cov]) if X_cov.shape[1] > 0 else H
+        if g0_state == "b":
+            ym = {"b": 0, "c": 1, "de": 2}
+            y = np.array([ym[dest_states[i]] for i in idxs], dtype=np.int64)
+            W = _fit_mn(X, y, 3, w_sub)
+            for hv in (0, 1):
+                Xh = X.copy()
+                Xh[:, 0] = float(hv)
+                models_p[hv][0, :] = np.average(_pred_mn(Xh, W), axis=0, weights=w_sub)
+        else:
+            ym = {"c": 0, "de": 1}
+            y = np.array([ym[dest_states[i]] for i in idxs], dtype=np.int64)
+            W = _fit_mn(X, y, 2, w_sub)
+            for hv in (0, 1):
+                Xh = X.copy()
+                Xh[:, 0] = float(hv)
+                pr = np.average(_pred_mn(Xh, W), axis=0, weights=w_sub)
+                models_p[hv][1, 1] = pr[0]
+                models_p[hv][1, 2] = pr[1]
+
+    out = {}
+    for hv, lbl in ((0, "low_carryover"), (1, "high_carryover")):
+        qm = np.clip(models_p[hv][:, :2], 0.0, 0.995)
+        out[lbl] = round(float(np.linalg.inv(np.eye(2) - qm).sum(axis=1)[0] * cycle_years), 2)
+    out["diff_years"] = round(out["high_carryover"] - out["low_carryover"], 2)
+    out["ratio_high_over_low"] = round(out["high_carryover"] / max(out["low_carryover"], 1e-6), 3)
+    return out
+
+
 def bootstrap_markov_distortion(
     bridge_transitions: Mapping[str, Sequence[tuple[str, str]]],
     transient_states: Sequence[str],

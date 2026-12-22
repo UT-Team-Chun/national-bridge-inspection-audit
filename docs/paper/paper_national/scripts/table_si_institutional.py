@@ -35,16 +35,15 @@ def main() -> None:
         r"\singlespacing",
         r"\centering",
         r"\caption{\textbf{Field-chalk forensics, counterfactual interventions, within-office lot structure and Markov sensitivity.}",
-        r"Post-test mechanistic, descriptive and sensitivity analyses.",
-        r"\textbf{a}, Concrete-cracking longitudinal AUROCs (fine-tuned rater; 95\% site-unit intervals) across all pairs, zero-chalk-cue pairs ($w_1=w_0$ or width absent), written-width deltas (all and dual-width pairs, 30.3\%--44.4\%; rater 0.931 Kanto, 0.716 Chubu, 0.723 FY2024, 0.709 FY2025), and unchanged-grade pairs ($g_0=g_1$) whose chalk width grew versus repeated.",
-        r"\textbf{b}, Counterfactual experiment on 900 FY2025 photographs (600 cracking, 300 corrosion): severe-grade (d/e vs b/c) AUROC on unmodified, border-cropped and chalk-suppressed cracking images, and paired width shift $\Delta_{\text{anchor}}$ (\texttt{W=0.5mm} minus \texttt{W=0.1mm}; 95\% bridge-cluster intervals).",
-        r"\textbf{c}, Within-office leave-one-bridge-out Spearman $\rho$ across 477 Kanto bridges by operational tier (raw excess and $>300$~m covariate-adjusted $p$, 2,000 permutations), variance shares, cross-year out-of-bridge persistence (FY2024 $\to$ FY2025 across 9 regions and 71 offices, exact $9!$ regional and 10,000 within-region permutations, unified grade-standardized scale check and $\Delta\rho$ intervals), and 10,000-draw equal-budget ($14{,}382$-pair) random retention simulations.",
-        r"\textbf{d}, Five-year Markov mean years to severe damage (d/e) across coupling $\gamma \in \{0, 0.5, 1.0\}$ ($\pi_{\text{grade}}=\gamma\hat{\pi}$; 95\% bridge-cluster intervals), office Soundness III spread on visually severe bridges, and 746-bridge risk-ranking sensitivity.}",
+        r"\textbf{a}, Concrete-cracking longitudinal AUROCs (fine-tuned rater; 95\% site-unit intervals) across all pairs, zero-chalk-cue pairs ($w_1=w_0$ or width absent), written-width deltas (30.3\%--44.4\% dual-width; rater 0.931 Kanto, 0.716 Chubu, 0.723 FY2024, 0.709 FY2025), and unchanged-grade pairs ($g_0=g_1$) with expanding versus repeated widths.",
+        r"\textbf{b}, Counterfactual experiment on 900 FY2025 images (600 cracking, 300 corrosion): severe-grade (d/e vs b/c) AUROC across unmodified, border-cropped and chalk-suppressed images, and width shift $\Delta_{\text{anchor}}$ (\texttt{W=0.5mm} minus \texttt{W=0.1mm}; 95\% bridge intervals).",
+        r"\textbf{c}, Within-office leave-one-bridge-out $\rho$ across 477 Kanto bridges ($>300$~m covariate-adjusted $p$, 2,000 permutations), variance shares, cross-year persistence (FY2024 $\to$ FY2025 across 9 regions and 71 offices, exact $9!$ and 10,000 within-region permutations, unified grade-standardized check and $\Delta\rho$ intervals), and equal-budget ($14{,}382$-pair) random retention simulations.",
+        r"\textbf{d}, Five-year Markov mean years to severe damage (d/e) across coupling $\gamma \in \{0, 0.5, 1.0\}$ ($\pi_{\text{grade}}=\gamma\hat{\pi}$; 95\% bridge intervals), covariate-standardized office tertiles (member/bridge structure, 1-km climate and bureau fixed effects), Soundness III spread, and 746-bridge ranking sensitivity.}",
         r"\label{stab:institutional}",
         r"\scriptsize",
-        r"\setlength{\tabcolsep}{3.0pt}",
-        r"\renewcommand{\arraystretch}{0.75}",
-        r"\begin{tabular}{>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.22\linewidth} >{\raggedright\arraybackslash}p{0.23\linewidth} >{\raggedright\arraybackslash}p{0.20\linewidth}}",
+        r"\setlength{\tabcolsep}{2.5pt}",
+        r"\renewcommand{\arraystretch}{0.71}",
+        r"\begin{tabular}{>{\raggedright\arraybackslash}p{0.265\linewidth} >{\raggedright\arraybackslash}p{0.235\linewidth} >{\raggedright\arraybackslash}p{0.235\linewidth} >{\raggedright\arraybackslash}p{0.22\linewidth}}",
         r"\toprule",
         r"\multicolumn{4}{l}{\textbf{a. Longitudinal concrete-cracking forensics (AUROC, 95\% interval)}} \\",
         r"Cohort & All pairs / Zero width cue & Chalk-width OCR (all / both) & Unchanged grade, chalk grew vs equal \\",
@@ -175,11 +174,24 @@ def main() -> None:
             f"{kan['corrosion_b_c_to_de']['debiased_50pct_inertia']['mean_years_to_severe_from_each_state']['b']:.1f} yr (20-yr {kan['corrosion_b_c_to_de']['debiased_50pct_inertia']['cumulative_severe_20yr_from_first']*100:.1f}\\%)",
         ),
     ]
-    for mname, md, half_str in m_rows:
+    for idx_m, (mname, md, half_str) in enumerate(m_rows):
         cib = md["years_from_initial_to_severe_ci"]
         lines.append(
             f"{mname} & {fmt_ci(cib['naive'], digits=1)} yr & {half_str} & {fmt_ci(cib['debiased_full'], digits=1)} yr \\\\"
         )
+        if idx_m == 0 and "covariate_adjusted_office_carryover_checks" in nat:
+            adj_c = nat["covariate_adjusted_office_carryover_checks"]
+            ts_c = adj_c["tertile_standardized_markov_years_b_to_de"]
+            cs_c = adj_c["continuous_41office_standardized_markov_years_b_to_de"]
+            ws_c = adj_c["within_region_balanced_split_markov_years_b_to_de"]
+            bci = ts_c["region_structure_climate_adjusted"]["bridge_bootstrap_500"]["diff_years_95ci"]
+            b_lo = f"{bci[0]:.1f}".replace("-", "$-$")
+            lines.append(
+                f"\\quad Office tertiles ($n={adj_c['tertiles_26_offices_cracking_transitions']:,}$)".replace(",", "{,}")
+                + f" & Raw 32.1/63.0; +clim.\\ {ts_c['structure_and_climate_adjusted']['low_carryover']:.1f}/{ts_c['structure_and_climate_adjusted']['high_carryover']:.1f}"
+                + f" & +Bureau FE: {ts_c['region_structure_climate_adjusted']['low_carryover']:.1f}/{ts_c['region_structure_climate_adjusted']['high_carryover']:.1f} ($\\Delta$ {b_lo}..+{bci[1]:.1f})"
+                + f" & 41-off.\\ {cs_c['region_structure_climate_adjusted']['low_pi_years']:.1f}/{cs_c['region_structure_climate_adjusted']['high_pi_years']:.1f}; in-reg.\\ {ws_c['low_carryover_years']:.1f}/{ws_c['high_carryover_years']:.1f} \\\\"
+            )
 
     ks = sp["kanto_soundness_discordance"]
     cs = sp["chubu_soundness_discordance"]

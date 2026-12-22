@@ -2312,6 +2312,100 @@
           "cumulative_severe_20yr_from_first": 0.3475,
           "cumulative_severe_30yr_from_first": 0.4733
         }
+      },
+      "covariate_adjusted_office_carryover_checks": {
+        "bridges_scored": 778,
+        "climate_1km_matched_bridges": 1272,
+        "offices_41_cracking_transitions": 4244,
+        "tertiles_26_offices_cracking_transitions": 2498,
+        "tertile_standardized_markov_years_b_to_de": {
+          "unadjusted": {
+            "low_carryover": 32.38,
+            "high_carryover": 62.19,
+            "diff_years": 29.81,
+            "ratio_high_over_low": 1.921
+          },
+          "structure_adjusted": {
+            "low_carryover": 27.28,
+            "high_carryover": 63.73,
+            "diff_years": 36.45,
+            "ratio_high_over_low": 2.336
+          },
+          "climate_1km_adjusted": {
+            "low_carryover": 25.24,
+            "high_carryover": 71.55,
+            "diff_years": 46.31,
+            "ratio_high_over_low": 2.835
+          },
+          "structure_and_climate_adjusted": {
+            "low_carryover": 23.95,
+            "high_carryover": 68.42,
+            "diff_years": 44.47,
+            "ratio_high_over_low": 2.857
+          },
+          "region_fe_adjusted": {
+            "low_carryover": 39.89,
+            "high_carryover": 48.58,
+            "diff_years": 8.69,
+            "ratio_high_over_low": 1.218
+          },
+          "region_structure_climate_adjusted": {
+            "low_carryover": 43.73,
+            "high_carryover": 46.04,
+            "diff_years": 2.31,
+            "ratio_high_over_low": 1.053,
+            "bridge_bootstrap_500": {
+              "low_95ci": [
+                29.75,
+                75.81
+              ],
+              "high_95ci": [
+                30.61,
+                76.45
+              ],
+              "diff_years_95ci": [
+                -34.83,
+                35.86
+              ],
+              "ratio_95ci": [
+                0.523,
+                2.022
+              ],
+              "p_one_sided_high_le_low": 0.458
+            }
+          }
+        },
+        "continuous_41office_standardized_markov_years_b_to_de": {
+          "unadjusted": {
+            "low_pi_years": 30.55,
+            "high_pi_years": 83.53,
+            "ratio": 2.734
+          },
+          "structure_and_climate_adjusted": {
+            "low_pi_years": 30.58,
+            "high_pi_years": 82.68,
+            "ratio": 2.704
+          },
+          "region_structure_climate_adjusted": {
+            "low_pi_years": 44.86,
+            "high_pi_years": 59.46,
+            "ratio": 1.326
+          }
+        },
+        "within_region_balanced_split_markov_years_b_to_de": {
+          "low_offices": 19,
+          "high_offices": 19,
+          "low_carryover_years": 51.43,
+          "high_carryover_years": 69.11,
+          "ratio_high_over_low": 1.344
+        },
+        "all_defect_41office_covariate_adjusted_worsening": {
+          "keys": 69935,
+          "spearman_pi_vs_obs_minus_exp": -0.1157,
+          "p_obs_minus_exp": 0.4714,
+          "spearman_pi_vs_obs_over_exp": -0.1758,
+          "p_obs_over_exp": 0.2716
+        }
       }
     }
   },
