@@ -1,0 +1,10 @@
+# The FY2024 nine-region pairs read by the untrained base model (Qwen3.8-27B, zero-shot, greedy, as E1):
+# a rater that never saw an inspection record (the flagship's second simulated review, 2026-12-07,
+# domain M1.4). Answers from Miyabi (runs/national-base-{cur,prev}), fetched to <root>/eval/base-*.
+# Descriptive: cgm_ml.eval.audit (--all-units) and cgm_ml.eval.audit_strata.
+root: ../../data/xroad/photos/registry
+raters:
+  B:
+    greedy:
+      - eval/base-current/outputs.jsonl
+      - eval/base-previous/outputs.jsonl

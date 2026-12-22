@@ -1,0 +1,74 @@
+"Source Data, Fig. 5b"
+Panel,Within-strata share of measured values repeated digit for digit against the chance level; individual offices as unnamed points
+Units,share of measured values (%)
+n,"Kanto database (held-out half): 9 offices; Nine regions, reports: 46 offices"
+Generating script,docs/paper/paper_national/scripts/fig_records.py
+Input files,docs/research/measurements/p1_inherit/confirm_half_b/inherit.json; docs/research/measurements/national_registry/score/score.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names. Offices are unnamed values sorted by value; no office key is kept."
+Note,Pooled share and chance are within the same strata (damage type and value range); the 95% interval is chance + bootstrap interval of the difference (bridge clusters).
+Note,Offices are unnamed and listed only in ascending order of their share.
+
+Cohort,Element,"Office rank (by value, unnamed)",Value (%)
+Kanto database (held-out half),Pooled share (bar),,53.5
+Kanto database (held-out half),Pooled share 95% CI low,,41.91
+Kanto database (held-out half),Pooled share 95% CI high,,63.81
+Kanto database (held-out half),"Chance level, same strata (dashed mark)",,11.51
+Kanto database (held-out half),One office (point),1,7.89
+Kanto database (held-out half),One office (point),2,24.740000000000002
+Kanto database (held-out half),One office (point),3,24.91
+Kanto database (held-out half),One office (point),4,37.82
+Kanto database (held-out half),One office (point),5,52.790000000000006
+Kanto database (held-out half),One office (point),6,67.24
+Kanto database (held-out half),One office (point),7,67.44
+Kanto database (held-out half),One office (point),8,72.8
+Kanto database (held-out half),One office (point),9,72.89
+"Nine regions, reports",Pooled share (bar),,68.21000000000001
+"Nine regions, reports",Pooled share 95% CI low,,64.03000000000002
+"Nine regions, reports",Pooled share 95% CI high,,72.73
+"Nine regions, reports","Chance level, same strata (dashed mark)",,26.35
+"Nine regions, reports",One office (point),1,6.25
+"Nine regions, reports",One office (point),2,10.280000000000001
+"Nine regions, reports",One office (point),3,14.71
+"Nine regions, reports",One office (point),4,16.220000000000002
+"Nine regions, reports",One office (point),5,16.669999999999998
+"Nine regions, reports",One office (point),6,27.639999999999997
+"Nine regions, reports",One office (point),7,39.58
+"Nine regions, reports",One office (point),8,40.28
+"Nine regions, reports",One office (point),9,40.29
+"Nine regions, reports",One office (point),10,42.05
+"Nine regions, reports",One office (point),11,42.3
+"Nine regions, reports",One office (point),12,43.28
+"Nine regions, reports",One office (point),13,46.33
+"Nine regions, reports",One office (point),14,50.0
+"Nine regions, reports",One office (point),15,50.0
+"Nine regions, reports",One office (point),16,51.1
+"Nine regions, reports",One office (point),17,51.82
+"Nine regions, reports",One office (point),18,53.849999999999994
+"Nine regions, reports",One office (point),19,55.45
+"Nine regions, reports",One office (point),20,55.559999999999995
+"Nine regions, reports",One office (point),21,57.010000000000005
+"Nine regions, reports",One office (point),22,57.14
+"Nine regions, reports",One office (point),23,57.26
+"Nine regions, reports",One office (point),24,57.92
+"Nine regions, reports",One office (point),25,60.160000000000004
+"Nine regions, reports",One office (point),26,64.47
+"Nine regions, reports",One office (point),27,65.69
+"Nine regions, reports",One office (point),28,66.23
+"Nine regions, reports",One office (point),29,67.19000000000001
+"Nine regions, reports",One office (point),30,69.32000000000001
+"Nine regions, reports",One office (point),31,70.21
+"Nine regions, reports",One office (point),32,70.67
+"Nine regions, reports",One office (point),33,71.22
+"Nine regions, reports",One office (point),34,71.78
+"Nine regions, reports",One office (point),35,72.56
+"Nine regions, reports",One office (point),36,73.21
+"Nine regions, reports",One office (point),37,73.39
+"Nine regions, reports",One office (point),38,74.37
+"Nine regions, reports",One office (point),39,77.53999999999999
+"Nine regions, reports",One office (point),40,80.47
+"Nine regions, reports",One office (point),41,83.57
+"Nine regions, reports",One office (point),42,83.74000000000001
+"Nine regions, reports",One office (point),43,84.27
+"Nine regions, reports",One office (point),44,85.19
+"Nine regions, reports",One office (point),45,91.25999999999999
+"Nine regions, reports",One office (point),46,93.24

@@ -1,0 +1,104 @@
+{
+ "rule": {
+  "min_pairs": 5,
+  "share": 0.8
+ },
+ "rater": "E7",
+ "bulk_units": 9,
+ "fy2024_exploratory": {
+  "bulk_units_with_readable_damages": 9,
+  "bulk_bridges": 14,
+  "worse_in_bulk": 217,
+  "worse_elsewhere": 1001,
+  "strata_with_both": [
+   "北海道|ひびわれ",
+   "北海道|漏水・遊離石灰",
+   "北海道|腐食",
+   "北海道|舗装の異常",
+   "北海道|路面の凹凸",
+   "北海道|防食機能の劣化",
+   "北陸|腐食",
+   "四国|ひびわれ",
+   "四国|漏水・遊離石灰",
+   "四国|腐食",
+   "四国|舗装の異常",
+   "四国|防食機能の劣化",
+   "近畿|腐食"
+  ],
+  "office_test": {
+   "damages": 215,
+   "units": 9,
+   "offices": 6,
+   "known_offices": 6,
+   "known_offices_with_5_damages": 6,
+   "unit_fallbacks": 0,
+   "office_means": [
+    {
+     "mean": 0.2381,
+     "damages": 7
+    },
+    {
+     "mean": 0.4623,
+     "damages": 6
+    },
+    {
+     "mean": 0.4708,
+     "damages": 5
+    },
+    {
+     "mean": 0.5449,
+     "damages": 10
+    },
+    {
+     "mean": 0.6455,
+     "damages": 105
+    },
+    {
+     "mean": 0.6966,
+     "damages": 82
+    }
+   ],
+   "above_half": 3,
+   "mean_of_office_means": 0.5097019393143086,
+   "sd_of_office_means": 0.16257162959218988,
+   "zero_spread": false,
+   "t": 0.14618049222436738,
+   "p": 0.4447448520450044
+  },
+  "bulk_auroc": {
+   "estimate": 0.649315728531311,
+   "low": 0.4427468548635416,
+   "high": 0.724492418768705,
+   "p_above": 0.055,
+   "no_value_share": 0.0
+  },
+  "bulk_auroc_office_clusters": {
+   "estimate": 0.649315728531311,
+   "low": 0.40762137296336887,
+   "high": 0.7030520719282207,
+   "p_above": 0.09031610637230306,
+   "no_value_share": 0.0034999999999999476
+  }
+ },
+ "sd_of_office_means": 0.1625661834453894,
+ "share_reaching_p_below_alpha": {
+  "3 offices": {
+   "true 0.55": 0.103,
+   "true 0.60": 0.185,
+   "true 0.65": 0.292,
+   "true 0.70": 0.415
+  },
+  "5 offices": {
+   "true 0.55": 0.143,
+   "true 0.60": 0.309,
+   "true 0.65": 0.525,
+   "true 0.70": 0.73
+  },
+  "8 offices": {
+   "true 0.55": 0.196,
+   "true 0.60": 0.47,
+   "true 0.65": 0.759,
+   "true 0.70": 0.93
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Physical decay and institutional memory in national bridge-inspection records — Code, Pre-registrations, OpenTimestamps Proofs and Aggregate Source Data",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Canonical reproduction package for Okauchi & Chun, 'Physical decay and institutional memory in national bridge-inspection records': report parsers, damage-pair construction, frozen vision-language audit and scoring pipelines, field-chalk forensics, counterfactual pixel interventions, three-tier operational lot decompositions, Markov sensitivity scenarios, prospective forecast registry, blind two-photograph four-engineer evaluation analysis, pre-registration protocols (Japanese originals and English translations), OpenTimestamps Bitcoin proofs, and aggregated figure/table source data (Source_Data.xlsx and 40 CSV panels).",
+  "creators": [
+    {
+      "name": "Okauchi, Ryota",
+      "affiliation": "Department of Civil Engineering, Graduate School of Engineering, The University of Tokyo",
+      "orcid": "0009-0001-5391-7133"
+    },
+    {
+      "name": "Chun, Pang-jo",
+      "affiliation": "Department of Civil Engineering, Graduate School of Engineering, The University of Tokyo",
+      "orcid": "0000-0002-9755-8435"
+    }
+  ],
+  "keywords": [
+    "bridge inspection",
+    "infrastructure asset management",
+    "algorithmic auditing",
+    "vision-language models",
+    "institutional memory",
+    "Markov deterioration models",
+    "pre-registration"
+  ]
+}

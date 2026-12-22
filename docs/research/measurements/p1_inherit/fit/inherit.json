@@ -1,0 +1,300 @@
+{
+ "roles": [
+  "fit"
+ ],
+ "min_coverage": 0.8,
+ "counts": {
+  "bridges_used": 215,
+  "keys_in_roles": 701712,
+  "keys_low_coverage": 68956,
+  "keys_not_in_both": 141514,
+  "keys_used": 491242
+ },
+ "grade_repeat": {
+  "share": 0.9771,
+  "low": 0.973,
+  "high": 0.9806,
+  "n": 424754,
+  "bridges": 215
+ },
+ "grade_repeat_by_earlier_grade": {
+  "a": {
+   "share": 0.9886,
+   "low": 0.9864,
+   "high": 0.9904,
+   "n": 364685,
+   "bridges": 215
+  },
+  "b": {
+   "share": 0.8868,
+   "low": 0.8463,
+   "high": 0.9207,
+   "n": 7040,
+   "bridges": 195
+  },
+  "c": {
+   "share": 0.8712,
+   "low": 0.8177,
+   "high": 0.9157,
+   "n": 17798,
+   "bridges": 210
+  },
+  "d": {
+   "share": 0.9368,
+   "low": 0.8938,
+   "high": 0.966,
+   "n": 16951,
+   "bridges": 207
+  },
+  "e": {
+   "share": 0.9225,
+   "low": 0.889,
+   "high": 0.9444,
+   "n": 18280,
+   "bridges": 215
+  }
+ },
+ "full_repeat": {
+  "share": 0.9447,
+  "low": 0.9284,
+  "high": 0.9585,
+  "n": 30014,
+  "bridges": 215
+ },
+ "measured_repeat": {
+  "share": 0.549,
+  "low": 0.493,
+  "high": 0.5955,
+  "n": 12541,
+  "bridges": 210,
+  "observed_in_strata": 0.5539,
+  "chance_in_strata": 0.1723,
+  "keys_in_strata": 12125
+ },
+ "measured_repeat_by_type": {
+  "ひびわれ": {
+   "keys": 4542,
+   "exact_share": 0.5438,
+   "observed_in_strata": 0.5455,
+   "chance_in_strata": 0.1147,
+   "keys_in_strata": 4513,
+   "office_spread": {
+    "offices": 9,
+    "sorted_shares": [
+     0.1485,
+     0.2547,
+     0.2583,
+     0.3162,
+     0.4014,
+     0.5662,
+     0.6402,
+     0.724,
+     0.8333
+    ],
+    "range": 0.6848
+   }
+  },
+  "床版ひびわれ": {
+   "keys": 2504,
+   "exact_share": 0.7724,
+   "observed_in_strata": 0.7741,
+   "chance_in_strata": 0.5308,
+   "keys_in_strata": 2483,
+   "office_spread": {
+    "offices": 8,
+    "sorted_shares": [
+     0.3503,
+     0.4404,
+     0.5821,
+     0.6089,
+     0.7692,
+     0.8592,
+     0.8694,
+     0.8937
+    ],
+    "range": 0.5434
+   }
+  },
+  "剥離・鉄筋露出": {
+   "keys": 1626,
+   "exact_share": 0.3383,
+   "observed_in_strata": 0.3411,
+   "chance_in_strata": 0.0101,
+   "keys_in_strata": 1586,
+   "office_spread": {
+    "offices": 8,
+    "sorted_shares": [
+     0.0,
+     0.2039,
+     0.2563,
+     0.3409,
+     0.4155,
+     0.4863,
+     0.5152,
+     0.5498
+    ],
+    "range": 0.5498
+   }
+  },
+  "うき": {
+   "keys": 1297,
+   "exact_share": 0.4734,
+   "observed_in_strata": 0.4801,
+   "chance_in_strata": 0.0413,
+   "keys_in_strata": 1258,
+   "office_spread": {
+    "offices": 7,
+    "sorted_shares": [
+     0.0,
+     0.2656,
+     0.2973,
+     0.5728,
+     0.5745,
+     0.6012,
+     0.7162
+    ],
+    "range": 0.7162
+   }
+  },
+  "変形・欠損": {
+   "keys": 707,
+   "exact_share": 0.4554,
+   "observed_in_strata": 0.4628,
+   "chance_in_strata": 0.0345,
+   "keys_in_strata": 659,
+   "office_spread": {
+    "offices": 6,
+    "sorted_shares": [
+     0.35,
+     0.4263,
+     0.4638,
+     0.5,
+     0.519,
+     0.7143
+    ],
+    "range": 0.3643
+   }
+  },
+  "亀裂": {
+   "keys": 678,
+   "exact_share": 0.4012,
+   "observed_in_strata": 0.4012,
+   "chance_in_strata": 0.0092,
+   "keys_in_strata": 673,
+   "office_spread": {
+    "offices": 3,
+    "sorted_shares": [
+     0.1907,
+     0.7424,
+     0.7452
+    ],
+    "range": 0.5545
+   }
+  },
+  "ゆるみ・脱落": {
+   "keys": 368,
+   "exact_share": 0.7772,
+   "observed_in_strata": 0.794,
+   "chance_in_strata": 0.1687,
+   "keys_in_strata": 335,
+   "office_spread": {
+    "offices": 3,
+    "sorted_shares": [
+     0.6667,
+     0.7712,
+     0.961
+    ],
+    "range": 0.2943
+   }
+  },
+  "舗装の異常": {
+   "keys": 360,
+   "exact_share": 0.575,
+   "observed_in_strata": 0.5954,
+   "chance_in_strata": 0.2607,
+   "keys_in_strata": 304,
+   "office_spread": {
+    "offices": 3,
+    "sorted_shares": [
+     0.3115,
+     0.4914,
+     0.9016
+    ],
+    "range": 0.5901
+   }
+  },
+  "路面の凹凸": {
+   "keys": 140,
+   "exact_share": 0.3714,
+   "observed_in_strata": 0.3766,
+   "chance_in_strata": 0.0738,
+   "keys_in_strata": 77,
+   "office_spread": {
+    "offices": 0,
+    "sorted_shares": [],
+    "range": null
+   }
+  },
+  "その他": {
+   "keys": 108,
+   "exact_share": 0.5833,
+   "observed_in_strata": 0.5781,
+   "chance_in_strata": 0.1211,
+   "keys_in_strata": 64,
+   "office_spread": {
+    "offices": 0,
+    "sorted_shares": [],
+    "range": null
+   }
+  }
+ },
+ "office_spread": {
+  "grade": {
+   "offices": 10,
+   "sorted_shares": [
+    0.9599,
+    0.9636,
+    0.9648,
+    0.9683,
+    0.9713,
+    0.9752,
+    0.9819,
+    0.9847,
+    0.9873,
+    0.9899
+   ],
+   "range": 0.03
+  },
+  "full": {
+   "offices": 10,
+   "sorted_shares": [
+    0.8605,
+    0.868,
+    0.9005,
+    0.9277,
+    0.9406,
+    0.9413,
+    0.9438,
+    0.9514,
+    0.9738,
+    0.9834
+   ],
+   "range": 0.1229
+  },
+  "measured": {
+   "offices": 9,
+   "sorted_shares": [
+    0.1865,
+    0.2236,
+    0.3864,
+    0.4462,
+    0.4713,
+    0.5544,
+    0.6203,
+    0.6726,
+    0.7005
+   ],
+   "range": 0.514
+  }
+ }
+}

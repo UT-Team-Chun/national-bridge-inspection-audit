@@ -1,0 +1,24 @@
+{
+ "set": "kanto",
+ "written_at": "2026-11-25T01:37:44+00:00",
+ "reader_sha256": "f422ad3b627446576a404704d9e96c6dd7a3534cee6c86d3b4c2042a0ff95627",
+ "script_sha256": "4f5066eedb0d3310b9e520ab49424afa6992c8718209103f5a129a6e78aeb37d",
+ "counts": {
+  "blocks": 8112,
+  "bridges": 33,
+  "bridges_without_blocks": 0,
+  "code_match bridge_majority": 12,
+  "code_match element": 7304,
+  "code_match element_any_division": 15,
+  "code_match none": 673,
+  "code_match span_majority": 108,
+  "current": 7065,
+  "format jpeg": 7474,
+  "photo_pages": 1400,
+  "photo_pages_without_blocks": 0,
+  "previous": 1047,
+  "previous_number_unread": 0,
+  "previous_year_on_current": 0,
+  "small_tables_skipped": 4200
+ }
+}

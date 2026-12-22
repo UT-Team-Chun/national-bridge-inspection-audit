@@ -1,0 +1,49 @@
+{
+ "preregistration": "docs/research/2026-11-24_national_s1_preregistration.md",
+ "sha256": "f515ce9a9e7825d568a2826f7dbecb279eeada327b7422753c18327a5c540b8d",
+ "salt_sha256": "ff09d98db7356080be771b679a6b8ca50abaf52a532627ba2de26c71338431b7",
+ "code_sha256": {
+  "alg/alg/core/inspection_record/xroad_pdf_photos.py": "f422ad3b627446576a404704d9e96c6dd7a3534cee6c86d3b4c2042a0ff95627",
+  "alg/alg/core/inspection_record/xroad_pdf.py": "02ca4822bfda834d6a11c651420d66122645e80faae9912e8cf5b4d777cb2697",
+  "alg/alg/core/inspection_record/qc.py": "fe33aa6824ef06f7106316438b33215033e7d366391c228a6562c6b49219dc63",
+  "alg/alg/core/inspection_record/splits.py": "3aca5d587ba4f556a96680a10942e68b984065a2dbc75db6abc0ba54f3bd28a3",
+  "alg/alg/core/inspection_record/taxonomy.py": "0fbb2f0c7f202ff450427a14eeda4aeb02a470430d7f43d8761d27695ebcc6aa",
+  "alg/alg/core/inspection_record/members.py": "2b9d78c4551bdfc47ca0bb33806f2a20813d3b52167065b9865f93c97ec4b715",
+  "alg/alg/core/inspection_record/schema.py": "12ab9a7aa9472db330399c491a84dd9f16d98a578a0bad59268d626a88b502e0",
+  "alg/scripts/s_20261124_xroad_photo_extract.py": "1e0f52f128fd08bc76e40b9bdcfa9dadfb27ee68b04144e4e619e4a14982988b",
+  "ml/src/cgm_ml/datasets/xroad_pairs.py": "43b5b2e68874ca0bc52173efd9b526e3c148d7307fbc78bc3c19ba3215cd6921",
+  "ml/src/cgm_ml/datasets/xroad_offices.py": "1921677eab4c963f55a056fb648fe89ade87269031fe7c4bf74758b8375a5f5f",
+  "ml/src/cgm_ml/prompts.py": "a50635e9f46181d2e6cdc6c7088fc0e56fdd97e56c1c8c22e2af72a041d826a4",
+  "ml/src/cgm_ml/eval/audit.py": "f411ced9bf8d6634a6d9dedaed51781b6b366f0f351a58d92f974a056f9ae098",
+  "ml/src/cgm_ml/eval/image_route.py": "b365cca64b72ebff0c958ed1336723be26124fe9f78fe7eb7679da74f39dd3ab",
+  "ml/configs/audit_national.yaml": "336510dbe66900f7350edec427941619a2864a11926abb52eec9a46b75ab36fd"
+ },
+ "commit": "bc79a53546a8d5419b044252230908d955b84841",
+ "made_final_at": "2026-11-25T01:41:21+00:00",
+ "registry_scored": false,
+ "amended_at": "2026-11-27T09:10:47+00:00",
+ "amendments": [
+  {
+   "reason": "two pinned files changed for the Chubu replication (splits.py: a new split value test_region, unused by the national S1; audit.py: an all-units audit refuses non-confirm pairs, and every national pair is confirm); no national S1 answer or quantity existed; see the change log of 2026-11-27",
+   "at": "2026-11-27T09:10:47+00:00",
+   "previous_sha256": "fd7528e57eb760e88424c07dd8182ff607e94f081a189139d885767c0f6f442d",
+   "previous_commit": "aafe6b5c3a725bbd44bfe3c4435bcb2ab3770ec5",
+   "previous_code_sha256": {
+    "alg/alg/core/inspection_record/xroad_pdf_photos.py": "f422ad3b627446576a404704d9e96c6dd7a3534cee6c86d3b4c2042a0ff95627",
+    "alg/alg/core/inspection_record/xroad_pdf.py": "02ca4822bfda834d6a11c651420d66122645e80faae9912e8cf5b4d777cb2697",
+    "alg/alg/core/inspection_record/qc.py": "fe33aa6824ef06f7106316438b33215033e7d366391c228a6562c6b49219dc63",
+    "alg/alg/core/inspection_record/splits.py": "1707deee6546f22d66443d2f4be7e9d5a687aed71ae3a93ba7b12a16926242bb",
+    "alg/alg/core/inspection_record/taxonomy.py": "0fbb2f0c7f202ff450427a14eeda4aeb02a470430d7f43d8761d27695ebcc6aa",
+    "alg/alg/core/inspection_record/members.py": "2b9d78c4551bdfc47ca0bb33806f2a20813d3b52167065b9865f93c97ec4b715",
+    "alg/alg/core/inspection_record/schema.py": "12ab9a7aa9472db330399c491a84dd9f16d98a578a0bad59268d626a88b502e0",
+    "alg/scripts/s_20261124_xroad_photo_extract.py": "1e0f52f128fd08bc76e40b9bdcfa9dadfb27ee68b04144e4e619e4a14982988b",
+    "ml/src/cgm_ml/datasets/xroad_pairs.py": "43b5b2e68874ca0bc52173efd9b526e3c148d7307fbc78bc3c19ba3215cd6921",
+    "ml/src/cgm_ml/datasets/xroad_offices.py": "1921677eab4c963f55a056fb648fe89ade87269031fe7c4bf74758b8375a5f5f",
+    "ml/src/cgm_ml/prompts.py": "a50635e9f46181d2e6cdc6c7088fc0e56fdd97e56c1c8c22e2af72a041d826a4",
+    "ml/src/cgm_ml/eval/audit.py": "96995f0fdfb916fc473895d881ff79190787cd1fec99954f69d493ea017145b0",
+    "ml/src/cgm_ml/eval/image_route.py": "b365cca64b72ebff0c958ed1336723be26124fe9f78fe7eb7679da74f39dd3ab",
+    "ml/configs/audit_national.yaml": "336510dbe66900f7350edec427941619a2864a11926abb52eec9a46b75ab36fd"
+   }
+  }
+ ]
+}

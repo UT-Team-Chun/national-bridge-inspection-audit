@@ -1,0 +1,54 @@
+{
+ "replicates": 400,
+ "rater": "E7",
+ "plans": {
+  "A: 150 per bureau": {
+   "bridges": 1270,
+   "sd": {
+    "difference": 0.04796873053349236,
+    "corrosion_other": 0.01729998578997604,
+    "cracking": 0.019798282827012993
+   },
+   "power_v_h3": {
+    "gap 0.05 alpha 0.05": 0.273,
+    "gap 0.05 alpha 0.025": 0.179,
+    "gap 0.10 alpha 0.05": 0.67,
+    "gap 0.10 alpha 0.025": 0.55,
+    "gap 0.15 alpha 0.05": 0.931,
+    "gap 0.15 alpha 0.025": 0.878
+   }
+  },
+  "B: all of Hokkaido and Shikoku, 150 elsewhere": {
+   "bridges": 2354,
+   "sd": {
+    "difference": 0.02572825429754313,
+    "corrosion_other": 0.01694407544156816,
+    "cracking": 0.014280589362136588
+   },
+   "power_v_h3": {
+    "gap 0.05 alpha 0.05": 0.617,
+    "gap 0.05 alpha 0.025": 0.493,
+    "gap 0.10 alpha 0.05": 0.988,
+    "gap 0.10 alpha 0.025": 0.973,
+    "gap 0.15 alpha 0.05": 1.0,
+    "gap 0.15 alpha 0.025": 1.0
+   }
+  },
+  "C: all of Hokkaido and Shikoku, 300 elsewhere": {
+   "bridges": 3254,
+   "sd": {
+    "difference": 0.022794850783576452,
+    "corrosion_other": 0.013456919803778477,
+    "cracking": 0.01282407018266328
+   },
+   "power_v_h3": {
+    "gap 0.05 alpha 0.05": 0.708,
+    "gap 0.05 alpha 0.025": 0.592,
+    "gap 0.10 alpha 0.05": 0.997,
+    "gap 0.10 alpha 0.025": 0.992,
+    "gap 0.15 alpha 0.05": 1.0,
+    "gap 0.15 alpha 0.025": 1.0
+   }
+  }
+ }
+}

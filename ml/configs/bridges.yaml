@@ -1,0 +1,47 @@
+# Bridge-level triage from the photographs' readings (plan P1, S5; cgm_ml.eval.bridges), registered
+# in docs/research/2026-10-27_p1_s5_preregistration.md before any reader's value on the test bridges
+# was computed. Readers: the records and Qwen3.8-27B before training (E1), after SFT (E7) and after
+# SFT and GRPO (E14), the main table's greedy outputs (Miyabi, BF16) on the three test splits; the
+# other systems of the base-model and commercial comparison on test-ID alone (described).
+#   cd ml && PYTHONPATH=src:../alg uv run --group analysis python -m cgm_ml.eval.bridges \
+#       --config configs/bridges.yaml --n-boot 10000 --out ../docs/research/measurements/p1_bridges
+root: ../../data/derived/inspection_vlm/v1
+golds: golds.jsonl.gz
+splits: splits.jsonl.gz
+items:
+  test_id: export/test_id/rows.jsonl
+  test_temporal: export/test_temporal/rows.jsonl
+  test_ood_office: export/test_ood_office/rows.jsonl
+tests:
+  fine_tuned: E7
+  zero_shot: E1
+systems:
+  E1:
+    test_id: eval/test-e1p2-id/outputs.jsonl
+    test_temporal: eval/test-e1p2-temporal/outputs.jsonl
+    test_ood_office: eval/test-e1p2-ood/outputs.jsonl
+  E7:
+    test_id: eval/test-e7p2-id/outputs.jsonl
+    test_temporal: eval/test-e7p2-temporal/outputs.jsonl
+    test_ood_office: eval/test-e7p2-ood/outputs.jsonl
+  E14:
+    test_id: eval/test-e14p2-id/outputs.jsonl
+    test_temporal: eval/test-e14p2-temporal/outputs.jsonl
+    test_ood_office: eval/test-e14p2-ood/outputs.jsonl
+other_split: test_id
+other_from_systems: [E1, E7, E14]
+other_systems:
+  G4-SFT: eval/test-g4sft-id/outputs.jsonl
+  Q35-SFT: eval/test-q35sft-id/outputs.jsonl
+  LJ-SFT: eval/test-ljvlsft-id/outputs.jsonl
+  G4-RL: eval/test-g4rl-id/outputs.jsonl
+  Q35-RL: eval/test-q35rl-id/outputs.jsonl
+  LJ-RL: eval/test-ljvlrl-id/outputs.jsonl
+  G4: eval/test-g4zs-id/outputs.jsonl
+  Q35: eval/test-q35zs-id/outputs.jsonl
+  LJ: eval/test-ljzs-id/outputs.jsonl
+  GPT61-high: eval/test_gpt-6.1-sol-high_id/outputs.jsonl
+  ASTRA: eval/test_gpt-6-astra-high_id/outputs.jsonl
+  OPUS: eval/test_claude-opus-5-5-high_id/outputs.jsonl
+  FABLE: eval/test_claude-fable-5-1-high_id/outputs.jsonl
+  ARGON: eval/test_gemini-4-argon-high_id/outputs.jsonl

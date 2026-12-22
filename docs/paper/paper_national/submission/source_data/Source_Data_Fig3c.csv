@@ -1,0 +1,18 @@
+"Source Data, Fig. 3c"
+Panel,Sub-grade visual progression inside officially unchanged concrete-cracking grades (g0 = g1): AUROC comparing pairs where written chalk width grew (w1 > w0) against pairs where it repeated
+Units,AUROC (0 to 1); share (%)
+n,unchanged cracking pairs with parsed widths at both cycles
+Generating script,docs/paper/paper_national/scripts/fig_chalk.py
+Input files,docs/research/measurements/institutional_dynamics.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+
+Cohort,Model variant,Dual-width unchanged pairs (n),Chalk width grew pairs (n),Share with expanding chalk width (%),AUROC estimate,95% CI low,95% CI high
+Kanto confirmation half,Fine-tuned (27B),202,39,16.88,0.6849929211892402,0.5634235831549492,0.7740901662955896
+Kanto confirmation half,Reinforcement-learned (27B),202,39,16.88,0.6143621204970898,0.5241154717262891,0.7071773484336097
+Chubu database,Fine-tuned (27B),150,42,20.49,0.5337301587301586,0.4268007813204857,0.6289262231479212
+Chubu database,Reinforcement-learned (27B),150,42,20.49,0.5315255731922399,0.3926156453960894,0.6491730136060632
+"Nine regions, FY2024",Fine-tuned (27B),334,122,29.330000000000002,0.614299601799697,0.5497139350863945,0.6697654681725876
+"Nine regions, FY2024",Reinforcement-learned (27B),334,122,29.330000000000002,0.6318952087416942,0.5733452851494881,0.6856588729261127
+FY2025 cohort,Fine-tuned (27B),897,252,23.799999999999997,0.6434082733722462,0.5968466693241525,0.6883374943434329
+FY2025 cohort,Reinforcement-learned (27B),897,252,23.799999999999997,0.6679603338640806,0.6238550660506288,0.7103883198780858
+FY2025 cohort,Gemma 4 (31B),897,252,23.799999999999997,0.6527254229148389,0.6040969500839283,0.7052453799139365

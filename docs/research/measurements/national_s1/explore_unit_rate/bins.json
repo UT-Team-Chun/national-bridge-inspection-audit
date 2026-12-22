@@ -1,0 +1,33 @@
+{
+ "worse_pairs": 1218,
+ "worse_in_one_pair_units": 24,
+ "bins": {
+  "0": {
+   "rate_from": 0.0,
+   "rate_to": 0.103,
+   "worse": 388,
+   "units": 154,
+   "corrosion_share": 0.441,
+   "hokkaido_shikoku_share": 0.456,
+   "unchanged_and_improved": 11742
+  },
+  "1": {
+   "rate_from": 0.103,
+   "rate_to": 0.5,
+   "worse": 400,
+   "units": 83,
+   "corrosion_share": 0.463,
+   "hokkaido_shikoku_share": 0.235,
+   "unchanged_and_improved": 11742
+  },
+  "2": {
+   "rate_from": 0.541,
+   "rate_to": 1.0,
+   "worse": 406,
+   "units": 43,
+   "corrosion_share": 0.542,
+   "hokkaido_shikoku_share": 0.759,
+   "unchanged_and_improved": 11742
+  }
+ }
+}

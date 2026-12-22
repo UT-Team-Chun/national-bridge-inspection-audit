@@ -1,0 +1,92 @@
+{
+ "hs_bulk better": {
+  "n": 6,
+  "current_shared": 0.0,
+  "previous_shared": 0.0,
+  "several_current_photos": 0.0,
+  "median_current_long_side": 1279.0,
+  "median_previous_long_side": 639.0,
+  "median_long_side_ratio": 2.0,
+  "median_months_between": 60.61
+ },
+ "hs_bulk same": {
+  "n": 23,
+  "current_shared": 0.0,
+  "previous_shared": 0.0,
+  "several_current_photos": 0.391,
+  "median_current_long_side": 1279,
+  "median_previous_long_side": 639,
+  "median_long_side_ratio": 1.76,
+  "median_months_between": 60.15
+ },
+ "hs_bulk worse": {
+  "n": 200,
+  "current_shared": 0.0,
+  "previous_shared": 0.0,
+  "several_current_photos": 0.34,
+  "median_current_long_side": 1279.0,
+  "median_previous_long_side": 639.0,
+  "median_long_side_ratio": 1.93,
+  "median_months_between": 60.84
+ },
+ "hs_rest better": {
+  "n": 165,
+  "current_shared": 0.0,
+  "previous_shared": 0.0,
+  "several_current_photos": 0.267,
+  "median_current_long_side": 1279,
+  "median_previous_long_side": 1421,
+  "median_long_side_ratio": 0.8,
+  "median_months_between": 60.3
+ },
+ "hs_rest same": {
+  "n": 5357,
+  "current_shared": 0.005,
+  "previous_shared": 0.008,
+  "several_current_photos": 0.182,
+  "median_current_long_side": 1279,
+  "median_previous_long_side": 1598,
+  "median_long_side_ratio": 0.8,
+  "median_months_between": 59.17
+ },
+ "hs_rest worse": {
+  "n": 386,
+  "current_shared": 0.0,
+  "previous_shared": 0.036,
+  "several_current_photos": 0.332,
+  "median_current_long_side": 1279.0,
+  "median_previous_long_side": 1598.0,
+  "median_long_side_ratio": 0.8,
+  "median_months_between": 60.46
+ },
+ "other_seven better": {
+  "n": 1178,
+  "current_shared": 0.002,
+  "previous_shared": 0.004,
+  "several_current_photos": 0.219,
+  "median_current_long_side": 1279.0,
+  "median_previous_long_side": 1199.0,
+  "median_long_side_ratio": 1.0,
+  "median_months_between": 59.23
+ },
+ "other_seven same": {
+  "n": 5013,
+  "current_shared": 0.001,
+  "previous_shared": 0.002,
+  "several_current_photos": 0.346,
+  "median_current_long_side": 1023,
+  "median_previous_long_side": 1199,
+  "median_long_side_ratio": 1.0,
+  "median_months_between": 59.2
+ },
+ "other_seven worse": {
+  "n": 632,
+  "current_shared": 0.0,
+  "previous_shared": 0.0,
+  "several_current_photos": 0.388,
+  "median_current_long_side": 1279.0,
+  "median_previous_long_side": 1279.0,
+  "median_long_side_ratio": 1.0,
+  "median_months_between": 59.1
+ }
+}

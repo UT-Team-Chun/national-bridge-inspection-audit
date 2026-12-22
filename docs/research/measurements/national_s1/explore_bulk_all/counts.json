@@ -1,0 +1,38 @@
+{
+ "rule": {
+  "min_pairs": 5,
+  "share": 0.8
+ },
+ "units": 706,
+ "bulk_units": 9,
+ "bulk_bridges": 14,
+ "bulk_pairs": 243,
+ "worse": 1218,
+ "worse_in_bulk": 217,
+ "bulk_units_by_area": {
+  "四国": 5,
+  "北海道": 2,
+  "北陸": 1,
+  "近畿": 1
+ },
+ "worse_in_bulk_by_type": {
+  "腐食": 137,
+  "防食機能の劣化": 62,
+  "ひびわれ": 7,
+  "漏水・遊離石灰": 5,
+  "舗装の異常": 2,
+  "路面の凹凸": 2,
+  "変形・欠損": 1,
+  "床版ひびわれ": 1
+ },
+ "bulk": {
+  "better": 1349,
+  "same": 10393,
+  "worse": 217
+ },
+ "rest": {
+  "better": 1349,
+  "same": 10393,
+  "worse": 1001
+ }
+}

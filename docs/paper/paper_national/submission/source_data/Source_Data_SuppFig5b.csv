@@ -1,0 +1,12 @@
+"Source Data, Supplementary Fig. 5b"
+Panel,"What the findings of unchanged corrosion records say about progression (fixed keyword rule), Hokkaido and Shikoku against the other seven regions, FY2024"
+Units,share of unchanged corrosion records (%)
+n,unchanged corrosion records per group (column 'n')
+Generating script,docs/paper/paper_national/scripts/fig_hs_records.py
+Input files,docs/research/measurements/national_s1/explore_hs_notes/hs_corrosion_notes.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,Bars print these percentages rounded to integers (segments of at least 5%).
+
+Group,n (unchanged records),Nothing on progression (%),Not progressed (%),Progressed within grade (%),New or repaired (%)
+Hokkaido and Shikoku,3180,96.89999999999999,0.0,2.5,0.6
+Other seven regions,1181,18.0,44.2,28.999999999999996,8.7

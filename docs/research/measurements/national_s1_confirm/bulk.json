@@ -1,0 +1,1628 @@
+{
+ "n_boot": 10000,
+ "blocks_sha256": "55665faa6e786de41a0d7aa03d0b71e842d3858edbacb0c4b70225498ef2c4cc",
+ "raters": {
+  "E7": {
+   "rule": {
+    "min_pairs": 5,
+    "share": 0.8
+   },
+   "bulk_units_in_cohort": 18,
+   "damages": 22614,
+   "bulk_units_with_readable_damages": 18,
+   "bulk_bridges": 22,
+   "worse_in_bulk": 214,
+   "worse_elsewhere": 1891,
+   "strata_with_both": [
+    "中国|ひびわれ",
+    "中国|腐食",
+    "中国|防食機能の劣化",
+    "九州|うき",
+    "九州|腐食",
+    "北海道|うき",
+    "北海道|ひびわれ",
+    "北海道|剥離・鉄筋露出",
+    "北海道|床版ひびわれ",
+    "北海道|漏水・遊離石灰",
+    "北海道|腐食",
+    "北海道|路面の凹凸",
+    "四国|腐食",
+    "四国|舗装の異常",
+    "四国|防食機能の劣化",
+    "近畿|ひびわれ",
+    "近畿|腐食"
+   ],
+   "office_test": {
+    "damages": 209,
+    "units": 18,
+    "offices": 12,
+    "known_offices": 12,
+    "known_offices_with_5_damages": 11,
+    "unit_fallbacks": 0,
+    "office_means": [
+     {
+      "mean": 0.167,
+      "damages": 5
+     },
+     {
+      "mean": 0.2447,
+      "damages": 90
+     },
+     {
+      "mean": 0.3722,
+      "damages": 6
+     },
+     {
+      "mean": 0.3991,
+      "damages": 23
+     },
+     {
+      "mean": 0.3994,
+      "damages": 9
+     },
+     {
+      "mean": 0.4337,
+      "damages": 24
+     },
+     {
+      "mean": 0.474,
+      "damages": 10
+     },
+     {
+      "mean": 0.4878,
+      "damages": 13
+     },
+     {
+      "mean": 0.5912,
+      "damages": 11
+     },
+     {
+      "mean": 0.6468,
+      "damages": 6
+     },
+     {
+      "mean": 0.6869,
+      "damages": 4
+     },
+     {
+      "mean": 0.7585,
+      "damages": 8
+     }
+    ],
+    "above_half": 4,
+    "mean_of_office_means": 0.4717702981560494,
+    "sd_of_office_means": 0.17581610656984512,
+    "zero_spread": false,
+    "t": -0.5562093124479361,
+    "p": 0.7053984935001094
+   },
+   "bulk_auroc": {
+    "estimate": 0.4146712594639608,
+    "low": 0.3526933433584871,
+    "high": 0.5268454035802188,
+    "p_above": 0.9142,
+    "no_value_share": 0.0
+   },
+   "bulk_auroc_office_clusters": {
+    "estimate": 0.4146712594639608,
+    "low": 0.3546399182744272,
+    "high": 0.5344312653569577,
+    "p_above": 0.9127,
+    "no_value_share": 0.0
+   },
+   "corrosion_only": {
+    "bulk_units_with_readable_damages": 15,
+    "bulk_bridges": 18,
+    "worse_in_bulk": 83,
+    "worse_elsewhere": 753,
+    "strata_with_both": [
+     "中国|腐食",
+     "九州|腐食",
+     "北海道|腐食",
+     "四国|腐食",
+     "近畿|腐食"
+    ],
+    "office_test": {
+     "damages": 83,
+     "units": 15,
+     "offices": 12,
+     "known_offices": 12,
+     "known_offices_with_5_damages": 7,
+     "unit_fallbacks": 0,
+     "office_means": [
+      {
+       "mean": 0.3133,
+       "damages": 5
+      },
+      {
+       "mean": 0.3267,
+       "damages": 11
+      },
+      {
+       "mean": 0.4318,
+       "damages": 23
+      },
+      {
+       "mean": 0.4348,
+       "damages": 1
+      },
+      {
+       "mean": 0.4661,
+       "damages": 9
+      },
+      {
+       "mean": 0.4938,
+       "damages": 5
+      },
+      {
+       "mean": 0.5502,
+       "damages": 1
+      },
+      {
+       "mean": 0.5802,
+       "damages": 10
+      },
+      {
+       "mean": 0.6811,
+       "damages": 4
+      },
+      {
+       "mean": 0.6869,
+       "damages": 4
+      },
+      {
+       "mean": 0.75,
+       "damages": 2
+      },
+      {
+       "mean": 0.7585,
+       "damages": 8
+      }
+     ],
+     "above_half": 6,
+     "mean_of_office_means": 0.5394686882287971,
+     "sd_of_office_means": 0.1544207147806679,
+     "zero_spread": false,
+     "t": 0.8853964109345075,
+     "p": 0.19744285022383318
+    },
+    "bulk_auroc": {
+     "estimate": 0.4939150140825688,
+     "low": 0.40123153388624705,
+     "high": 0.5909767068276495,
+     "p_above": 0.5183,
+     "no_value_share": 0.0
+    },
+    "bulk_auroc_office_clusters": {
+     "estimate": 0.4939150140825688,
+     "low": 0.40819319244837815,
+     "high": 0.6055752010651155,
+     "p_above": 0.4949,
+     "no_value_share": 0.0
+    }
+   },
+   "worse_b_to_d_only": {
+    "bulk_units_with_readable_damages": 16,
+    "bulk_bridges": 19,
+    "worse_in_bulk": 73,
+    "worse_elsewhere": 548,
+    "strata_with_both": [
+     "中国|ひびわれ",
+     "北海道|ひびわれ",
+     "北海道|腐食",
+     "四国|腐食",
+     "近畿|ひびわれ",
+     "近畿|腐食"
+    ],
+    "office_test": {
+     "damages": 73,
+     "units": 14,
+     "offices": 11,
+     "known_offices": 11,
+     "known_offices_with_5_damages": 7,
+     "unit_fallbacks": 0,
+     "office_means": [
+      {
+       "mean": 0.3157,
+       "damages": 7
+      },
+      {
+       "mean": 0.3667,
+       "damages": 3
+      },
+      {
+       "mean": 0.4184,
+       "damages": 21
+      },
+      {
+       "mean": 0.4868,
+       "damages": 9
+      },
+      {
+       "mean": 0.5103,
+       "damages": 5
+      },
+      {
+       "mean": 0.53,
+       "damages": 5
+      },
+      {
+       "mean": 0.566,
+       "damages": 11
+      },
+      {
+       "mean": 0.5789,
+       "damages": 1
+      },
+      {
+       "mean": 0.8387,
+       "damages": 1
+      },
+      {
+       "mean": 0.8527,
+       "damages": 8
+      },
+      {
+       "mean": 0.9286,
+       "damages": 2
+      }
+     ],
+     "above_half": 7,
+     "mean_of_office_means": 0.5811502236339898,
+     "sd_of_office_means": 0.20506640976407664,
+     "zero_spread": false,
+     "t": 1.3124764985012374,
+     "p": 0.10934180007120661
+    },
+    "bulk_auroc": {
+     "estimate": 0.512113156997884,
+     "low": 0.4059899333926382,
+     "high": 0.6127715900671038,
+     "p_above": 0.3957,
+     "no_value_share": 0.0
+    },
+    "bulk_auroc_office_clusters": {
+     "estimate": 0.512113156997884,
+     "low": 0.41767609584289606,
+     "high": 0.6268408633796606,
+     "p_above": 0.3827,
+     "no_value_share": 0.0
+    }
+   },
+   "previous_800px_or_more": {
+    "damages_without_size": 0,
+    "bulk_units_with_readable_damages": 16,
+    "bulk_bridges": 17,
+    "worse_in_bulk": 192,
+    "worse_elsewhere": 1617,
+    "strata_with_both": [
+     "中国|ひびわれ",
+     "中国|腐食",
+     "九州|腐食",
+     "北海道|うき",
+     "北海道|ひびわれ",
+     "北海道|剥離・鉄筋露出",
+     "北海道|床版ひびわれ",
+     "北海道|漏水・遊離石灰",
+     "北海道|腐食",
+     "北海道|路面の凹凸",
+     "四国|腐食",
+     "四国|舗装の異常",
+     "近畿|ひびわれ",
+     "近畿|腐食"
+    ],
+    "office_test": {
+     "damages": 187,
+     "units": 16,
+     "offices": 11,
+     "known_offices": 11,
+     "known_offices_with_5_damages": 9,
+     "unit_fallbacks": 0,
+     "office_means": [
+      {
+       "mean": 0.1733,
+       "damages": 5
+      },
+      {
+       "mean": 0.2447,
+       "damages": 90
+      },
+      {
+       "mean": 0.2695,
+       "damages": 2
+      },
+      {
+       "mean": 0.4194,
+       "damages": 24
+      },
+      {
+       "mean": 0.4415,
+       "damages": 9
+      },
+      {
+       "mean": 0.454,
+       "damages": 15
+      },
+      {
+       "mean": 0.4863,
+       "damages": 13
+      },
+      {
+       "mean": 0.5909,
+       "damages": 11
+      },
+      {
+       "mean": 0.6833,
+       "damages": 6
+      },
+      {
+       "mean": 0.6854,
+       "damages": 4
+      },
+      {
+       "mean": 0.7042,
+       "damages": 8
+      }
+     ],
+     "above_half": 4,
+     "mean_of_office_means": 0.46841310683329984,
+     "sd_of_office_means": 0.18552461760232197,
+     "zero_spread": false,
+     "t": -0.5646790937014396,
+     "p": 0.7076323271059572
+    },
+    "bulk_auroc": {
+     "estimate": 0.4164545383601371,
+     "low": 0.3416165236887346,
+     "high": 0.551800443472812,
+     "p_above": 0.8346,
+     "no_value_share": 0.0
+    },
+    "bulk_auroc_office_clusters": {
+     "estimate": 0.4164545383601371,
+     "low": 0.3483348880876145,
+     "high": 0.5604678996925626,
+     "p_above": 0.8257,
+     "no_value_share": 0.0
+    }
+   },
+   "other_units_with_5_pairs_only": {
+    "bulk_units_with_readable_damages": 18,
+    "bulk_bridges": 22,
+    "worse_in_bulk": 214,
+    "worse_elsewhere": 1634,
+    "strata_with_both": [
+     "中国|ひびわれ",
+     "中国|腐食",
+     "中国|防食機能の劣化",
+     "九州|うき",
+     "九州|腐食",
+     "北海道|うき",
+     "北海道|ひびわれ",
+     "北海道|剥離・鉄筋露出",
+     "北海道|床版ひびわれ",
+     "北海道|漏水・遊離石灰",
+     "北海道|腐食",
+     "北海道|路面の凹凸",
+     "四国|腐食",
+     "四国|舗装の異常",
+     "四国|防食機能の劣化",
+     "近畿|ひびわれ",
+     "近畿|腐食"
+    ],
+    "office_test": {
+     "damages": 209,
+     "units": 18,
+     "offices": 12,
+     "known_offices": 12,
+     "known_offices_with_5_damages": 11,
+     "unit_fallbacks": 0,
+     "office_means": [
+      {
+       "mean": 0.2448,
+       "damages": 90
+      },
+      {
+       "mean": 0.2492,
+       "damages": 5
+      },
+      {
+       "mean": 0.3135,
+       "damages": 6
+      },
+      {
+       "mean": 0.3594,
+       "damages": 9
+      },
+      {
+       "mean": 0.3974,
+       "damages": 23
+      },
+      {
+       "mean": 0.4577,
+       "damages": 24
+      },
+      {
+       "mean": 0.4642,
+       "damages": 10
+      },
+      {
+       "mean": 0.4907,
+       "damages": 13
+      },
+      {
+       "mean": 0.5922,
+       "damages": 11
+      },
+      {
+       "mean": 0.6045,
+       "damages": 6
+      },
+      {
+       "mean": 0.6867,
+       "damages": 4
+      },
+      {
+       "mean": 0.7906,
+       "damages": 8
+      }
+     ],
+     "above_half": 4,
+     "mean_of_office_means": 0.47089898084338255,
+     "sd_of_office_means": 0.17184272728319405,
+     "zero_spread": false,
+     "t": -0.5866345876626005,
+     "p": 0.7153537754573591
+    },
+    "bulk_auroc": {
+     "estimate": 0.41401818093445775,
+     "low": 0.35280411061139866,
+     "high": 0.5321612522163947,
+     "p_above": 0.9036,
+     "no_value_share": 0.0
+    },
+    "bulk_auroc_office_clusters": {
+     "estimate": 0.41401818093445775,
+     "low": 0.35826096217483205,
+     "high": 0.5375335893264619,
+     "p_above": 0.9003,
+     "no_value_share": 0.0
+    }
+   },
+   "rules": {
+    "4+ pairs, 75%+ worse": {
+     "bulk_units_with_readable_damages": 31,
+     "bulk_bridges": 40,
+     "worse_in_bulk": 288,
+     "worse_elsewhere": 1817,
+     "strata_with_both": [
+      "中国|ひびわれ",
+      "中国|腐食",
+      "中国|舗装の異常",
+      "中国|防食機能の劣化",
+      "九州|うき",
+      "九州|腐食",
+      "北海道|うき",
+      "北海道|ひびわれ",
+      "北海道|剥離・鉄筋露出",
+      "北海道|床版ひびわれ",
+      "北海道|漏水・遊離石灰",
+      "北海道|腐食",
+      "北海道|舗装の異常",
+      "北海道|路面の凹凸",
+      "北海道|防食機能の劣化",
+      "四国|ひびわれ",
+      "四国|剥離・鉄筋露出",
+      "四国|腐食",
+      "四国|舗装の異常",
+      "四国|防食機能の劣化",
+      "近畿|ひびわれ",
+      "近畿|腐食"
+     ],
+     "office_test": {
+      "damages": 281,
+      "units": 31,
+      "offices": 16,
+      "known_offices": 16,
+      "known_offices_with_5_damages": 14,
+      "unit_fallbacks": 0,
+      "office_means": [
+       {
+        "mean": 0.125,
+        "damages": 4
+       },
+       {
+        "mean": 0.1346,
+        "damages": 5
+       },
+       {
+        "mean": 0.2241,
+        "damages": 11
+       },
+       {
+        "mean": 0.2447,
+        "damages": 90
+       },
+       {
+        "mean": 0.2646,
+        "damages": 11
+       },
+       {
+        "mean": 0.3162,
+        "damages": 6
+       },
+       {
+        "mean": 0.3757,
+        "damages": 27
+       },
+       {
+        "mean": 0.3949,
+        "damages": 16
+       },
+       {
+        "mean": 0.431,
+        "damages": 24
+       },
+       {
+        "mean": 0.4844,
+        "damages": 12
+       },
+       {
+        "mean": 0.4853,
+        "damages": 10
+       },
+       {
+        "mean": 0.4996,
+        "damages": 26
+       },
+       {
+        "mean": 0.5074,
+        "damages": 16
+       },
+       {
+        "mean": 0.5892,
+        "damages": 11
+       },
+       {
+        "mean": 0.6843,
+        "damages": 4
+       },
+       {
+        "mean": 0.7585,
+        "damages": 8
+       }
+      ],
+      "above_half": 4,
+      "mean_of_office_means": 0.40746940928898834,
+      "sd_of_office_means": 0.18405783181449403,
+      "zero_spread": false,
+      "t": -2.0109025472878606,
+      "p": 0.9686671148903353
+     },
+     "bulk_auroc": {
+      "estimate": 0.39813629311475507,
+      "low": 0.3482456224130055,
+      "high": 0.48000355826593305,
+      "p_above": 0.9932,
+      "no_value_share": 0.0
+     },
+     "bulk_auroc_office_clusters": {
+      "estimate": 0.39813629311475507,
+      "low": 0.3396813209971729,
+      "high": 0.4817396646640719,
+      "p_above": 0.9911,
+      "no_value_share": 0.0
+     }
+    },
+    "6+ pairs, 90%+ worse": {
+     "bulk_units_with_readable_damages": 7,
+     "bulk_bridges": 8,
+     "worse_in_bulk": 142,
+     "worse_elsewhere": 1963,
+     "strata_with_both": [
+      "中国|ひびわれ",
+      "中国|腐食",
+      "中国|防食機能の劣化",
+      "九州|うき",
+      "九州|腐食",
+      "北海道|床版ひびわれ",
+      "北海道|腐食",
+      "近畿|ひびわれ",
+      "近畿|腐食"
+     ],
+     "office_test": {
+      "damages": 141,
+      "units": 7,
+      "offices": 6,
+      "known_offices": 6,
+      "known_offices_with_5_damages": 6,
+      "unit_fallbacks": 0,
+      "office_means": [
+       {
+        "mean": 0.167,
+        "damages": 5
+       },
+       {
+        "mean": 0.246,
+        "damages": 90
+       },
+       {
+        "mean": 0.2928,
+        "damages": 8
+       },
+       {
+        "mean": 0.3722,
+        "damages": 6
+       },
+       {
+        "mean": 0.4115,
+        "damages": 24
+       },
+       {
+        "mean": 0.7474,
+        "damages": 8
+       }
+      ],
+      "above_half": 1,
+      "mean_of_office_means": 0.37281420440499374,
+      "sd_of_office_means": 0.2033097136001479,
+      "zero_spread": false,
+      "t": -1.5323434194118066,
+      "p": 0.9069954879784217
+     },
+     "bulk_auroc": {
+      "estimate": 0.3178941791744805,
+      "low": 0.2512809271436264,
+      "high": 0.5155143121930683,
+      "p_above": 0.9684716244620158,
+      "no_value_share": 0.0009000000000000119
+     },
+     "bulk_auroc_office_clusters": {
+      "estimate": 0.3178941791744805,
+      "low": 0.24121112347177878,
+      "high": 0.5162182457281271,
+      "p_above": 0.9681681681681682,
+      "no_value_share": 0.0010000000000000009
+     }
+    }
+   },
+   "bulk_worse_vs_same": {
+    "estimate": 0.7012440978290762,
+    "low": 0.5641255190062604,
+    "high": 0.7734892395308463,
+    "p_above": 0.0004,
+    "no_value_share": 0.0
+   },
+   "other_worse_vs_same": {
+    "estimate": 0.585262167949474,
+    "low": 0.5639625994478146,
+    "high": 0.606903332542479,
+    "p_above": 0.0,
+    "no_value_share": 0.0
+   },
+   "v_h3_without_bulk_units": {
+    "all_types_rule": {
+     "units_left_out": 18,
+     "estimate": 0.001712752271237794,
+     "low": -0.0717613559169597,
+     "high": 0.07838808274902531,
+     "p_above": 0.4671,
+     "no_value_share": 0.0
+    },
+    "corrosion_pairs_rule": {
+     "units_left_out": 23,
+     "estimate": -0.010462493291931163,
+     "low": -0.08883041247080214,
+     "high": 0.07304496195373655,
+     "p_above": 0.5755,
+     "no_value_share": 0.0
+    }
+   },
+   "bulk_offices": 12,
+   "bulk_damages_by_region": {
+    "北海道": 155,
+    "近畿": 43,
+    "四国": 23,
+    "九州": 6,
+    "中国": 6
+   },
+   "bulk_worse_by_type": {
+    "床版ひびわれ": 91,
+    "腐食": 83,
+    "ひびわれ": 20,
+    "防食機能の劣化": 5,
+    "漏水・遊離石灰": 5,
+    "補修・補強材の損傷": 3,
+    "うき": 2,
+    "路面の凹凸": 2,
+    "舗装の異常": 1,
+    "その他": 1,
+    "剥離・鉄筋露出": 1
+   },
+   "summary": {
+    "V-H1": {
+     "estimate": 0.750058145583955,
+     "p_above": 0.0,
+     "supported": true
+    },
+    "primary": true,
+    "office_test": {
+     "offices": 12,
+     "known_offices": 12,
+     "known_offices_with_5_damages": 11,
+     "unit_fallbacks": 0,
+     "above_half": 4,
+     "office_means": [
+      {
+       "mean": 0.167,
+       "damages": 5
+      },
+      {
+       "mean": 0.2447,
+       "damages": 90
+      },
+      {
+       "mean": 0.3722,
+       "damages": 6
+      },
+      {
+       "mean": 0.3991,
+       "damages": 23
+      },
+      {
+       "mean": 0.3994,
+       "damages": 9
+      },
+      {
+       "mean": 0.4337,
+       "damages": 24
+      },
+      {
+       "mean": 0.474,
+       "damages": 10
+      },
+      {
+       "mean": 0.4878,
+       "damages": 13
+      },
+      {
+       "mean": 0.5912,
+       "damages": 11
+      },
+      {
+       "mean": 0.6468,
+       "damages": 6
+      },
+      {
+       "mean": 0.6869,
+       "damages": 4
+      },
+      {
+       "mean": 0.7585,
+       "damages": 8
+      }
+     ],
+     "mean_of_office_means": 0.4717702981560494,
+     "t": -0.5562093124479361,
+     "p": 0.7053984935001094,
+     "zero_spread": false,
+     "units": 18,
+     "damages": 209,
+     "enough_to_read": true
+    },
+    "auroc": 0.4146712594639608
+   }
+  },
+  "E14": {
+   "rule": {
+    "min_pairs": 5,
+    "share": 0.8
+   },
+   "bulk_units_in_cohort": 18,
+   "damages": 22614,
+   "bulk_units_with_readable_damages": 18,
+   "bulk_bridges": 22,
+   "worse_in_bulk": 214,
+   "worse_elsewhere": 1891,
+   "strata_with_both": [
+    "中国|ひびわれ",
+    "中国|腐食",
+    "中国|防食機能の劣化",
+    "九州|うき",
+    "九州|腐食",
+    "北海道|うき",
+    "北海道|ひびわれ",
+    "北海道|剥離・鉄筋露出",
+    "北海道|床版ひびわれ",
+    "北海道|漏水・遊離石灰",
+    "北海道|腐食",
+    "北海道|路面の凹凸",
+    "四国|腐食",
+    "四国|舗装の異常",
+    "四国|防食機能の劣化",
+    "近畿|ひびわれ",
+    "近畿|腐食"
+   ],
+   "office_test": {
+    "damages": 209,
+    "units": 18,
+    "offices": 12,
+    "known_offices": 12,
+    "known_offices_with_5_damages": 11,
+    "unit_fallbacks": 0,
+    "office_means": [
+     {
+      "mean": 0.1702,
+      "damages": 90
+     },
+     {
+      "mean": 0.2386,
+      "damages": 5
+     },
+     {
+      "mean": 0.3667,
+      "damages": 6
+     },
+     {
+      "mean": 0.3959,
+      "damages": 4
+     },
+     {
+      "mean": 0.3998,
+      "damages": 24
+     },
+     {
+      "mean": 0.4151,
+      "damages": 9
+     },
+     {
+      "mean": 0.4236,
+      "damages": 23
+     },
+     {
+      "mean": 0.4433,
+      "damages": 10
+     },
+     {
+      "mean": 0.5119,
+      "damages": 11
+     },
+     {
+      "mean": 0.5229,
+      "damages": 13
+     },
+     {
+      "mean": 0.623,
+      "damages": 6
+     },
+     {
+      "mean": 0.767,
+      "damages": 8
+     }
+    ],
+    "above_half": 4,
+    "mean_of_office_means": 0.4398301880421846,
+    "sd_of_office_means": 0.15831989868014046,
+    "zero_spread": false,
+    "t": -1.3165391370462591,
+    "p": 0.8926178838905255
+   },
+   "bulk_auroc": {
+    "estimate": 0.38531849864187595,
+    "low": 0.31971543605118785,
+    "high": 0.5094719666815964,
+    "p_above": 0.9599,
+    "no_value_share": 0.0
+   },
+   "bulk_auroc_office_clusters": {
+    "estimate": 0.38531849864187595,
+    "low": 0.32656040383183593,
+    "high": 0.5048931456850212,
+    "p_above": 0.9671,
+    "no_value_share": 0.0
+   },
+   "corrosion_only": {
+    "bulk_units_with_readable_damages": 15,
+    "bulk_bridges": 18,
+    "worse_in_bulk": 83,
+    "worse_elsewhere": 753,
+    "strata_with_both": [
+     "中国|腐食",
+     "九州|腐食",
+     "北海道|腐食",
+     "四国|腐食",
+     "近畿|腐食"
+    ],
+    "office_test": {
+     "damages": 83,
+     "units": 15,
+     "offices": 12,
+     "known_offices": 12,
+     "known_offices_with_5_damages": 7,
+     "unit_fallbacks": 0,
+     "office_means": [
+      {
+       "mean": 0.27,
+       "damages": 11
+      },
+      {
+       "mean": 0.3067,
+       "damages": 5
+      },
+      {
+       "mean": 0.3913,
+       "damages": 23
+      },
+      {
+       "mean": 0.3959,
+       "damages": 4
+      },
+      {
+       "mean": 0.4102,
+       "damages": 9
+      },
+      {
+       "mean": 0.4473,
+       "damages": 5
+      },
+      {
+       "mean": 0.5647,
+       "damages": 1
+      },
+      {
+       "mean": 0.5912,
+       "damages": 4
+      },
+      {
+       "mean": 0.6238,
+       "damages": 10
+      },
+      {
+       "mean": 0.75,
+       "damages": 2
+      },
+      {
+       "mean": 0.767,
+       "damages": 8
+      },
+      {
+       "mean": 0.8261,
+       "damages": 1
+      }
+     ],
+     "above_half": 6,
+     "mean_of_office_means": 0.5286849196805831,
+     "sd_of_office_means": 0.18632371583630813,
+     "zero_spread": false,
+     "t": 0.5333055759949654,
+     "p": 0.3022150302251719
+    },
+    "bulk_auroc": {
+     "estimate": 0.45544131742517785,
+     "low": 0.3584151678704403,
+     "high": 0.5595494094321137,
+     "p_above": 0.79,
+     "no_value_share": 0.0
+    },
+    "bulk_auroc_office_clusters": {
+     "estimate": 0.45544131742517785,
+     "low": 0.3659559971178286,
+     "high": 0.5785017683476906,
+     "p_above": 0.7469,
+     "no_value_share": 0.0
+    }
+   },
+   "worse_b_to_d_only": {
+    "bulk_units_with_readable_damages": 16,
+    "bulk_bridges": 19,
+    "worse_in_bulk": 73,
+    "worse_elsewhere": 548,
+    "strata_with_both": [
+     "中国|ひびわれ",
+     "北海道|ひびわれ",
+     "北海道|腐食",
+     "四国|腐食",
+     "近畿|ひびわれ",
+     "近畿|腐食"
+    ],
+    "office_test": {
+     "damages": 73,
+     "units": 14,
+     "offices": 11,
+     "known_offices": 11,
+     "known_offices_with_5_damages": 7,
+     "unit_fallbacks": 0,
+     "office_means": [
+      {
+       "mean": 0.2957,
+       "damages": 7
+      },
+      {
+       "mean": 0.3667,
+       "damages": 3
+      },
+      {
+       "mean": 0.418,
+       "damages": 9
+      },
+      {
+       "mean": 0.42,
+       "damages": 5
+      },
+      {
+       "mean": 0.4235,
+       "damages": 21
+      },
+      {
+       "mean": 0.4627,
+       "damages": 5
+      },
+      {
+       "mean": 0.6022,
+       "damages": 1
+      },
+      {
+       "mean": 0.604,
+       "damages": 11
+      },
+      {
+       "mean": 0.8304,
+       "damages": 8
+      },
+      {
+       "mean": 0.9286,
+       "damages": 2
+      },
+      {
+       "mean": 0.9677,
+       "damages": 1
+      }
+     ],
+     "above_half": 5,
+     "mean_of_office_means": 0.5744865158658623,
+     "sd_of_office_means": 0.23488386974000597,
+     "zero_spread": false,
+     "t": 1.0517700740428606,
+     "p": 0.15882831087216798
+    },
+    "bulk_auroc": {
+     "estimate": 0.4964949143776535,
+     "low": 0.38433147722491345,
+     "high": 0.6048259136960658,
+     "p_above": 0.52,
+     "no_value_share": 0.0
+    },
+    "bulk_auroc_office_clusters": {
+     "estimate": 0.4964949143776535,
+     "low": 0.3945878094233715,
+     "high": 0.6214777506738872,
+     "p_above": 0.5128,
+     "no_value_share": 0.0
+    }
+   },
+   "previous_800px_or_more": {
+    "damages_without_size": 0,
+    "bulk_units_with_readable_damages": 16,
+    "bulk_bridges": 17,
+    "worse_in_bulk": 192,
+    "worse_elsewhere": 1617,
+    "strata_with_both": [
+     "中国|ひびわれ",
+     "中国|腐食",
+     "九州|腐食",
+     "北海道|うき",
+     "北海道|ひびわれ",
+     "北海道|剥離・鉄筋露出",
+     "北海道|床版ひびわれ",
+     "北海道|漏水・遊離石灰",
+     "北海道|腐食",
+     "北海道|路面の凹凸",
+     "四国|腐食",
+     "四国|舗装の異常",
+     "近畿|ひびわれ",
+     "近畿|腐食"
+    ],
+    "office_test": {
+     "damages": 187,
+     "units": 16,
+     "offices": 11,
+     "known_offices": 11,
+     "known_offices_with_5_damages": 9,
+     "unit_fallbacks": 0,
+     "office_means": [
+      {
+       "mean": 0.1701,
+       "damages": 90
+      },
+      {
+       "mean": 0.1933,
+       "damages": 5
+      },
+      {
+       "mean": 0.3935,
+       "damages": 4
+      },
+      {
+       "mean": 0.4098,
+       "damages": 9
+      },
+      {
+       "mean": 0.4236,
+       "damages": 24
+      },
+      {
+       "mean": 0.4253,
+       "damages": 2
+      },
+      {
+       "mean": 0.5112,
+       "damages": 11
+      },
+      {
+       "mean": 0.5132,
+       "damages": 15
+      },
+      {
+       "mean": 0.5213,
+       "damages": 13
+      },
+      {
+       "mean": 0.6333,
+       "damages": 6
+      },
+      {
+       "mean": 0.7167,
+       "damages": 8
+      }
+     ],
+     "above_half": 5,
+     "mean_of_office_means": 0.44650028696659,
+     "sd_of_office_means": 0.1636255651787919,
+     "zero_spread": false,
+     "t": -1.0844177945519844,
+     "p": 0.8481843751546913
+    },
+    "bulk_auroc": {
+     "estimate": 0.38639248622063754,
+     "low": 0.30529200056169326,
+     "high": 0.5334833741397252,
+     "p_above": 0.8847,
+     "no_value_share": 0.0
+    },
+    "bulk_auroc_office_clusters": {
+     "estimate": 0.38639248622063754,
+     "low": 0.31240694779149353,
+     "high": 0.5292681369634403,
+     "p_above": 0.8861,
+     "no_value_share": 0.0
+    }
+   },
+   "other_units_with_5_pairs_only": {
+    "bulk_units_with_readable_damages": 18,
+    "bulk_bridges": 22,
+    "worse_in_bulk": 214,
+    "worse_elsewhere": 1634,
+    "strata_with_both": [
+     "中国|ひびわれ",
+     "中国|腐食",
+     "中国|防食機能の劣化",
+     "九州|うき",
+     "九州|腐食",
+     "北海道|うき",
+     "北海道|ひびわれ",
+     "北海道|剥離・鉄筋露出",
+     "北海道|床版ひびわれ",
+     "北海道|漏水・遊離石灰",
+     "北海道|腐食",
+     "北海道|路面の凹凸",
+     "四国|腐食",
+     "四国|舗装の異常",
+     "四国|防食機能の劣化",
+     "近畿|ひびわれ",
+     "近畿|腐食"
+    ],
+    "office_test": {
+     "damages": 209,
+     "units": 18,
+     "offices": 12,
+     "known_offices": 12,
+     "known_offices_with_5_damages": 11,
+     "unit_fallbacks": 0,
+     "office_means": [
+      {
+       "mean": 0.1702,
+       "damages": 90
+      },
+      {
+       "mean": 0.3254,
+       "damages": 6
+      },
+      {
+       "mean": 0.3292,
+       "damages": 5
+      },
+      {
+       "mean": 0.3962,
+       "damages": 4
+      },
+      {
+       "mean": 0.411,
+       "damages": 24
+      },
+      {
+       "mean": 0.4156,
+       "damages": 9
+      },
+      {
+       "mean": 0.4292,
+       "damages": 23
+      },
+      {
+       "mean": 0.4314,
+       "damages": 10
+      },
+      {
+       "mean": 0.5246,
+       "damages": 11
+      },
+      {
+       "mean": 0.5273,
+       "damages": 13
+      },
+      {
+       "mean": 0.5833,
+       "damages": 6
+      },
+      {
+       "mean": 0.7688,
+       "damages": 8
+      }
+     ],
+     "above_half": 4,
+     "mean_of_office_means": 0.44267866514349424,
+     "sd_of_office_means": 0.14926265706310413,
+     "zero_spread": false,
+     "t": -1.330318865852194,
+     "p": 0.8948324701743908
+    },
+    "bulk_auroc": {
+     "estimate": 0.38676739315322806,
+     "low": 0.31897573814564395,
+     "high": 0.5158905538438574,
+     "p_above": 0.9457,
+     "no_value_share": 0.0
+    },
+    "bulk_auroc_office_clusters": {
+     "estimate": 0.38676739315322806,
+     "low": 0.3264649189608661,
+     "high": 0.509761761344308,
+     "p_above": 0.9583,
+     "no_value_share": 0.0
+    }
+   },
+   "rules": {
+    "4+ pairs, 75%+ worse": {
+     "bulk_units_with_readable_damages": 31,
+     "bulk_bridges": 40,
+     "worse_in_bulk": 288,
+     "worse_elsewhere": 1817,
+     "strata_with_both": [
+      "中国|ひびわれ",
+      "中国|腐食",
+      "中国|舗装の異常",
+      "中国|防食機能の劣化",
+      "九州|うき",
+      "九州|腐食",
+      "北海道|うき",
+      "北海道|ひびわれ",
+      "北海道|剥離・鉄筋露出",
+      "北海道|床版ひびわれ",
+      "北海道|漏水・遊離石灰",
+      "北海道|腐食",
+      "北海道|舗装の異常",
+      "北海道|路面の凹凸",
+      "北海道|防食機能の劣化",
+      "四国|ひびわれ",
+      "四国|剥離・鉄筋露出",
+      "四国|腐食",
+      "四国|舗装の異常",
+      "四国|防食機能の劣化",
+      "近畿|ひびわれ",
+      "近畿|腐食"
+     ],
+     "office_test": {
+      "damages": 281,
+      "units": 31,
+      "offices": 16,
+      "known_offices": 16,
+      "known_offices_with_5_damages": 14,
+      "unit_fallbacks": 0,
+      "office_means": [
+       {
+        "mean": 0.1701,
+        "damages": 90
+       },
+       {
+        "mean": 0.1779,
+        "damages": 4
+       },
+       {
+        "mean": 0.2128,
+        "damages": 5
+       },
+       {
+        "mean": 0.2689,
+        "damages": 11
+       },
+       {
+        "mean": 0.31,
+        "damages": 11
+       },
+       {
+        "mean": 0.3291,
+        "damages": 6
+       },
+       {
+        "mean": 0.3945,
+        "damages": 4
+       },
+       {
+        "mean": 0.3983,
+        "damages": 24
+       },
+       {
+        "mean": 0.412,
+        "damages": 27
+       },
+       {
+        "mean": 0.4281,
+        "damages": 16
+       },
+       {
+        "mean": 0.4512,
+        "damages": 26
+       },
+       {
+        "mean": 0.4535,
+        "damages": 12
+       },
+       {
+        "mean": 0.4853,
+        "damages": 10
+       },
+       {
+        "mean": 0.5105,
+        "damages": 11
+       },
+       {
+        "mean": 0.5682,
+        "damages": 16
+       },
+       {
+        "mean": 0.767,
+        "damages": 8
+       }
+      ],
+      "above_half": 3,
+      "mean_of_office_means": 0.3960978828403719,
+      "sd_of_office_means": 0.15410165557311267,
+      "zero_spread": false,
+      "t": -2.6969760129626206,
+      "p": 0.9917205600256045
+     },
+     "bulk_auroc": {
+      "estimate": 0.38495048154840683,
+      "low": 0.33390067980588095,
+      "high": 0.4765116762110372,
+      "p_above": 0.9953,
+      "no_value_share": 0.0
+     },
+     "bulk_auroc_office_clusters": {
+      "estimate": 0.38495048154840683,
+      "low": 0.3351485335220732,
+      "high": 0.47061076707517446,
+      "p_above": 0.9974,
+      "no_value_share": 0.0
+     }
+    },
+    "6+ pairs, 90%+ worse": {
+     "bulk_units_with_readable_damages": 7,
+     "bulk_bridges": 8,
+     "worse_in_bulk": 142,
+     "worse_elsewhere": 1963,
+     "strata_with_both": [
+      "中国|ひびわれ",
+      "中国|腐食",
+      "中国|防食機能の劣化",
+      "九州|うき",
+      "九州|腐食",
+      "北海道|床版ひびわれ",
+      "北海道|腐食",
+      "近畿|ひびわれ",
+      "近畿|腐食"
+     ],
+     "office_test": {
+      "damages": 141,
+      "units": 7,
+      "offices": 6,
+      "known_offices": 6,
+      "known_offices_with_5_damages": 6,
+      "unit_fallbacks": 0,
+      "office_means": [
+       {
+        "mean": 0.1703,
+        "damages": 90
+       },
+       {
+        "mean": 0.2386,
+        "damages": 5
+       },
+       {
+        "mean": 0.2533,
+        "damages": 8
+       },
+       {
+        "mean": 0.3667,
+        "damages": 6
+       },
+       {
+        "mean": 0.3818,
+        "damages": 24
+       },
+       {
+        "mean": 0.75,
+        "damages": 8
+       }
+      ],
+      "above_half": 1,
+      "mean_of_office_means": 0.3601011574765541,
+      "sd_of_office_means": 0.20724482361821617,
+      "zero_spread": false,
+      "t": -1.653507063798622,
+      "p": 0.9204326448518857
+     },
+     "bulk_auroc": {
+      "estimate": 0.2771712643098029,
+      "low": 0.21001326674223492,
+      "high": 0.5161868618649329,
+      "p_above": 0.967770993894505,
+      "no_value_share": 0.0009000000000000119
+     },
+     "bulk_auroc_office_clusters": {
+      "estimate": 0.2771712643098029,
+      "low": 0.20250192948478205,
+      "high": 0.5150455826532977,
+      "p_above": 0.9698698698698699,
+      "no_value_share": 0.0010000000000000009
+     }
+    }
+   },
+   "bulk_worse_vs_same": {
+    "estimate": 0.7423668688254873,
+    "low": 0.5844452452019779,
+    "high": 0.8287685712538683,
+    "p_above": 0.0002,
+    "no_value_share": 0.0
+   },
+   "other_worse_vs_same": {
+    "estimate": 0.591596874874044,
+    "low": 0.5713323231088563,
+    "high": 0.6115517039823032,
+    "p_above": 0.0,
+    "no_value_share": 0.0
+   },
+   "v_h3_without_bulk_units": {
+    "all_types_rule": {
+     "units_left_out": 18,
+     "estimate": -0.017672510731651436,
+     "low": -0.08749677981125531,
+     "high": 0.05827653073268946,
+     "p_above": 0.6625,
+     "no_value_share": 0.0
+    },
+    "corrosion_pairs_rule": {
+     "units_left_out": 23,
+     "estimate": -0.02658601209570688,
+     "low": -0.10342828759235023,
+     "high": 0.0538774583543189,
+     "p_above": 0.7289,
+     "no_value_share": 0.0
+    }
+   },
+   "bulk_offices": 12,
+   "bulk_damages_by_region": {
+    "北海道": 155,
+    "近畿": 43,
+    "四国": 23,
+    "九州": 6,
+    "中国": 6
+   },
+   "bulk_worse_by_type": {
+    "床版ひびわれ": 91,
+    "腐食": 83,
+    "ひびわれ": 20,
+    "防食機能の劣化": 5,
+    "漏水・遊離石灰": 5,
+    "補修・補強材の損傷": 3,
+    "うき": 2,
+    "路面の凹凸": 2,
+    "舗装の異常": 1,
+    "その他": 1,
+    "剥離・鉄筋露出": 1
+   },
+   "summary": {
+    "V-H1": {
+     "estimate": 0.7659919350289012,
+     "p_above": 0.0,
+     "supported": null
+    },
+    "primary": false,
+    "office_test": {
+     "offices": 12,
+     "known_offices": 12,
+     "known_offices_with_5_damages": 11,
+     "unit_fallbacks": 0,
+     "above_half": 4,
+     "office_means": [
+      {
+       "mean": 0.1702,
+       "damages": 90
+      },
+      {
+       "mean": 0.2386,
+       "damages": 5
+      },
+      {
+       "mean": 0.3667,
+       "damages": 6
+      },
+      {
+       "mean": 0.3959,
+       "damages": 4
+      },
+      {
+       "mean": 0.3998,
+       "damages": 24
+      },
+      {
+       "mean": 0.4151,
+       "damages": 9
+      },
+      {
+       "mean": 0.4236,
+       "damages": 23
+      },
+      {
+       "mean": 0.4433,
+       "damages": 10
+      },
+      {
+       "mean": 0.5119,
+       "damages": 11
+      },
+      {
+       "mean": 0.5229,
+       "damages": 13
+      },
+      {
+       "mean": 0.623,
+       "damages": 6
+      },
+      {
+       "mean": 0.767,
+       "damages": 8
+      }
+     ],
+     "mean_of_office_means": 0.4398301880421846,
+     "t": -1.3165391370462591,
+     "p": 0.8926178838905255,
+     "zero_spread": false,
+     "units": 18,
+     "damages": 209,
+     "enough_to_read": true
+    },
+    "auroc": 0.38531849864187595
+   }
+  }
+ }
+}

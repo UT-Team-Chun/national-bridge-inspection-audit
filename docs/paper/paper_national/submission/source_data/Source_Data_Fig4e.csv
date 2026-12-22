@@ -1,0 +1,15 @@
+"Source Data, Fig. 4e"
+Panel,"The other regions minus Hokkaido and Shikoku in the corrosion-worsening AUROC, two national cohorts, three scores (Fine-tuned rater (internal key E7))"
+Units,difference in AUROC (other regions minus Hokkaido and Shikoku)
+n,"as Fig4d, national cohorts"
+Generating script,docs/paper/paper_national/scripts/fig_scoring.py
+Input files,docs/research/measurements/national_s1/answer_scoring.json; docs/research/measurements/national_s1_confirm/answer_scoring.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+
+Cohort,Score,Difference estimate,95% CI low,95% CI high,AUROC other regions (not plotted),AUROC Hokkaido and Shikoku (not plotted)
+"Nine regions, FY2024",Merged family score,0.15599457372202624,0.022081027395685505,0.25549550942165106,0.6200536081444653,0.46405903442243907
+"Nine regions, FY2024",Coating answers left out,0.15840840119312827,0.02736081824120568,0.27333021632346594,0.6690141869066846,0.5106057857135563
+"Nine regions, FY2024",Corrosion answers only,0.07897381182759222,-0.005608549246494392,0.15929824546078028,0.6632412326188257,0.5842674207912335
+FY2025 cohort,Merged family score,0.04576489139377016,-0.039514323584675715,0.1301568049248085,0.6441895278657335,0.5984246364719633
+FY2025 cohort,Coating answers left out,0.06490505367900357,-0.009052494874029782,0.14256768368058872,0.6668201969055068,0.6019151432265032
+FY2025 cohort,Corrosion answers only,0.04432032579088108,-0.036625605819562305,0.1305845045885576,0.6525210247098634,0.6082006989189823

@@ -1,0 +1,17 @@
+"Source Data, Supplementary Fig. 6c"
+Panel,"Office means of the placement of bulk-recorded worsenings among other worsenings of the same region and type, FY2024 (exploratory)"
+Units,mean placement (0 to 1; 0.5 = no difference)
+n,6 offices; 215 recorded worsenings placed
+Generating script,docs/paper/paper_national/scripts/fig_bulk.py
+Input files,docs/research/measurements/national_s1/explore_bulk_db/nat-site.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names. Offices are letters assigned in the order of their means (not names or codes), and their damage counts are binned, as in the figure, so that no office can be recognised from its count."
+Note,"3 of 6 offices above 0.5; one-sided t-test across offices: t = 0.1462, p = 0.4447."
+Note,AUROC within region-and-type strata: 0.6493 (office-bootstrap 95% interval 0.4076 to 0.7031).
+
+"Office (letter, in the order of its mean)",Mean placement among other worsenings,"Damages (binned, as the symbol size)"
+A,0.2381,fewer than 10
+B,0.4623,fewer than 10
+C,0.4708,fewer than 10
+D,0.5449,10 to 49
+E,0.6455,50 or more
+F,0.6966,50 or more

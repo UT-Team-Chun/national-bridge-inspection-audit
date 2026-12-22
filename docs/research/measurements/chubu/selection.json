@@ -1,0 +1,15 @@
+{
+ "damages_current": 213746,
+ "damages_previous": 10701,
+ "damages_paired": 8970,
+ "bridges_paired": 644,
+ "damages_within_eligible": 24375,
+ "damages_within_chosen": 4000,
+ "photos": {
+  "pairs": 28641,
+  "within": 10250,
+  "sample": 5000
+ },
+ "photos_total": 43366,
+ "main_task_photos": 259584
+}

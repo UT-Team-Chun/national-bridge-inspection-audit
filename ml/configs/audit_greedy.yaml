@@ -1,0 +1,21 @@
+# The audit with the greedy answers only (exploration on half A while the 8-sample jobs of wave
+# P1-W1 wait in the queue): the previous and the current photographs are read by the same number
+# of answers, so that their noise is alike. The pre-registered audit uses configs/audit.yaml.
+root: ../../data/derived/inspection_vlm/v1
+raters:
+  E7:
+    greedy:
+      - eval/e7p2_stepfinal_val/outputs.jsonl
+      - eval/e7p2_stepfinal_calib/outputs.jsonl
+      - eval/test-e7p2-id/outputs.jsonl
+      - eval/test-e7p2-temporal/outputs.jsonl
+      - eval/test-e7p2-ood/outputs.jsonl
+      - eval/p1-e7-prev/outputs.jsonl
+  E14:
+    greedy:
+      - eval/e14p2_step600_val/outputs.jsonl
+      - eval/e14p2_step600_calib/outputs.jsonl
+      - eval/test-e14p2-id/outputs.jsonl
+      - eval/test-e14p2-temporal/outputs.jsonl
+      - eval/test-e14p2-ood/outputs.jsonl
+      - eval/p1-e14-prev/outputs.jsonl

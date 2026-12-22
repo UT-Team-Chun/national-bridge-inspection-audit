@@ -1,0 +1,110 @@
+{
+ "config": "configs/audit.yaml",
+ "half": "all",
+ "cracking_pairs": 1565,
+ "with_widths": 1224,
+ "raters": {
+  "E7": {
+   "pairs": 1224,
+   "counts": {
+    "better|narrower": 10,
+    "better|same": 6,
+    "same|narrower": 83,
+    "same|same": 985,
+    "same|wider": 98,
+    "worse|narrower": 2,
+    "worse|same": 10,
+    "worse|wider": 30
+   },
+   "median_width_change_when_wider": 0.2,
+   "wider_vs_same": {
+    "estimate": 0.6146243416333798,
+    "low": 0.5451849102640718,
+    "high": 0.6729578879631012,
+    "p_above": 0.0005,
+    "positive": 128,
+    "control": 1001
+   },
+   "wider_vs_same_recorded_unchanged": {
+    "estimate": 0.6074488207148074,
+    "low": 0.5344436597575557,
+    "high": 0.6635420687626864,
+    "p_above": 0.0015,
+    "positive": 98,
+    "control": 985
+   },
+   "narrower_vs_same": {
+    "estimate": 0.5406400567901166,
+    "low": 0.415706823505062,
+    "high": 0.6115035796735652,
+    "p_above": 0.251,
+    "positive": 95,
+    "control": 1001
+   },
+   "narrower_vs_same_recorded_unchanged": {
+    "estimate": 0.5346918144124266,
+    "low": 0.40076254616771834,
+    "high": 0.6075726946308865,
+    "p_above": 0.2905,
+    "positive": 83,
+    "control": 985
+   },
+   "spearman": {
+    "estimate": 0.141357807112027,
+    "low": 0.05289270170246534,
+    "high": 0.23311580715530605
+   }
+  },
+  "E14": {
+   "pairs": 1224,
+   "counts": {
+    "better|narrower": 10,
+    "better|same": 6,
+    "same|narrower": 83,
+    "same|same": 985,
+    "same|wider": 98,
+    "worse|narrower": 2,
+    "worse|same": 10,
+    "worse|wider": 30
+   },
+   "median_width_change_when_wider": 0.2,
+   "wider_vs_same": {
+    "estimate": 0.6030800098789346,
+    "low": 0.5312617031516855,
+    "high": 0.6664286457584886,
+    "p_above": 0.004,
+    "positive": 128,
+    "control": 1001
+   },
+   "wider_vs_same_recorded_unchanged": {
+    "estimate": 0.5959409452960466,
+    "low": 0.5242755723710597,
+    "high": 0.6569069479049642,
+    "p_above": 0.004,
+    "positive": 98,
+    "control": 985
+   },
+   "narrower_vs_same": {
+    "estimate": 0.5404164989181224,
+    "low": 0.4440230909260216,
+    "high": 0.6078233383883472,
+    "p_above": 0.1585,
+    "positive": 95,
+    "control": 1001
+   },
+   "narrower_vs_same_recorded_unchanged": {
+    "estimate": 0.5355852170676156,
+    "low": 0.43657352168290364,
+    "high": 0.6004270288563098,
+    "p_above": 0.1945,
+    "positive": 83,
+    "control": 985
+   },
+   "spearman": {
+    "estimate": 0.1379964079800808,
+    "low": 0.06081789573199611,
+    "high": 0.216279738741003
+   }
+  }
+ }
+}

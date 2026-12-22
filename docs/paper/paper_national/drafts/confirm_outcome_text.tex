@@ -1,0 +1,107 @@
+% Text for the FY2025 confirmation cohort, written on 4 December 2026 before any confirmation answer
+% was read: seven of the eight answer files were on the NAS, unread, and the answers record was not
+% yet committed. It follows the readings fixed in section 6 of the plan
+% (docs/research/2026-11-30_national_s1_confirm_preregistration.md) and section 4 of both addenda
+% (docs/research/2026-12-01_national_s1_confirm_bulk_addendum.md,
+% docs/research/2026-12-02_national_s1_confirm_sides_addendum.md).
+%
+% After the analyses, the pieces that match the decisions replace the TODOs in 00_abstract.tex,
+% 02_results.tex (two places) and 03_discussion.tex. [[...]] marks a value copied from
+% figures/table_confirm.tex (written by scripts/table_confirm.py) or from the output of
+% alg/scripts/s_20261204_confirm_results_tables.py. Nothing else changes:
+% if a case below does not fit what the analyses return, the mismatch is reported as such, and the
+% text is not rewritten to suit the numbers.
+%
+% Cases (decisions of the fine-tuned rater, Holm over the three worsening questions):
+%   A   repairs not visible (V-H1 not supported): V-H2 to V-H4 not decided, descriptions not read
+%   B   V-H3 and V-H4 supported
+%   C   V-H3 supported, V-H4 not supported
+%   D1  V-H3 not supported, V-H4 supported
+%   D2  V-H3 not supported, V-H4 not supported
+% V-H2 (cracking) is written separately (K+, K-). A question with fewer than 15 recorded worsenings is
+% not tested (N). Hypothesis labels stay in these comments only; the paper names the questions.
+
+%% ---------------------------------------------------------------------------------------------
+%% 1. Abstract: one sentence of at most 13 words (replaces the \TODO in 00_abstract.tex).
+%% The sentence before it ends "... exploratory analyses placed the shortfall in two regions."
+% A:  On 2,354 newly inspected bridges, repairs were not visible, so nothing was decided.
+% B:  A pre-registered test on 2,354 newly inspected bridges confirmed this regional gap.
+% C:  On 2,354 newly inspected bridges, corrosion worsening was barely visible anywhere, least there.
+% D1, D2:  A pre-registered test on 2,354 newly inspected bridges did not confirm this gap.
+% If cracking (K-) is not supported, the sentence says so first, within the same 13 words, e.g. for B:
+%     On 2,354 new bridges, the gap recurred but cracking worsening was not visible.
+
+%% ---------------------------------------------------------------------------------------------
+%% 2. Results, replacing the first \TODO (after "... did not differ between regions in a way that
+%% would explain the gap (Methods).")
+
+% Every case begins:
+To test the regional difference on bridges that had entered no earlier analysis, we fixed four questions on 1 December 2026, before requesting any FY2025 report, and asked them of 2,354 bridges inspected in FY2025: every eligible bridge in Hokkaido (806) and Shikoku (578) and 150 in each other region (Okinawa 70, all eligible). % src: docs/research/2026-11-30_national_s1_confirm_preregistration.md
+The cohort gave [[pairs]] damage pairs, among them [[worse_corrosion_focus]] recorded worsenings of corrosion in Hokkaido and Shikoku and [[worse_corrosion_other]] in the other seven regions. % src: docs/research/measurements/national_s1_confirm/contrast.json
+Each worsening question compares damages recorded worse with damages recorded unchanged within a region, so a regional shift in how photographs look cancels out (Methods). % src: docs/research/2026-11-30_national_s1_confirm_preregistration.md
+
+% A:
+Repairs were not visible in this cohort (AUROC [[repair]], [[repair_lo]]--[[repair_hi]]; one-sided $p=[[repair_p]]$). % src: docs/research/measurements/national_s1_confirm/audit/audit.json
+As the plan specified, the three questions about worsening were therefore not decided, and their estimates are given in Table~\ref{tab:prereg} without decisions. % src: docs/research/2026-11-30_national_s1_confirm_preregistration.md
+
+% B, C, D1, D2 begin:
+Repairs were visible (AUROC [[repair]], [[repair_lo]]--[[repair_hi]]), which the plan required before the three questions about worsening could be decided (Table~\ref{tab:prereg}). % src: docs/research/measurements/national_s1_confirm/audit/audit.json
+
+% K+:
+Recorded worsening of concrete cracking followed the photographs within regions ([[crack]], [[crack_lo]]--[[crack_hi]]; Holm-adjusted $p=[[crack_p]]$), as in every earlier analysis. % src: docs/research/measurements/national_s1_confirm/contrast.json
+% K-:
+Recorded worsening of concrete cracking did not clearly follow the photographs within regions ([[crack]], [[crack_lo]]--[[crack_hi]]; Holm-adjusted $p=[[crack_p]]$), unlike in every earlier analysis. % src: docs/research/measurements/national_s1_confirm/contrast.json
+% Either way, add: The values of single regions are descriptive (Supplementary Table [[k]]).
+
+% B:
+Within the other seven regions, recorded worsening of corrosion followed the photographs ([[other]], [[other_lo]]--[[other_hi]]; Holm-adjusted $p=[[other_p]]$). In Hokkaido and Shikoku it did so less: the within-region AUROC was lower there by [[diff]] ([[diff_lo]] to [[diff_hi]]; Holm-adjusted $p=[[diff_p]]$; Fig.~3b). % src: docs/research/measurements/national_s1_confirm/contrast.json
+The pattern seen in the FY2024 exploration thus recurred on bridges that had entered no earlier analysis.
+
+% C (the plan puts the weakness everywhere before the regional difference):
+Within the other seven regions, recorded worsening of corrosion did not clearly follow the photographs ([[other]], [[other_lo]]--[[other_hi]]; Holm-adjusted $p=[[other_p]]$). In Hokkaido and Shikoku the within-region AUROC was lower still, by [[diff]] ([[diff_lo]] to [[diff_hi]]; Holm-adjusted $p=[[diff_p]]$; Fig.~3b). % src: docs/research/measurements/national_s1_confirm/contrast.json
+On new bridges, recorded worsening of corrosion was hard to see in the photographs in every region, and hardest in the two regions found in the exploration.
+
+% B and C continue:
+The test pools the two regions, and Hokkaido carries most of its weight. Their separate values are descriptive (Fig.~3a), and we make no claim about Shikoku alone. % src: docs/research/2026-11-30_national_s1_confirm_preregistration.md
+The test does not tell whether record keeping, photography or deterioration produces the difference.
+
+% D1:
+Within the other seven regions, recorded worsening of corrosion followed the photographs ([[other]], [[other_lo]]--[[other_hi]]; Holm-adjusted $p=[[other_p]]$), but the within-region AUROC was not lower in Hokkaido and Shikoku (difference [[diff]], [[diff_lo]] to [[diff_hi]]; Holm-adjusted $p=[[diff_p]]$; Fig.~3b). % src: docs/research/measurements/national_s1_confirm/contrast.json
+% D2:
+Recorded worsening of corrosion did not clearly follow the photographs within the other seven regions ([[other]], [[other_lo]]--[[other_hi]]; Holm-adjusted $p=[[other_p]]$), and the within-region AUROC was not lower in Hokkaido and Shikoku (difference [[diff]], [[diff_lo]] to [[diff_hi]]; Holm-adjusted $p=[[diff_p]]$; Fig.~3b). % src: docs/research/measurements/national_s1_confirm/contrast.json
+% D1 and D2 continue:
+The test had a probability of 0.99 of detecting a true difference of 0.10, so on new bridges the regional difference seen in the FY2024 exploration is smaller than that, or absent. % src: docs/research/2026-11-30_national_s1_confirm_preregistration.md
+
+% N (any question with fewer than 15 recorded worsenings):
+% Fewer than 15 worsenings of [[type / group]] were recorded, so that question was not tested.
+
+% B, C, D1, D2 end:
+The pre-specified sensitivity analyses of the regional difference gave [[diff_site]] ([[lo]] to [[hi]]) without the site with the most corrosion worsenings, an interval of [[lo]] to [[hi]] with offices as bootstrap clusters ([[n_no_office]] damages without a known office kept their site units), and [[diff_bd]] ([[lo]] to [[hi]]) with worsening restricted to grades b to d (Fig.~3b). % src: docs/research/measurements/national_s1_confirm/contrast.json
+Repairs exceeded 0.70 with a lower bound above 0.5 in [[j]] of the [[k]] regions with at least 30 recorded improvements, against 4 of 7 in FY2024; in this cohort the criterion is descriptive. % src: docs/research/measurements/national_s1_confirm/audit/audit.json; docs/research/2026-11-29_national_s1_results.md
+The reinforcement-learned rater gave [[E14 summary in one clause]] (Supplementary Table [[k]]).
+
+%% ---------------------------------------------------------------------------------------------
+%% 3. Results, replacing the second \TODO (end of "Sites where nearly every damage was recorded worse")
+
+% Descriptions not read because repairs were not visible (A):
+Because repairs were not visible in the FY2025 cohort, the two pre-specified descriptions of these sites were not read (Fig.~4e,f). % src: docs/research/2026-12-01_national_s1_confirm_bulk_addendum.md; docs/research/2026-12-02_national_s1_confirm_sides_addendum.md
+
+% Too few (repairs visible, but fewer than five units, 30 worsenings or three offices with five each):
+In the FY2025 cohort, [[units]] site units met the rule, holding [[damages]] recorded worsenings, with [[offices5]] offices holding five or more. This is below the minimum fixed beforehand (five units, 30 worsenings and three such offices), so the two descriptions were not read (Fig.~4e,f). % src: docs/research/measurements/national_s1_confirm/bulk.json
+
+% Read (repairs visible and the minimum met); the sentence forms are those fixed in the addenda:
+In the FY2025 cohort, [[units]] site units met the rule, holding [[damages]] recorded worsenings in [[offices]] offices. % src: docs/research/measurements/national_s1_confirm/bulk.json
+Compared with other recorded worsenings of the same region and type, the change in the photographs of these worsenings was smaller in [[j]] of [[k]] offices (office mean of the placements above 0.5; mean of the office means [[m]], one-sided $t$-test $p=[[t_p]]$; AUROC within region-and-type strata [[a]], office-bootstrap interval [[a_lo]]--[[a_hi]]; Fig.~4e). % src: docs/research/measurements/national_s1_confirm/bulk.json
+The previous photographs [[looked heavier than / looked lighter than / could not be told apart from]] photographs recorded with the same previous grade, and the current photographs [[looked heavier than / looked lighter than / could not be told apart from]] photographs recorded with the same current grade (Fig.~4f). % src: docs/research/measurements/national_s1_confirm/sides.json
+These values cover the [[n]] bulk-recorded worsenings with comparison photographs on both sides ([[u]] units, [[k]] offices); the other [[n2]] lack a comparison on one side. % src: docs/research/measurements/national_s1_confirm/sides.json
+Both descriptions were specified before the cohort's damage pairs were built and are not tests. The reinforcement-learned rater's values and the FY2024 values stand beside them in Supplementary Table [[k]]. % src: docs/research/2026-12-01_national_s1_confirm_bulk_addendum.md; docs/research/2026-12-02_national_s1_confirm_sides_addendum.md
+% Not to be written, whatever the values (both addenda, section 4): "supported" or "confirmed"; any
+% reason (who inspected, how grades were assigned, photography, deterioration); re-grading,
+% over-grading or reassessment; inspector error; an explanation of the Hokkaido and Shikoku difference.
+
+%% ---------------------------------------------------------------------------------------------
+%% 4. Discussion, replacing the \TODO at the end of its first paragraph
+% A:  On 2,354 bridges inspected a year later, repairs were not visible, so the pre-registered check of the corrosion pattern decided nothing.
+% B:  On 2,354 bridges inspected a year later, a pre-registered test found the same pattern: recorded worsening of corrosion followed the photographs less in Hokkaido and Shikoku than elsewhere.
+% C:  On 2,354 bridges inspected a year later, recorded worsening of corrosion was hard to see in the photographs everywhere, and hardest in Hokkaido and Shikoku.
+% D1, D2:  On 2,354 bridges inspected a year later, a pre-registered test did not find the regional difference, so any such difference is smaller than the exploration suggested.

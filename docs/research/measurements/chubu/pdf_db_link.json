@@ -1,0 +1,29 @@
+{
+ "registry_chubu_bridges_matched_to_karte": 150,
+ "bridges_with_pdf_blocks": 150,
+ "pdf_pairs_on_these_bridges": 820,
+ "db_pairs_on_these_bridges": 816,
+ "db_pairs_without_a_pdf_pair": 0,
+ "links": {
+  "pdf_damages": 22544,
+  "pdf_damages_linked 0": 49,
+  "pdf_damages_linked 1": 22495
+ },
+ "compared": {
+  "change equal": 816,
+  "change pdf=better db=better": 265,
+  "change pdf=same db=same": 493,
+  "change pdf=worse db=worse": 58,
+  "damage_type equal": 816,
+  "g0 equal": 816,
+  "g1 equal": 816,
+  "paired_both": 816,
+  "pdf_pairs_linked_to_no_db_pair": 4
+ },
+ "written": {
+  "pdf_cross": 816,
+  "pdf_within": 2839,
+  "db_cross": 816,
+  "db_within": 715
+ }
+}

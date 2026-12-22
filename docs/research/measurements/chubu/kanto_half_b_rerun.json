@@ -1,0 +1,75 @@
+{
+ "what": "the current cgm_ml.eval.audit on Kanto's confirm half B (configs/audit.yaml, --confirmatory, n_boot 10000, sample 35) against the committed p1_audit/half_b_n8/audit.json",
+ "committed_values_compared": {
+  "E7": 226,
+  "E14": 226
+ },
+ "differing": {
+  "E7": 0,
+  "E14": 0
+ },
+ "decisions": {
+  "E7": {
+   "H1": {
+    "estimate": 0.7847532095975381,
+    "p_above": 0.0,
+    "supported": true
+   },
+   "H2": {
+    "damage_type": "ひびわれ",
+    "tested": true,
+    "estimate": 0.7461949114039074,
+    "p_above": 0.0,
+    "p_holm": 0.0,
+    "supported": true
+   },
+   "H3": {
+    "tested": true,
+    "estimate": 0.6211970048060419,
+    "p_above": 0.0,
+    "p_holm": 0.0,
+    "supported": true
+   },
+   "H4": {
+    "damage_type": "腐食",
+    "tested": true,
+    "estimate": 0.6392940241756995,
+    "p_above": 0.0001,
+    "p_holm": 0.0001,
+    "supported": true
+   },
+   "interpreted": true
+  },
+  "E14": {
+   "H1": {
+    "estimate": 0.7942798240130787,
+    "p_above": 0.0,
+    "supported": true
+   },
+   "H2": {
+    "damage_type": "ひびわれ",
+    "tested": true,
+    "estimate": 0.7228532485233985,
+    "p_above": 0.0007,
+    "p_holm": 0.0007,
+    "supported": true
+   },
+   "H3": {
+    "tested": true,
+    "estimate": 0.6208302490988672,
+    "p_above": 0.0,
+    "p_holm": 0.0,
+    "supported": true
+   },
+   "H4": {
+    "damage_type": "腐食",
+    "tested": true,
+    "estimate": 0.6308452982237103,
+    "p_above": 0.0001,
+    "p_holm": 0.0002,
+    "supported": true
+   },
+   "interpreted": true
+  }
+ }
+}

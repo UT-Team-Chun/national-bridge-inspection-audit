@@ -1,0 +1,18 @@
+"Source Data, Supplementary Fig. 6f"
+Panel,"As d, in the FY2025 cohort of new bridges (pre-specified description)"
+Units,"excess visible severity (0 to 1 scale; photographs of the same side, type and recorded grade elsewhere subtracted)"
+n,"211 bulk-recorded worsenings with comparison photographs on both sides; damages per group: bulk-recorded worse 214, worse elsewhere 1,891, unchanged 18,614, better 1,895"
+Generating script,docs/paper/paper_national/scripts/fig_bulk.py
+Input files,docs/research/measurements/national_s1_confirm/sides.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,Rule's units: office-bootstrap intervals; other groups: site-bootstrap intervals.
+
+Photograph,Group,Excess estimate,95% CI low,95% CI high
+Previous,Rule's units,-0.038386223856407435,-0.06509667413978523,0.016960098899373475
+Previous,Worse elsewhere,-0.0020607790216590743,-0.018857845918064966,0.01499586296430877
+Previous,Unchanged,-0.0008711813597280748,-0.015876914773825124,0.01863888404764048
+Previous,Better,0.01102004074361134,-0.011926888161199276,0.03328264362880109
+Current,Rule's units,0.1517329720064484,-0.03688047585240304,0.25814163334435203
+Current,Worse elsewhere,0.0077459597161835545,-0.006501421150217818,0.02291170333964409
+Current,Unchanged,-0.0006958588072306447,-0.009954823620335798,0.008246807573168124
+Current,Better,-0.0039519119908483285,-0.022519164117728287,0.016689806683520617

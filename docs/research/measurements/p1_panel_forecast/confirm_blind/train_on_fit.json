@@ -1,0 +1,28 @@
+{
+ "roles": [
+  "confirm"
+ ],
+ "trained_on": [
+  "fit"
+ ],
+ "models": [
+  "table",
+  "table_recal",
+  "context_no_office",
+  "physical",
+  "physical_recal"
+ ],
+ "min_coverage": 0.8,
+ "outcomes": {
+  "new": {
+   "train_keys": 451984,
+   "confirm_keys": 444436,
+   "failed_models": []
+  },
+  "worse": {
+   "train_keys": 42341,
+   "confirm_keys": 39851,
+   "failed_models": []
+  }
+ }
+}

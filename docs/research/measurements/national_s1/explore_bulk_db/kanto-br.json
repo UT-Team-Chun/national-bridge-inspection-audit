@@ -1,0 +1,611 @@
+{
+ "region": "関東",
+ "unit": "bridge",
+ "pairs": "/mnt/nas/civil-graph-model/national/repo/data/derived/inspection_vlm/v1/pairs",
+ "n_boot": 2000,
+ "rule": "bulk_contrast.bulk_units (5+ pairs, 80%+ worse)",
+ "cohorts": {
+  "confirm": {
+   "E7": {
+    "units": 323,
+    "pairs": 8222,
+    "worse": 548,
+    "bulk_units": 1,
+    "bulk_pairs": 5,
+    "bulk_bridges": 1,
+    "bulk_offices": 1,
+    "bulk_worse": 4,
+    "bulk_worse_by_type": {
+     "防食機能の劣化": 4
+    },
+    "unit_sizes": {
+     "pairs_per_unit": [
+      6.0,
+      15.0,
+      27.0,
+      58.400000000000034
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 323,
+      "pairs": 8222,
+      "worse": 548,
+      "bulk_units": 1,
+      "bulk_pairs": 5,
+      "bulk_bridges": 1,
+      "bulk_offices": 1,
+      "bulk_worse": 4,
+      "bulk_worse_by_type": {
+       "防食機能の劣化": 4
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 323,
+      "pairs": 8222,
+      "worse": 548,
+      "bulk_units": 0,
+      "bulk_pairs": 0,
+      "bulk_bridges": 0,
+      "bulk_offices": 0,
+      "bulk_worse": 0,
+      "bulk_worse_by_type": {}
+     }
+    },
+    "damages_readable": 8222,
+    "bulk_units_with_readable_damages": 1,
+    "worse_in_bulk": 4,
+    "worse_elsewhere": 544,
+    "strata_with_both": [
+     "関東|防食機能の劣化"
+    ],
+    "office_test": {
+     "damages": 4,
+     "units": 1,
+     "offices": 1,
+     "known_offices": 1,
+     "known_offices_with_5_damages": 0,
+     "unit_fallbacks": 0,
+     "office_means": [
+      {
+       "mean": 0.5208,
+       "damages": 4
+      }
+     ],
+     "above_half": 1,
+     "mean_of_office_means": 0.5208333333333334,
+     "sd_of_office_means": NaN,
+     "zero_spread": false,
+     "t": NaN,
+     "p": NaN
+    },
+    "bulk_auroc": {
+     "estimate": 0.5208333333333334,
+     "low": 0.3958839852008457,
+     "high": 0.625,
+     "p_above": 0.35658914728682173,
+     "no_value_share": 0.355
+    },
+    "bulk_auroc_office_clusters": {
+     "estimate": 0.5208333333333334,
+     "low": 0.4324170761670762,
+     "high": 0.6875422297297293,
+     "p_above": 0.2859375,
+     "no_value_share": 0.36
+    },
+    "bulk_worse_vs_same": {
+     "estimate": 0.5410973376531906,
+     "low": 0.5296282917396627,
+     "high": 0.5512614228324554,
+     "p_above": 0.0
+    },
+    "other_worse_vs_same": {
+     "estimate": 0.5712301287256697,
+     "low": 0.4668258758458304,
+     "high": 0.6540041528773002,
+     "p_above": 0.096
+    },
+    "corrosion": {
+     "bulk_worse_vs_same": {
+      "estimate": NaN,
+      "low": NaN,
+      "high": NaN,
+      "p_above": NaN
+     },
+     "other_worse_vs_same": {
+      "estimate": 0.6105616280103083,
+      "low": 0.5684104605218164,
+      "high": 0.6494063221308441,
+      "p_above": 0.0
+     }
+    }
+   },
+   "E14": {
+    "units": 323,
+    "pairs": 8222,
+    "worse": 548,
+    "bulk_units": 1,
+    "bulk_pairs": 5,
+    "bulk_bridges": 1,
+    "bulk_offices": 1,
+    "bulk_worse": 4,
+    "bulk_worse_by_type": {
+     "防食機能の劣化": 4
+    },
+    "unit_sizes": {
+     "pairs_per_unit": [
+      6.0,
+      15.0,
+      27.0,
+      58.400000000000034
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 323,
+      "pairs": 8222,
+      "worse": 548,
+      "bulk_units": 1,
+      "bulk_pairs": 5,
+      "bulk_bridges": 1,
+      "bulk_offices": 1,
+      "bulk_worse": 4,
+      "bulk_worse_by_type": {
+       "防食機能の劣化": 4
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 323,
+      "pairs": 8222,
+      "worse": 548,
+      "bulk_units": 0,
+      "bulk_pairs": 0,
+      "bulk_bridges": 0,
+      "bulk_offices": 0,
+      "bulk_worse": 0,
+      "bulk_worse_by_type": {}
+     }
+    },
+    "damages_readable": 8222,
+    "bulk_units_with_readable_damages": 1,
+    "worse_in_bulk": 4,
+    "worse_elsewhere": 544,
+    "strata_with_both": [
+     "関東|防食機能の劣化"
+    ],
+    "office_test": {
+     "damages": 4,
+     "units": 1,
+     "offices": 1,
+     "known_offices": 1,
+     "known_offices_with_5_damages": 0,
+     "unit_fallbacks": 0,
+     "office_means": [
+      {
+       "mean": 0.5781,
+       "damages": 4
+      }
+     ],
+     "above_half": 1,
+     "mean_of_office_means": 0.578125,
+     "sd_of_office_means": NaN,
+     "zero_spread": false,
+     "t": NaN,
+     "p": NaN
+    },
+    "bulk_auroc": {
+     "estimate": 0.578125,
+     "low": 0.45270743534482755,
+     "high": 0.6923124999999999,
+     "p_above": 0.09922480620155039,
+     "no_value_share": 0.355
+    },
+    "bulk_auroc_office_clusters": {
+     "estimate": 0.578125,
+     "low": 0.4599583333333334,
+     "high": 0.7760850694444442,
+     "p_above": 0.0796875,
+     "no_value_share": 0.36
+    },
+    "bulk_worse_vs_same": {
+     "estimate": 0.5438794196365686,
+     "low": 0.532589575382783,
+     "high": 0.5550557978068674,
+     "p_above": 0.0
+    },
+    "other_worse_vs_same": {
+     "estimate": 0.5846656374551512,
+     "low": 0.47320234360983615,
+     "high": 0.671296968986894,
+     "p_above": 0.0685
+    },
+    "corrosion": {
+     "bulk_worse_vs_same": {
+      "estimate": NaN,
+      "low": NaN,
+      "high": NaN,
+      "p_above": NaN
+     },
+     "other_worse_vs_same": {
+      "estimate": 0.6304052252732605,
+      "low": 0.589328420008999,
+      "high": 0.6670290884827812,
+      "p_above": 0.0
+     }
+    }
+   }
+  },
+  "fit": {
+   "E7": {
+    "units": 261,
+    "pairs": 6285,
+    "worse": 259,
+    "bulk_units": 1,
+    "bulk_pairs": 7,
+    "bulk_bridges": 1,
+    "bulk_offices": 1,
+    "bulk_worse": 6,
+    "bulk_worse_by_type": {
+     "腐食": 5,
+     "防食機能の劣化": 1
+    },
+    "unit_sizes": {
+     "pairs_per_unit": [
+      7.0,
+      13.0,
+      26.0,
+      54.0
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 261,
+      "pairs": 6285,
+      "worse": 259,
+      "bulk_units": 1,
+      "bulk_pairs": 7,
+      "bulk_bridges": 1,
+      "bulk_offices": 1,
+      "bulk_worse": 6,
+      "bulk_worse_by_type": {
+       "腐食": 5,
+       "防食機能の劣化": 1
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 261,
+      "pairs": 6285,
+      "worse": 259,
+      "bulk_units": 0,
+      "bulk_pairs": 0,
+      "bulk_bridges": 0,
+      "bulk_offices": 0,
+      "bulk_worse": 0,
+      "bulk_worse_by_type": {}
+     }
+    },
+    "damages_readable": 0
+   },
+   "E14": {
+    "units": 261,
+    "pairs": 6285,
+    "worse": 259,
+    "bulk_units": 1,
+    "bulk_pairs": 7,
+    "bulk_bridges": 1,
+    "bulk_offices": 1,
+    "bulk_worse": 6,
+    "bulk_worse_by_type": {
+     "腐食": 5,
+     "防食機能の劣化": 1
+    },
+    "unit_sizes": {
+     "pairs_per_unit": [
+      7.0,
+      13.0,
+      26.0,
+      54.0
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 261,
+      "pairs": 6285,
+      "worse": 259,
+      "bulk_units": 1,
+      "bulk_pairs": 7,
+      "bulk_bridges": 1,
+      "bulk_offices": 1,
+      "bulk_worse": 6,
+      "bulk_worse_by_type": {
+       "腐食": 5,
+       "防食機能の劣化": 1
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 261,
+      "pairs": 6285,
+      "worse": 259,
+      "bulk_units": 0,
+      "bulk_pairs": 0,
+      "bulk_bridges": 0,
+      "bulk_offices": 0,
+      "bulk_worse": 0,
+      "bulk_worse_by_type": {}
+     }
+    },
+    "damages_readable": 0
+   }
+  },
+  "all": {
+   "E7": {
+    "units": 584,
+    "pairs": 14507,
+    "worse": 807,
+    "bulk_units": 2,
+    "bulk_pairs": 12,
+    "bulk_bridges": 1,
+    "bulk_offices": 2,
+    "bulk_worse": 10,
+    "bulk_worse_by_type": {
+     "腐食": 5,
+     "防食機能の劣化": 5
+    },
+    "unit_sizes": {
+     "pairs_per_unit": [
+      6.75,
+      14.0,
+      26.0,
+      55.700000000000045
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 584,
+      "pairs": 14507,
+      "worse": 807,
+      "bulk_units": 2,
+      "bulk_pairs": 12,
+      "bulk_bridges": 2,
+      "bulk_offices": 2,
+      "bulk_worse": 10,
+      "bulk_worse_by_type": {
+       "腐食": 5,
+       "防食機能の劣化": 5
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 584,
+      "pairs": 14507,
+      "worse": 807,
+      "bulk_units": 0,
+      "bulk_pairs": 0,
+      "bulk_bridges": 0,
+      "bulk_offices": 0,
+      "bulk_worse": 0,
+      "bulk_worse_by_type": {}
+     }
+    },
+    "damages_readable": 8222,
+    "bulk_units_with_readable_damages": 1,
+    "worse_in_bulk": 4,
+    "worse_elsewhere": 544,
+    "strata_with_both": [
+     "関東|防食機能の劣化"
+    ],
+    "office_test": {
+     "damages": 4,
+     "units": 1,
+     "offices": 1,
+     "known_offices": 1,
+     "known_offices_with_5_damages": 0,
+     "unit_fallbacks": 0,
+     "office_means": [
+      {
+       "mean": 0.5208,
+       "damages": 4
+      }
+     ],
+     "above_half": 1,
+     "mean_of_office_means": 0.5208333333333334,
+     "sd_of_office_means": NaN,
+     "zero_spread": false,
+     "t": NaN,
+     "p": NaN
+    },
+    "bulk_auroc": {
+     "estimate": 0.5208333333333334,
+     "low": 0.3958839852008457,
+     "high": 0.625,
+     "p_above": 0.35658914728682173,
+     "no_value_share": 0.355
+    },
+    "bulk_auroc_office_clusters": {
+     "estimate": 0.5208333333333334,
+     "low": 0.4324170761670762,
+     "high": 0.6875422297297293,
+     "p_above": 0.2859375,
+     "no_value_share": 0.36
+    },
+    "bulk_worse_vs_same": {
+     "estimate": 0.5410973376531906,
+     "low": 0.5296282917396627,
+     "high": 0.5512614228324554,
+     "p_above": 0.0
+    },
+    "other_worse_vs_same": {
+     "estimate": 0.5712301287256697,
+     "low": 0.4668258758458304,
+     "high": 0.6540041528773002,
+     "p_above": 0.096
+    },
+    "corrosion": {
+     "bulk_worse_vs_same": {
+      "estimate": NaN,
+      "low": NaN,
+      "high": NaN,
+      "p_above": NaN
+     },
+     "other_worse_vs_same": {
+      "estimate": 0.6105616280103083,
+      "low": 0.5684104605218164,
+      "high": 0.6494063221308441,
+      "p_above": 0.0
+     }
+    }
+   },
+   "E14": {
+    "units": 584,
+    "pairs": 14507,
+    "worse": 807,
+    "bulk_units": 2,
+    "bulk_pairs": 12,
+    "bulk_bridges": 1,
+    "bulk_offices": 2,
+    "bulk_worse": 10,
+    "bulk_worse_by_type": {
+     "腐食": 5,
+     "防食機能の劣化": 5
+    },
+    "unit_sizes": {
+     "pairs_per_unit": [
+      6.75,
+      14.0,
+      26.0,
+      55.700000000000045
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 584,
+      "pairs": 14507,
+      "worse": 807,
+      "bulk_units": 2,
+      "bulk_pairs": 12,
+      "bulk_bridges": 2,
+      "bulk_offices": 2,
+      "bulk_worse": 10,
+      "bulk_worse_by_type": {
+       "腐食": 5,
+       "防食機能の劣化": 5
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 584,
+      "pairs": 14507,
+      "worse": 807,
+      "bulk_units": 0,
+      "bulk_pairs": 0,
+      "bulk_bridges": 0,
+      "bulk_offices": 0,
+      "bulk_worse": 0,
+      "bulk_worse_by_type": {}
+     }
+    },
+    "damages_readable": 8222,
+    "bulk_units_with_readable_damages": 1,
+    "worse_in_bulk": 4,
+    "worse_elsewhere": 544,
+    "strata_with_both": [
+     "関東|防食機能の劣化"
+    ],
+    "office_test": {
+     "damages": 4,
+     "units": 1,
+     "offices": 1,
+     "known_offices": 1,
+     "known_offices_with_5_damages": 0,
+     "unit_fallbacks": 0,
+     "office_means": [
+      {
+       "mean": 0.5781,
+       "damages": 4
+      }
+     ],
+     "above_half": 1,
+     "mean_of_office_means": 0.578125,
+     "sd_of_office_means": NaN,
+     "zero_spread": false,
+     "t": NaN,
+     "p": NaN
+    },
+    "bulk_auroc": {
+     "estimate": 0.578125,
+     "low": 0.45270743534482755,
+     "high": 0.6923124999999999,
+     "p_above": 0.09922480620155039,
+     "no_value_share": 0.355
+    },
+    "bulk_auroc_office_clusters": {
+     "estimate": 0.578125,
+     "low": 0.4599583333333334,
+     "high": 0.7760850694444442,
+     "p_above": 0.0796875,
+     "no_value_share": 0.36
+    },
+    "bulk_worse_vs_same": {
+     "estimate": 0.5438794196365686,
+     "low": 0.532589575382783,
+     "high": 0.5550557978068674,
+     "p_above": 0.0
+    },
+    "other_worse_vs_same": {
+     "estimate": 0.5846656374551512,
+     "low": 0.47320234360983615,
+     "high": 0.671296968986894,
+     "p_above": 0.0685
+    },
+    "corrosion": {
+     "bulk_worse_vs_same": {
+      "estimate": NaN,
+      "low": NaN,
+      "high": NaN,
+      "p_above": NaN
+     },
+     "other_worse_vs_same": {
+      "estimate": 0.6304052252732605,
+      "low": 0.589328420008999,
+      "high": 0.6670290884827812,
+      "p_above": 0.0
+     }
+    }
+   }
+  }
+ }
+}

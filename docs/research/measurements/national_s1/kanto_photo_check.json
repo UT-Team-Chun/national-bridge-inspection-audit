@@ -1,0 +1,42 @@
+{
+ "totals": {
+  "bridges": 33,
+  "current_matched": 6427,
+  "current_same_damage_type": 6414,
+  "current_same_date": 6427,
+  "current_same_element_no": 6423,
+  "current_same_grade": 6425,
+  "current_same_previous_grade": 6425,
+  "current_unmatched": 638,
+  "current_unmatched photo_no 9 | year (none)": 638,
+  "tbl_photos_current": 7065,
+  "tbl_photos_previous": 1047,
+  "pdf_current": 7065,
+  "pdf_current_placeholder": 638,
+  "pdf_current_with_image": 6427,
+  "pdf_previous": 1047,
+  "pdf_previous_placeholder": 0,
+  "pdf_previous_with_image": 1047,
+  "previous_matched": 1047,
+  "previous_same_damage_type": 1046,
+  "previous_same_date": 1047,
+  "previous_same_element_no": 1046,
+  "previous_same_grade": 1046,
+  "previous_same_previous_grade": 1046
+ },
+ "pairs": 692,
+ "image_sizes": {
+  "current 1023x768": 2034,
+  "current 1279x960": 1823,
+  "current 1598x1200": 1528,
+  "previous 1279x960": 499,
+  "current 1199x900": 234,
+  "previous 1023x768": 226,
+  "current 799x600": 124,
+  "current 639x480": 116,
+  "previous 799x600": 85,
+  "current 1798x1200": 70,
+  "current 604x454": 67,
+  "current 639x425": 63
+ }
+}

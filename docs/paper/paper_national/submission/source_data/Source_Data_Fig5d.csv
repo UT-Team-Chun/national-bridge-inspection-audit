@@ -1,0 +1,14 @@
+"Source Data, Fig. 5d"
+Panel,"Degrees-of-freedom-adjusted within-office bridge variance explained by each operational tier against photographed change (~2%), plus 41-office national repetition-versus-worsening summary"
+Units,adjusted within-office variance explained (%); Spearman rho
+n,422 to 477 Kanto bridges (variance shares); 41 national offices with >= 40 measured and graded keys
+Generating script,docs/paper/paper_national/scripts/fig_records.py
+Input files,docs/research/measurements/institutional_dynamics.json; docs/research/measurements/flagship_round2_extras.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+
+Tier or summary,Distinct groups (n),Carry-over within-office variance explained (%),Worsening within-office variance explained (%),National 41-office Spearman rho,National 41-office p value
+Maintenance sub-office,44,26.71,7.090000000000001,,
+Inspection year-month,77,16.66,11.04,,
+Multi-bridge site cluster,259,51.31,28.96,,
+Photographed visible change benchmark (reference line),,,2.0,,
+National offices excess carry-over vs worsening (inset),41,,,-0.3554,0.0226

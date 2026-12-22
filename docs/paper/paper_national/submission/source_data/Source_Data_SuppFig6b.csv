@@ -1,0 +1,15 @@
+"Source Data, Supplementary Fig. 6b"
+Panel,"AUROC against unchanged records for bulk-recorded worsenings and other worsenings, and for corrosion worsening without the bulk units, FY2024 (Fine-tuned rater (internal key E7))"
+Units,"AUROC (dimensionless, 0 to 1)"
+n,recorded worsenings per row (column 'n worse')
+Generating script,docs/paper/paper_national/scripts/fig_bulk.py
+Input files,docs/research/measurements/national_s1/explore_bulk_all/bulk/audit.json; docs/research/measurements/national_s1/explore_bulk_all/rest/audit.json; docs/research/measurements/national_s1/audit/audit.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,Site-unit bootstrap intervals.
+
+Row,n worse,AUROC estimate,95% CI low,95% CI high
+"Rule's units, all types",217,0.3861895701688614,0.3351852501631143,0.6013655508092082
+"Elsewhere, all types",1001,0.5788316369476766,0.5393495448425132,0.6133071382618857
+"Rule's units, corrosion",137,0.3629499696212447,0.2671284167133095,0.6353629584411714
+"Elsewhere, corrosion",447,0.5765304839981389,0.5095939062629906,0.6292686796038125
+"All units, corrosion",584,0.5264268359336963,0.4500995813775953,0.6007796556346695

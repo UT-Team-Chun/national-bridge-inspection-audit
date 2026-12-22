@@ -1,0 +1,17 @@
+"Source Data, Supplementary Fig. 4c"
+Panel,"Nine regions: shares of damages recorded worse, unchanged and better whose visible change exceeds the same-inspection noise floor upward (looks heavier) or downward (looks milder) (Fine-tuned rater (internal key E7))"
+Units,share of damages (%)
+n,"12,960 damages (column 'Damages' per recorded change)"
+Generating script,docs/paper/paper_national/scripts/fig_floor_shares.py
+Input files,docs/research/measurements/national_s1/explore_visible_shares/shares.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,Intervals from site-unit bootstraps.
+Note,Noise floor: 90th percentile of the absolute difference in visible severity between two photographs of one damage at the same inspection.
+
+Recorded change,Damages,Direction,Share estimate (%),95% CI low (%),95% CI high (%)
+Recorded worse,1218,Looks heavier,3.9408866995073892,2.6121696436930972,5.358652979102713
+Recorded worse,1218,Looks milder,4.1871921182266005,2.2653323522666464,6.003005201394659
+Recorded unchanged,10393,Looks heavier,4.580005773116521,3.6102692362480515,5.735856877719136
+Recorded unchanged,10393,Looks milder,3.7525257384778214,3.159879235379257,4.349483133943978
+Recorded better,1349,Looks heavier,1.704966641957005,0.9584537013264142,2.68257684730182
+Recorded better,1349,Looks milder,28.76204595997035,24.368030010094614,32.66567464420507

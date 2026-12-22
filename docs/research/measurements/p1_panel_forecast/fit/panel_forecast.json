@@ -1,0 +1,309 @@
+{
+ "roles": [
+  "fit"
+ ],
+ "min_coverage": 0.8,
+ "bridges": 215,
+ "outcomes": {
+  "new": {
+   "n": 451984,
+   "events": 11132,
+   "units": 128,
+   "rate": 0.02463,
+   "models": {
+    "table": {
+     "auroc": {
+      "estimate": 0.90325,
+      "low": 0.87767,
+      "high": 0.92274
+     },
+     "log_loss": {
+      "estimate": 0.07743,
+      "low": 0.06681,
+      "high": 0.09113
+     },
+     "brier": {
+      "estimate": 0.01898,
+      "low": 0.01577,
+      "high": 0.0225
+     },
+     "calibration_slope": 0.9101
+    },
+    "context": {
+     "auroc": {
+      "estimate": 0.93138,
+      "low": 0.91721,
+      "high": 0.94309
+     },
+     "log_loss": {
+      "estimate": 0.06926,
+      "low": 0.05798,
+      "high": 0.08353
+     },
+     "brier": {
+      "estimate": 0.0173,
+      "low": 0.01393,
+      "high": 0.02145
+     },
+     "calibration_slope": 0.8492
+    }
+   },
+   "context_minus_table": {
+    "auroc": {
+     "estimate": 0.02813,
+     "low": 0.01592,
+     "high": 0.04465
+    },
+    "log_loss": {
+     "estimate": -0.00817,
+     "low": -0.01357,
+     "high": -0.00323
+    },
+    "brier": {
+     "estimate": -0.00168,
+     "low": -0.00309,
+     "high": -0.00012
+    }
+   },
+   "pass_marks": {
+    "auroc_gain": false,
+    "log_loss_reduction": 0.1055,
+    "log_loss_reduction_met": true,
+    "context_slope_in_range": false
+   },
+   "by_type": {
+    "防食機能の劣化": {
+     "n": 7585,
+     "events": 3634,
+     "table": 0.6251,
+     "context": 0.8322
+    },
+    "腐食": {
+     "n": 19767,
+     "events": 1629,
+     "table": 0.6027,
+     "context": 0.7781
+    },
+    "その他": {
+     "n": 44956,
+     "events": 1250,
+     "table": 0.642,
+     "context": 0.7789
+    },
+    "うき": {
+     "n": 18512,
+     "events": 628,
+     "table": 0.6275,
+     "context": 0.7804
+    },
+    "変形・欠損": {
+     "n": 45234,
+     "events": 589,
+     "table": 0.8323,
+     "context": 0.8723
+    },
+    "剥離・鉄筋露出": {
+     "n": 17943,
+     "events": 516,
+     "table": 0.6622,
+     "context": 0.742
+    },
+    "土砂詰まり": {
+     "n": 5486,
+     "events": 468,
+     "table": 0.8758,
+     "context": 0.8958
+    },
+    "漏水・滞水": {
+     "n": 39547,
+     "events": 402,
+     "table": 0.8361,
+     "context": 0.8917
+    },
+    "漏水・遊離石灰": {
+     "n": 13039,
+     "events": 393,
+     "table": 0.6299,
+     "context": 0.8317
+    },
+    "補修・補強材の損傷": {
+     "n": 13438,
+     "events": 377,
+     "table": 0.448,
+     "context": 0.8828
+    },
+    "ひびわれ": {
+     "n": 8016,
+     "events": 341,
+     "table": 0.7692,
+     "context": 0.9292
+    },
+    "舗装の異常": {
+     "n": 390,
+     "events": 171,
+     "table": 0.4152,
+     "context": 0.6947
+    },
+    "床版ひびわれ": {
+     "n": 2259,
+     "events": 148,
+     "table": 0.6705,
+     "context": 0.9144
+    },
+    "亀裂": {
+     "n": 22965,
+     "events": 135,
+     "table": 0.7572,
+     "context": 0.8602
+    },
+    "支承部の機能障害": {
+     "n": 5454,
+     "events": 101,
+     "table": 0.661,
+     "context": 0.7089
+    },
+    "ゆるみ・脱落": {
+     "n": 21734,
+     "events": 88,
+     "table": 0.8155,
+     "context": 0.8473
+    },
+    "定着部の異常": {
+     "n": 8233,
+     "events": 82,
+     "table": 0.9011,
+     "context": 0.9399
+    },
+    "路面の凹凸": {
+     "n": 1455,
+     "events": 80,
+     "table": 0.6003,
+     "context": 0.6565
+    }
+   }
+  },
+  "worse": {
+   "n": 42341,
+   "events": 2722,
+   "units": 128,
+   "rate": 0.06429,
+   "models": {
+    "table": {
+     "auroc": {
+      "estimate": 0.74477,
+      "low": 0.69141,
+      "high": 0.78508
+     },
+     "log_loss": {
+      "estimate": 0.22063,
+      "low": 0.17464,
+      "high": 0.2848
+     },
+     "brier": {
+      "estimate": 0.05937,
+      "low": 0.04399,
+      "high": 0.08292
+     },
+     "calibration_slope": 0.6529
+    },
+    "context": {
+     "auroc": {
+      "estimate": 0.79967,
+      "low": 0.74015,
+      "high": 0.8391
+     },
+     "log_loss": {
+      "estimate": 0.21899,
+      "low": 0.17299,
+      "high": 0.2859
+     },
+     "brier": {
+      "estimate": 0.05873,
+      "low": 0.04318,
+      "high": 0.08034
+     },
+     "calibration_slope": 0.6322
+    }
+   },
+   "context_minus_table": {
+    "auroc": {
+     "estimate": 0.05491,
+     "low": 0.01422,
+     "high": 0.09164
+    },
+    "log_loss": {
+     "estimate": -0.00164,
+     "low": -0.01353,
+     "high": 0.01036
+    },
+    "brier": {
+     "estimate": -0.00064,
+     "low": -0.00317,
+     "high": 0.00157
+    }
+   },
+   "pass_marks": {
+    "auroc_gain": true,
+    "log_loss_reduction": 0.0074,
+    "log_loss_reduction_met": false,
+    "context_slope_in_range": false
+   },
+   "by_type": {
+    "防食機能の劣化": {
+     "n": 10127,
+     "events": 1405,
+     "table": 0.5415,
+     "context": 0.717
+    },
+    "腐食": {
+     "n": 6462,
+     "events": 400,
+     "table": 0.5943,
+     "context": 0.6379
+    },
+    "床版ひびわれ": {
+     "n": 8754,
+     "events": 323,
+     "table": 0.6862,
+     "context": 0.8498
+    },
+    "ひびわれ": {
+     "n": 5191,
+     "events": 198,
+     "table": 0.6982,
+     "context": 0.7243
+    },
+    "変形・欠損": {
+     "n": 1523,
+     "events": 91,
+     "table": 0.653,
+     "context": 0.7565
+    },
+    "舗装の異常": {
+     "n": 266,
+     "events": 82,
+     "table": 0.3854,
+     "context": 0.5686
+    },
+    "亀裂": {
+     "n": 1085,
+     "events": 80,
+     "table": 0.6028,
+     "context": 0.5745
+    },
+    "剥離・鉄筋露出": {
+     "n": 2094,
+     "events": 59,
+     "table": 0.745,
+     "context": 0.753
+    },
+    "漏水・遊離石灰": {
+     "n": 5297,
+     "events": 58,
+     "table": 0.6645,
+     "context": 0.8364
+    }
+   }
+  }
+ }
+}

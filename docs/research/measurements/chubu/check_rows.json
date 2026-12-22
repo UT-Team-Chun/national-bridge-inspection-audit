@@ -1,0 +1,42 @@
+{
+ "E7 ../data/derived/inspection_vlm/chubu_v1/eval/chubu-e7-cur/outputs.jsonl": {
+  "rows": 500,
+  "same_label": 0.996,
+  "passes": true
+ },
+ "E7 ../data/derived/inspection_vlm/chubu_v1/eval/chubu-e7-prev/outputs.jsonl": {
+  "rows": 500,
+  "same_label": 1.0,
+  "passes": true
+ },
+ "E14 ../data/derived/inspection_vlm/chubu_v1/eval/chubu-e14-cur/outputs.jsonl": {
+  "rows": 500,
+  "same_label": 0.984,
+  "passes": true
+ },
+ "E14 ../data/derived/inspection_vlm/chubu_v1/eval/chubu-e14-prev/outputs.jsonl": {
+  "rows": 500,
+  "same_label": 0.986,
+  "passes": true
+ },
+ "E7 ../data/derived/inspection_vlm/chubu_v1/eval/chubu-e7-cur-n8/outputs.jsonl": {
+  "rows": 500,
+  "same_modal_label": 0.968,
+  "described": true
+ },
+ "E7 ../data/derived/inspection_vlm/chubu_v1/eval/chubu-e7-prev-n8/outputs.jsonl": {
+  "rows": 500,
+  "same_modal_label": 0.98,
+  "described": true
+ },
+ "E14 ../data/derived/inspection_vlm/chubu_v1/eval/chubu-e14-cur-n8/outputs.jsonl": {
+  "rows": 500,
+  "same_modal_label": 0.992,
+  "described": true
+ },
+ "E14 ../data/derived/inspection_vlm/chubu_v1/eval/chubu-e14-prev-n8/outputs.jsonl": {
+  "rows": 500,
+  "same_modal_label": 0.996,
+  "described": true
+ }
+}

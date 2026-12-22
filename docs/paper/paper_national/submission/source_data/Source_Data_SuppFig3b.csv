@@ -1,0 +1,16 @@
+"Source Data, Supplementary Fig. 3b"
+Panel,Photograph size: change in the mean visible severity when the same photographs are re-encoded at their own size and reduced to 960 and 640 pixels (Fine-tuned rater (internal key E7))
+Units,change in visible severity (re-encoded minus original; severity on a 0 to 1 scale); share (%)
+n,"1,200 photographs (all types); 150 corrosion photographs"
+Generating script,docs/paper/paper_national/scripts/fig_robustness.py
+Input files,docs/research/measurements/national_s1/explore_resolution/same_photo.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,"'Unresized' is the photograph re-encoded at its own size (about 1,280 pixels on the long side)."
+
+Size,Photographs,Damage types,Mean change,95% CI low,95% CI high,Identical greedy answers (%)
+"Unresized (~1,280 px)",1200,All types,0.0015181327160493825,-0.0010132045220212443,0.0038432631474042754,97.41666666666666
+"Unresized (~1,280 px)",150,Corrosion,0.0008024691358024684,-0.007977207977207978,0.008025284900284894,97.41666666666666
+960 px,1200,All types,-0.010403439153439154,-0.019112691821453885,-0.0016482226750921204,88.75
+960 px,150,Corrosion,-0.006481481481481485,-0.030850759736874452,0.024096382051638558,88.75
+640 px,1200,All types,0.0033031580687830704,-0.006663428266240135,0.01349049623985276,80.41666666666667
+640 px,150,Corrosion,-0.004513888888888887,-0.030250567542723206,0.025739271761821836,80.41666666666667

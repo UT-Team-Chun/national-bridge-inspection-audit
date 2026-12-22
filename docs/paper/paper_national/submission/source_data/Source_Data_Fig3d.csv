@@ -1,0 +1,21 @@
+"Source Data, Fig. 3d"
+Panel,Counterfactual single-photograph experiment on 600 FY2025 concrete-cracking photographs: cross-sectional AUROC for severe grades (d or e against b or c)
+Units,"AUROC (dimensionless, 0 to 1)"
+n,600 FY2025 concrete-cracking photographs evaluated across 3 pixel conditions and 4 models
+Generating script,docs/paper/paper_national/scripts/fig_chalk.py
+Input files,docs/research/measurements/national_s1_confirm/chalk_counterfactual.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+
+Model variant,Image condition,Photographs (n),AUROC estimate,Spearman rho with grade
+Fine-tuned (27B),Unmodified,600,0.7641,0.5204
+Fine-tuned (27B),Outer 12% border cropped,600,0.7526,0.5102
+Fine-tuned (27B),Morphologically chalk-suppressed,600,0.6642,0.3138
+RL-tuned (27B),Unmodified,600,0.7535,0.4926
+RL-tuned (27B),Outer 12% border cropped,600,0.7474,0.4995
+RL-tuned (27B),Morphologically chalk-suppressed,600,0.643,0.2848
+Gemma 4 (31B),Unmodified,600,0.7265,0.401
+Gemma 4 (31B),Outer 12% border cropped,600,0.7184,0.4006
+Gemma 4 (31B),Morphologically chalk-suppressed,600,0.6451,0.2554
+Untuned base (27B),Unmodified,600,0.5376,0.0961
+Untuned base (27B),Outer 12% border cropped,600,0.5514,0.126
+Untuned base (27B),Morphologically chalk-suppressed,600,0.5532,0.1631

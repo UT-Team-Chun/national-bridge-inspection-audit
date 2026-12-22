@@ -1,0 +1,39 @@
+# The audit of recorded change (plan P1, S1; cgm_ml.eval.audit): each rater's answers on the current
+# photographs (the evaluations already made, every split that holds confirm units) and on the
+# previous photographs (Miyabi wave P1-W1: export/pairs_previous/rows_all.jsonl, greedy and 8
+# samples at temperature 1, as the test evaluations; fetched to eval/p1-*). Exploration on half A;
+# half B only after the pre-registration (--confirmatory).
+#   cd ml && PYTHONPATH=src:../alg uv run --group analysis python -m cgm_ml.eval.audit \
+#       --config configs/audit.yaml --out ../docs/research/measurements/p1_audit/half_a
+root: ../../data/derived/inspection_vlm/v1
+raters:
+  E7:
+    greedy:
+      - eval/e7p2_stepfinal_val/outputs.jsonl
+      - eval/e7p2_stepfinal_calib/outputs.jsonl
+      - eval/test-e7p2-id/outputs.jsonl
+      - eval/test-e7p2-temporal/outputs.jsonl
+      - eval/test-e7p2-ood/outputs.jsonl
+      - eval/p1-e7-prev/outputs.jsonl
+    samples:
+      - eval/e8_e7p2sfinal_val_n8/outputs.jsonl
+      - eval/e8_e7p2sfinal_calib_n8/outputs.jsonl
+      - eval/test-e8-e7p2-id-n8/outputs.jsonl
+      - eval/test-e8-e7p2-temporal-n8/outputs.jsonl
+      - eval/test-e8-e7p2-ood-n8/outputs.jsonl
+      - eval/p1-e8-e7-prev-n8/outputs.jsonl
+  E14:
+    greedy:
+      - eval/e14p2_step600_val/outputs.jsonl
+      - eval/e14p2_step600_calib/outputs.jsonl
+      - eval/test-e14p2-id/outputs.jsonl
+      - eval/test-e14p2-temporal/outputs.jsonl
+      - eval/test-e14p2-ood/outputs.jsonl
+      - eval/p1-e14-prev/outputs.jsonl
+    samples:
+      - eval/e8_e14p2s600_val_n8/outputs.jsonl
+      - eval/e8_e14p2s600_calib_n8/outputs.jsonl
+      - eval/test-e8-e14p2-id-n8/outputs.jsonl
+      - eval/test-e8-e14p2-temporal-n8/outputs.jsonl
+      - eval/test-e8-e14p2-ood-n8/outputs.jsonl
+      - eval/p1-e8-e14-prev-n8/outputs.jsonl

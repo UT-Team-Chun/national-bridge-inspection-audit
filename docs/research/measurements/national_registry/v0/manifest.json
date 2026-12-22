@@ -1,0 +1,80 @@
+{
+ "registry": "national forecast registry v0",
+ "earlier_year": 2019,
+ "target_year": 2024,
+ "fy2024_reports_open_at_fetch": false,
+ "sample_run_at": "2026-11-22T06:37:54+00:00",
+ "areas": {
+  "東北": {
+   "bridges": 128,
+   "keys": 30050,
+   "keys_b_to_d": 18640
+  }
+ },
+ "keys_per_outcome": {
+  "worse": 18640
+ },
+ "outcomes": [
+  "worse"
+ ],
+ "kanto_training_rows": 1152277,
+ "vocabulary": {
+  "damage_type": {
+   "kanto": 26,
+   "xroad": 24,
+   "xroad_keys_with_a_kanto_value": 1.0,
+   "xroad_values_not_in_kanto": []
+  },
+  "member_code": {
+   "kanto": 51,
+   "xroad": 49,
+   "xroad_keys_with_a_kanto_value": 0.9789,
+   "xroad_values_not_in_kanto": [
+    "Cb",
+    "Co",
+    "Cx",
+    "Eg",
+    "Rd",
+    "Sf"
+   ]
+  }
+ },
+ "models": {
+  "table": "shrunk rates, 20.0 pseudo-counts per level",
+  "record": "panel_forecast._boost (HGB, 300 iterations) on CATEGORICAL+NUMERIC"
+ },
+ "features": {
+  "categorical": [
+   "damage_type",
+   "member_code",
+   "grade0"
+  ],
+  "numeric": [
+   "severity0",
+   "measured0",
+   "el_damaged",
+   "el_worst",
+   "ms_share",
+   "ms_worst",
+   "br_share",
+   "br_severe",
+   "br_keys",
+   "pos_a_rel",
+   "pos_b_rel",
+   "pos_a_edge",
+   "pos_b_edge",
+   "n_a",
+   "n_b",
+   "nb_found",
+   "nb_same_damaged",
+   "nb_same_worst",
+   "nb_any_damaged"
+  ]
+ },
+ "sha256": {
+  "registry": "7781ff1446f1d24b52edcb9d45ab877edbde91fd3632f738248fe278e59b6630",
+  "panel": "1ccf6ee9a98a693200cca0bbec3d4529c036242b3b2b54e57496b429531afbb5",
+  "module": "f75aac09dfa95a1aa0fff9339a32b333bbc8290a4f26760ebdf82e9d9cdb5b09",
+  "sample": "27abcb4e1e4c71b60a9db918d34b69eaab8a1c478c44535a97bd1c1985340d3c"
+ }
+}

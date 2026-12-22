@@ -1,0 +1,42 @@
+{
+ "E7 ../data/xroad/photos/confirm2025/eval/e7-current/outputs.jsonl": {
+  "rows": 500,
+  "same_label": 0.996,
+  "passes": true
+ },
+ "E7 ../data/xroad/photos/confirm2025/eval/e7-previous/outputs.jsonl": {
+  "rows": 500,
+  "same_label": 0.994,
+  "passes": true
+ },
+ "E14 ../data/xroad/photos/confirm2025/eval/e14-current/outputs.jsonl": {
+  "rows": 500,
+  "same_label": 0.986,
+  "passes": true
+ },
+ "E14 ../data/xroad/photos/confirm2025/eval/e14-previous/outputs.jsonl": {
+  "rows": 500,
+  "same_label": 0.99,
+  "passes": true
+ },
+ "E7 ../data/xroad/photos/confirm2025/eval/e7-current-n8/outputs.jsonl": {
+  "rows": 500,
+  "same_modal_label": 0.976,
+  "described": true
+ },
+ "E7 ../data/xroad/photos/confirm2025/eval/e7-previous-n8/outputs.jsonl": {
+  "rows": 500,
+  "same_modal_label": 0.984,
+  "described": true
+ },
+ "E14 ../data/xroad/photos/confirm2025/eval/e14-current-n8/outputs.jsonl": {
+  "rows": 500,
+  "same_modal_label": 0.992,
+  "described": true
+ },
+ "E14 ../data/xroad/photos/confirm2025/eval/e14-previous-n8/outputs.jsonl": {
+  "rows": 500,
+  "same_modal_label": 0.99,
+  "described": true
+ }
+}

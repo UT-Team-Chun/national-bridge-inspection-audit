@@ -1,0 +1,24 @@
+# Chubu's replication of S1 (pre-registration docs/research/2026-11-27_chubu_preregistration.md):
+# E7 and E14 on the Chubu photographs (a region the raters never trained on), the same Miyabi
+# merged weights and settings as the Kanto answers (batch_infer.pbs, BF16, greedy and 8 samples at
+# temperature 1, prompt parity), fetched to chubu_v1/eval/<run>. Every unit, no halves:
+# The pairs are chubu_v1/pairs_main (s_20261127_chubu_pairs_main.py), never chubu_v1/pairs:
+#   cd ml && PYTHONPATH=src:../alg uv run --group analysis python -m cgm_ml.eval.audit \
+#       --config configs/audit_chubu.yaml --pairs ../data/derived/inspection_vlm/chubu_v1/pairs_main \
+#       --all-units --n-boot 10000 --out ../docs/research/measurements/chubu/audit
+root: ../../data/derived/inspection_vlm/chubu_v1
+raters:
+  E7:
+    greedy:
+      - eval/chubu-e7-cur/outputs.jsonl
+      - eval/chubu-e7-prev/outputs.jsonl
+    samples:
+      - eval/chubu-e7-cur-n8/outputs.jsonl
+      - eval/chubu-e7-prev-n8/outputs.jsonl
+  E14:
+    greedy:
+      - eval/chubu-e14-cur/outputs.jsonl
+      - eval/chubu-e14-prev/outputs.jsonl
+    samples:
+      - eval/chubu-e14-cur-n8/outputs.jsonl
+      - eval/chubu-e14-prev-n8/outputs.jsonl

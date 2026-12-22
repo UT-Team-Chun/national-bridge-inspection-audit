@@ -1,0 +1,1073 @@
+{
+ "half": "all",
+ "pairs": "../data/xroad/recon/region_subsets/6",
+ "n_boot": 2000,
+ "raters": {
+  "E7": {
+   "within_pairs": 3622,
+   "floor": {
+    "q50": 0.1232638888888889,
+    "q90": 0.4444444444444444,
+    "q95": 0.5555555555555556,
+    "q99": 0.7777777777777778
+   },
+   "threshold": 0.4444444444444444,
+   "cycle_offset": {
+    "estimate": -0.009421870217324768,
+    "low": -0.02723212668866046,
+    "high": 0.01055170346909776
+   },
+   "overall": {
+    "damages": 684,
+    "counts": {
+     "worse": 195,
+     "same": 484,
+     "better": 5
+    },
+    "worsening_auroc": {
+     "estimate": 0.48613583386310666,
+     "low": 0.4138259583713096,
+     "high": 0.6015801637856938,
+     "p_above": 0.5745
+    },
+    "worsening_shift": {
+     "estimate": -0.020046276675064534,
+     "low": -0.09048882616490055,
+     "high": 0.08591765359464651
+    },
+    "repair_auroc": {
+     "estimate": 0.784504132231405,
+     "low": 0.7002368804664724,
+     "high": 1.0,
+     "p_above": 0.0
+    },
+    "direction_worse": {
+     "estimate": -0.020512820512820495,
+     "low": -0.21100870253164555,
+     "high": 0.278931782503211
+    },
+    "direction_same": {
+     "estimate": 0.09710743801652894,
+     "low": 0.05045386146303581,
+     "high": 0.16923280423280423
+    },
+    "direction_better": {
+     "estimate": -0.8,
+     "low": -1.0,
+     "high": -0.6666666666666666
+    }
+   },
+   "by_type": {
+    "腐食": {
+     "damages": 324,
+     "counts": {
+      "same": 188,
+      "worse": 135,
+      "better": 1
+     },
+     "worsening_auroc": {
+      "estimate": 0.4385145784081954,
+      "low": 0.3435349843424892,
+      "high": 0.631770407099563,
+      "p_above": 0.7855
+     },
+     "worsening_shift": {
+      "estimate": -0.06740438848028482,
+      "low": -0.15410734401534193,
+      "high": 0.09635888187174614
+     },
+     "repair_auroc": {
+      "estimate": 0.5718085106382979,
+      "low": 0.5257069805194805,
+      "high": 0.6346346153846153,
+      "p_above": 0.0
+     },
+     "direction_worse": {
+      "estimate": -0.08888888888888885,
+      "low": -0.3184580536125065,
+      "high": 0.375069444444444
+     },
+     "direction_same": {
+      "estimate": 0.14361702127659576,
+      "low": 0.05394066638507215,
+      "high": 0.29293939393939394
+     },
+     "direction_better": {
+      "estimate": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     }
+    },
+    "ひびわれ": {
+     "damages": 62,
+     "counts": {
+      "same": 44,
+      "worse": 17,
+      "better": 1
+     },
+     "worsening_auroc": {
+      "estimate": 0.749331550802139,
+      "low": 0.563827485380117,
+      "high": 0.8794323782144436,
+      "p_above": 0.0035
+     },
+     "worsening_shift": {
+      "estimate": 0.1984133615567439,
+      "low": 0.054987207602339196,
+      "high": 0.3048117454346078
+     },
+     "repair_auroc": {
+      "estimate": 0.9772727272727273,
+      "low": 0.9032258064516129,
+      "high": 1.0,
+      "p_above": 0.0
+     },
+     "direction_worse": {
+      "estimate": 0.7058823529411764,
+      "low": 0.28571428571428575,
+      "high": 1.0
+     },
+     "direction_same": {
+      "estimate": 0.09090909090909094,
+      "low": -0.11538461538461542,
+      "high": 0.5454545454545454
+     },
+     "direction_better": {
+      "estimate": -1.0,
+      "low": -1.0,
+      "high": -1.0
+     }
+    },
+    "舗装の異常": {
+     "damages": 68,
+     "counts": {
+      "worse": 15,
+      "same": 53
+     },
+     "worsening_auroc": {
+      "estimate": 0.4433962264150943,
+      "low": 0.26991768640643554,
+      "high": 0.5963560267857142,
+      "p_above": 0.775
+     },
+     "worsening_shift": {
+      "estimate": -0.04074074074074071,
+      "low": -0.23497161308636716,
+      "high": 0.08699477907601391
+     },
+     "repair_auroc": {
+      "estimate": NaN,
+      "low": NaN,
+      "high": NaN
+     },
+     "direction_worse": {
+      "estimate": -0.06666666666666671,
+      "low": -0.5833333333333333,
+      "high": 0.3849999999999979
+     },
+     "direction_same": {
+      "estimate": 0.169811320754717,
+      "low": 0.0,
+      "high": 0.40909090909090906
+     },
+     "direction_better": {
+      "estimate": NaN,
+      "low": NaN,
+      "high": NaN
+     }
+    }
+   },
+   "without_largest_site": {
+    "site_worse": 45,
+    "damages": 635,
+    "counts": {
+     "worse": 150,
+     "same": 480,
+     "better": 5
+    },
+    "worsening_auroc": {
+     "estimate": 0.5202361111111111,
+     "low": 0.4266120477542323,
+     "high": 0.6177393736877238,
+     "p_above": 0.3085
+    },
+    "worsening_shift": {
+     "estimate": 0.010129243827160498,
+     "low": -0.07748922231616617,
+     "high": 0.10118124226914166
+    },
+    "repair_auroc": {
+     "estimate": 0.7831250000000001,
+     "low": 0.7025627775225846,
+     "high": 1.0,
+     "p_above": 0.0
+    },
+    "direction_worse": {
+     "estimate": 0.06,
+     "low": -0.19553907544044574,
+     "high": 0.3368298400441252
+    },
+    "direction_same": {
+     "estimate": 0.09375,
+     "low": 0.04702903600464576,
+     "high": 0.15876641717271564
+    },
+    "direction_better": {
+     "estimate": -0.8,
+     "low": -1.0,
+     "high": -0.6666666666666666
+    }
+   },
+   "clusters": [
+    {
+     "site": "0e525c64e3656b2f",
+     "damage_type": "腐食",
+     "office": "828495f9dc253604",
+     "worse": 45,
+     "up": 0.3333333333333333,
+     "down": 0.6222222222222222
+    },
+    {
+     "site": "adad85059bf369b7",
+     "damage_type": "腐食",
+     "office": "828495f9dc253604",
+     "worse": 27,
+     "up": 0.18518518518518517,
+     "down": 0.7777777777777778
+    },
+    {
+     "site": "7498bb9332fa5473",
+     "damage_type": "腐食",
+     "office": "4873b19e6e9699d2",
+     "worse": 10,
+     "up": 0.8,
+     "down": 0.2
+    }
+   ],
+   "by_area": {
+    "四国": {
+     "damages": 684,
+     "counts": {
+      "worse": 195,
+      "same": 484,
+      "better": 5
+     },
+     "worsening_auroc": {
+      "estimate": 0.48613583386310666,
+      "low": 0.4138259583713096,
+      "high": 0.6015801637856938,
+      "p_above": 0.5745
+     },
+     "worsening_shift": {
+      "estimate": -0.020046276675064534,
+      "low": -0.09048882616490055,
+      "high": 0.08591765359464651
+     },
+     "repair_auroc": {
+      "estimate": 0.784504132231405,
+      "low": 0.7002368804664724,
+      "high": 1.0,
+      "p_above": 0.0
+     },
+     "direction_worse": {
+      "estimate": -0.020512820512820495,
+      "low": -0.21100870253164555,
+      "high": 0.278931782503211
+     },
+     "direction_same": {
+      "estimate": 0.09710743801652894,
+      "low": 0.05045386146303581,
+      "high": 0.16923280423280423
+     },
+     "direction_better": {
+      "estimate": -0.8,
+      "low": -1.0,
+      "high": -0.6666666666666666
+     }
+    }
+   },
+   "regions_repairs": {
+    "regions": {
+     "四国": {
+      "better": 5,
+      "eligible": false,
+      "estimate": 0.784504132231405,
+      "low": 0.7002368804664724,
+      "high": 1.0,
+      "passes": false
+     }
+    },
+    "eligible": 0,
+    "passing": 0,
+    "supported": false
+   },
+   "office_clusters": {
+    "overall": {
+     "damages": 684,
+     "counts": {
+      "worse": 195,
+      "same": 484,
+      "better": 5
+     },
+     "worsening_auroc": {
+      "estimate": 0.48613583386310666,
+      "low": 0.4296420433176258,
+      "high": 0.6360097939885173,
+      "p_above": 0.6285
+     },
+     "worsening_shift": {
+      "estimate": -0.020046276675064534,
+      "low": -0.07246548996139188,
+      "high": 0.10379221132897602
+     },
+     "repair_auroc": {
+      "estimate": 0.784504132231405,
+      "low": 0.7445544554455445,
+      "high": 0.7927492447129909,
+      "p_above": 0.0
+     },
+     "direction_worse": {
+      "estimate": -0.020512820512820495,
+      "low": -0.17505208333333333,
+      "high": 0.36507936507936506
+     },
+     "direction_same": {
+      "estimate": 0.09710743801652894,
+      "low": 0.054545454545454564,
+      "high": 0.14130434782608697
+     },
+     "direction_better": {
+      "estimate": -0.8,
+      "low": -0.8,
+      "high": -0.8
+     }
+    },
+    "by_type": {
+     "腐食": {
+      "damages": 324,
+      "counts": {
+       "same": 188,
+       "worse": 135,
+       "better": 1
+      },
+      "worsening_auroc": {
+       "estimate": 0.4385145784081954,
+       "low": 0.3510253022530076,
+       "high": 0.7228813559322034,
+       "p_above": 0.677
+      },
+      "worsening_shift": {
+       "estimate": -0.06740438848028482,
+       "low": -0.14603648170814632,
+       "high": 0.1718518790529659
+      },
+      "repair_auroc": {
+       "estimate": 0.5718085106382979,
+       "low": 0.5571428571428572,
+       "high": 0.6102941176470589,
+       "p_above": 0.0
+      },
+      "direction_worse": {
+       "estimate": -0.08888888888888885,
+       "low": -0.2848070494399156,
+       "high": 0.59375
+      },
+      "direction_same": {
+       "estimate": 0.14361702127659576,
+       "low": 0.11578947368421055,
+       "high": 0.23076923076923078
+      },
+      "direction_better": {
+       "estimate": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "ひびわれ": {
+      "damages": 62,
+      "counts": {
+       "same": 44,
+       "worse": 17,
+       "better": 1
+      },
+      "worsening_auroc": {
+       "estimate": 0.749331550802139,
+       "low": 0.5708333333333333,
+       "high": 0.8501136363636357,
+       "p_above": 0.008
+      },
+      "worsening_shift": {
+       "estimate": 0.1984133615567439,
+       "low": 0.09441605520614954,
+       "high": 0.3272569444444445
+      },
+      "repair_auroc": {
+       "estimate": 0.9772727272727273,
+       "low": 0.8333333333333334,
+       "high": 1.0,
+       "p_above": 0.0
+      },
+      "direction_worse": {
+       "estimate": 0.7058823529411764,
+       "low": 0.4545454545454546,
+       "high": 0.875
+      },
+      "direction_same": {
+       "estimate": 0.09090909090909094,
+       "low": 0.021276595744680826,
+       "high": 0.6000000000000001
+      },
+      "direction_better": {
+       "estimate": -1.0,
+       "low": -1.0,
+       "high": -1.0
+      }
+     },
+     "舗装の異常": {
+      "damages": 68,
+      "counts": {
+       "worse": 15,
+       "same": 53
+      },
+      "worsening_auroc": {
+       "estimate": 0.4433962264150943,
+       "low": 0.22222222222222224,
+       "high": 0.5653495440729484,
+       "p_above": 0.86
+      },
+      "worsening_shift": {
+       "estimate": -0.04074074074074071,
+       "low": -0.20344827586206893,
+       "high": 0.05916666666666667
+      },
+      "repair_auroc": {
+       "estimate": NaN,
+       "low": NaN,
+       "high": NaN
+      },
+      "direction_worse": {
+       "estimate": -0.06666666666666671,
+       "low": -0.30000000000000004,
+       "high": 0.2857142857142857
+      },
+      "direction_same": {
+       "estimate": 0.169811320754717,
+       "low": -0.125,
+       "high": 1.0
+      },
+      "direction_better": {
+       "estimate": NaN,
+       "low": NaN,
+       "high": NaN
+      }
+     }
+    },
+    "without_largest_site": {
+     "site_worse": 45,
+     "damages": 635,
+     "counts": {
+      "worse": 150,
+      "same": 480,
+      "better": 5
+     },
+     "worsening_auroc": {
+      "estimate": 0.5202361111111111,
+      "low": 0.46268766694298613,
+      "high": 0.6360097939885173,
+      "p_above": 0.2535
+     },
+     "worsening_shift": {
+      "estimate": 0.010129243827160498,
+      "low": -0.03962848719251468,
+      "high": 0.10379221132897602
+     },
+     "repair_auroc": {
+      "estimate": 0.7831250000000001,
+      "low": 0.7342281879194631,
+      "high": 0.7925050775935164,
+      "p_above": 0.0
+     },
+     "direction_worse": {
+      "estimate": 0.06,
+      "low": -0.10897727272727278,
+      "high": 0.36507936507936506
+     },
+     "direction_same": {
+      "estimate": 0.09375,
+      "low": 0.04375000000000001,
+      "high": 0.13698756976154242
+     },
+     "direction_better": {
+      "estimate": -0.8,
+      "low": -0.8,
+      "high": -0.8
+     }
+    }
+   },
+   "decisions": {
+    "H1": {
+     "estimate": 0.784504132231405,
+     "p_above": 0.0,
+     "supported": true
+    },
+    "H2": {
+     "damage_type": "ひびわれ",
+     "tested": true,
+     "estimate": 0.749331550802139,
+     "p_above": 0.0035,
+     "p_holm": 0.0105,
+     "supported": true
+    },
+    "H3": {
+     "tested": true,
+     "estimate": 0.5202361111111111,
+     "p_above": 0.3085,
+     "p_holm": 0.617,
+     "supported": false
+    },
+    "H4": {
+     "damage_type": "腐食",
+     "tested": true,
+     "estimate": 0.4385145784081954,
+     "p_above": 0.7855,
+     "p_holm": 0.7855,
+     "supported": false
+    },
+    "interpreted": true
+   }
+  },
+  "E14": {
+   "within_pairs": 3622,
+   "floor": {
+    "q50": 0.12037037037037036,
+    "q90": 0.5,
+    "q95": 0.6296296296296297,
+    "q99": 0.8888888888888888
+   },
+   "threshold": 0.5,
+   "cycle_offset": {
+    "estimate": -0.010957108968472629,
+    "low": -0.03197384975925766,
+    "high": 0.016046700699955865
+   },
+   "overall": {
+    "damages": 684,
+    "counts": {
+     "worse": 195,
+     "same": 484,
+     "better": 5
+    },
+    "worsening_auroc": {
+     "estimate": 0.5228968001695274,
+     "low": 0.45246590525751734,
+     "high": 0.6199724433583691,
+     "p_above": 0.249
+    },
+    "worsening_shift": {
+     "estimate": 0.014790754279390656,
+     "low": -0.0551461064359613,
+     "high": 0.11188787306138673
+    },
+    "repair_auroc": {
+     "estimate": 0.7444214876033058,
+     "low": 0.22082326750448836,
+     "high": 0.9775641247383987,
+     "p_above": 0.14084507042253522
+    },
+    "direction_worse": {
+     "estimate": 0.16923076923076918,
+     "low": -0.02469907407407407,
+     "high": 0.45240683229813655
+    },
+    "direction_same": {
+     "estimate": 0.14049586776859507,
+     "low": 0.0625,
+     "high": 0.22782262789117236
+    },
+    "direction_better": {
+     "estimate": -0.6000000000000001,
+     "low": -1.0,
+     "high": 1.0
+    }
+   },
+   "by_type": {
+    "腐食": {
+     "damages": 324,
+     "counts": {
+      "same": 188,
+      "worse": 135,
+      "better": 1
+     },
+     "worsening_auroc": {
+      "estimate": 0.48516548463356973,
+      "low": 0.38928073810249586,
+      "high": 0.6504692044671228,
+      "p_above": 0.583
+     },
+     "worsening_shift": {
+      "estimate": -0.03691308773312318,
+      "low": -0.12225658168985759,
+      "high": 0.11340371128376756
+     },
+     "repair_auroc": {
+      "estimate": 0.9069148936170213,
+      "low": 0.8225806451612903,
+      "high": 0.9396156088622356,
+      "p_above": 0.0
+     },
+     "direction_worse": {
+      "estimate": 0.14074074074074078,
+      "low": -0.10880492515692902,
+      "high": 0.6271186440677967
+     },
+     "direction_same": {
+      "estimate": 0.22872340425531912,
+      "low": 0.07251031507876969,
+      "high": 0.390260532150776
+     },
+     "direction_better": {
+      "estimate": -1.0,
+      "low": -1.0,
+      "high": -1.0
+     }
+    },
+    "ひびわれ": {
+     "damages": 62,
+     "counts": {
+      "same": 44,
+      "worse": 17,
+      "better": 1
+     },
+     "worsening_auroc": {
+      "estimate": 0.8108288770053476,
+      "low": 0.653422619047619,
+      "high": 0.9154471801346801,
+      "p_above": 0.0015
+     },
+     "worsening_shift": {
+      "estimate": 0.26478015448603687,
+      "low": 0.13159514491965824,
+      "high": 0.3889009661835748
+     },
+     "repair_auroc": {
+      "estimate": 0.9545454545454545,
+      "low": 0.8636363636363636,
+      "high": 0.9803921568627451,
+      "p_above": 0.0
+     },
+     "direction_worse": {
+      "estimate": 0.8235294117647058,
+      "low": 0.5,
+      "high": 1.0
+     },
+     "direction_same": {
+      "estimate": -0.11363636363636365,
+      "low": -0.30773809523809526,
+      "high": 0.2
+     },
+     "direction_better": {
+      "estimate": -1.0,
+      "low": -1.0,
+      "high": -1.0
+     }
+    },
+    "舗装の異常": {
+     "damages": 68,
+     "counts": {
+      "worse": 15,
+      "same": 53
+     },
+     "worsening_auroc": {
+      "estimate": 0.3867924528301887,
+      "low": 0.24423917748917748,
+      "high": 0.5154032258064517,
+      "p_above": 0.9595
+     },
+     "worsening_shift": {
+      "estimate": -0.005310971348707208,
+      "low": -0.23843643044860044,
+      "high": 0.13301212355031788
+     },
+     "repair_auroc": {
+      "estimate": NaN,
+      "low": NaN,
+      "high": NaN
+     },
+     "direction_worse": {
+      "estimate": 0.06666666666666671,
+      "low": -0.2779761904761905,
+      "high": 0.44011111111111056
+     },
+     "direction_same": {
+      "estimate": 0.4716981132075472,
+      "low": 0.2857142857142857,
+      "high": 0.6666666666666666
+     },
+     "direction_better": {
+      "estimate": NaN,
+      "low": NaN,
+      "high": NaN
+     }
+    }
+   },
+   "without_largest_site": {
+    "site_worse": 45,
+    "damages": 635,
+    "counts": {
+     "worse": 150,
+     "same": 480,
+     "better": 5
+    },
+    "worsening_auroc": {
+     "estimate": 0.5446597222222221,
+     "low": 0.45789154307639307,
+     "high": 0.6379720773778343,
+     "p_above": 0.152
+    },
+    "worsening_shift": {
+     "estimate": 0.03885898919753086,
+     "low": -0.04625729058241558,
+     "high": 0.13012523500959117
+    },
+    "repair_auroc": {
+     "estimate": 0.743125,
+     "low": 0.22736034721442736,
+     "high": 0.9774850038288095,
+     "p_above": 0.12037519541427827
+    },
+    "direction_worse": {
+     "estimate": 0.24,
+     "low": -0.006418918918918896,
+     "high": 0.5032258064516129
+    },
+    "direction_same": {
+     "estimate": 0.13541666666666663,
+     "low": 0.05024827948251438,
+     "high": 0.21854822019867554
+    },
+    "direction_better": {
+     "estimate": -0.6000000000000001,
+     "low": -1.0,
+     "high": 1.0
+    }
+   },
+   "clusters": [
+    {
+     "site": "0e525c64e3656b2f",
+     "damage_type": "腐食",
+     "office": "828495f9dc253604",
+     "worse": 45,
+     "up": 0.4444444444444444,
+     "down": 0.5111111111111111
+    },
+    {
+     "site": "adad85059bf369b7",
+     "damage_type": "腐食",
+     "office": "828495f9dc253604",
+     "worse": 27,
+     "up": 0.25925925925925924,
+     "down": 0.7037037037037037
+    },
+    {
+     "site": "7498bb9332fa5473",
+     "damage_type": "腐食",
+     "office": "4873b19e6e9699d2",
+     "worse": 10,
+     "up": 0.9,
+     "down": 0.1
+    }
+   ],
+   "by_area": {
+    "四国": {
+     "damages": 684,
+     "counts": {
+      "worse": 195,
+      "same": 484,
+      "better": 5
+     },
+     "worsening_auroc": {
+      "estimate": 0.5228968001695274,
+      "low": 0.45246590525751734,
+      "high": 0.6199724433583691,
+      "p_above": 0.249
+     },
+     "worsening_shift": {
+      "estimate": 0.014790754279390656,
+      "low": -0.0551461064359613,
+      "high": 0.11188787306138673
+     },
+     "repair_auroc": {
+      "estimate": 0.7444214876033058,
+      "low": 0.22082326750448836,
+      "high": 0.9775641247383987,
+      "p_above": 0.14084507042253522
+     },
+     "direction_worse": {
+      "estimate": 0.16923076923076918,
+      "low": -0.02469907407407407,
+      "high": 0.45240683229813655
+     },
+     "direction_same": {
+      "estimate": 0.14049586776859507,
+      "low": 0.0625,
+      "high": 0.22782262789117236
+     },
+     "direction_better": {
+      "estimate": -0.6000000000000001,
+      "low": -1.0,
+      "high": 1.0
+     }
+    }
+   },
+   "regions_repairs": {
+    "regions": {
+     "四国": {
+      "better": 5,
+      "eligible": false,
+      "estimate": 0.7444214876033058,
+      "low": 0.22082326750448836,
+      "high": 0.9775641247383987,
+      "passes": false
+     }
+    },
+    "eligible": 0,
+    "passing": 0,
+    "supported": false
+   },
+   "office_clusters": {
+    "overall": {
+     "damages": 684,
+     "counts": {
+      "worse": 195,
+      "same": 484,
+      "better": 5
+     },
+     "worsening_auroc": {
+      "estimate": 0.5228968001695274,
+      "low": 0.4675630652566679,
+      "high": 0.6373694779116466,
+      "p_above": 0.223
+     },
+     "worsening_shift": {
+      "estimate": 0.014790754279390656,
+      "low": -0.040624256996204505,
+      "high": 0.12548903123782162
+     },
+     "repair_auroc": {
+      "estimate": 0.7444214876033058,
+      "low": 0.6853881278538813,
+      "high": 0.7524183006535948,
+      "p_above": 0.0
+     },
+     "direction_worse": {
+      "estimate": 0.16923076923076918,
+      "low": 0.05817174515235457,
+      "high": 0.489869860987873
+     },
+     "direction_same": {
+      "estimate": 0.14049586776859507,
+      "low": 0.040816326530612235,
+      "high": 0.3026380975396653
+     },
+     "direction_better": {
+      "estimate": -0.6000000000000001,
+      "low": -0.6000000000000001,
+      "high": -0.6000000000000001
+     }
+    },
+    "by_type": {
+     "腐食": {
+      "damages": 324,
+      "counts": {
+       "same": 188,
+       "worse": 135,
+       "better": 1
+      },
+      "worsening_auroc": {
+       "estimate": 0.48516548463356973,
+       "low": 0.39104713163180904,
+       "high": 0.7106873822975519,
+       "p_above": 0.612
+      },
+      "worsening_shift": {
+       "estimate": -0.03691308773312318,
+       "low": -0.13630837805718332,
+       "high": 0.19292400063019224
+      },
+      "repair_auroc": {
+       "estimate": 0.9069148936170213,
+       "low": 0.7779519465501734,
+       "high": 0.9269251700680273,
+       "p_above": 0.0
+      },
+      "direction_worse": {
+       "estimate": 0.14074074074074078,
+       "low": -0.024415005571375475,
+       "high": 0.7222222222222223
+      },
+      "direction_same": {
+       "estimate": 0.22872340425531912,
+       "low": 0.06354928635147185,
+       "high": 0.44067796610169485
+      },
+      "direction_better": {
+       "estimate": -1.0,
+       "low": -1.0,
+       "high": -1.0
+      }
+     },
+     "ひびわれ": {
+      "damages": 62,
+      "counts": {
+       "same": 44,
+       "worse": 17,
+       "better": 1
+      },
+      "worsening_auroc": {
+       "estimate": 0.8108288770053476,
+       "low": 0.6473052536231884,
+       "high": 0.890625,
+       "p_above": 0.0015
+      },
+      "worsening_shift": {
+       "estimate": 0.26478015448603687,
+       "low": 0.11909090909090914,
+       "high": 0.43592436974789917
+      },
+      "repair_auroc": {
+       "estimate": 0.9545454545454545,
+       "low": 0.75,
+       "high": 0.9616117216117216,
+       "p_above": 0.0
+      },
+      "direction_worse": {
+       "estimate": 0.8235294117647058,
+       "low": 0.4545454545454546,
+       "high": 1.0
+      },
+      "direction_same": {
+       "estimate": -0.11363636363636365,
+       "low": -0.25,
+       "high": 0.39999999999999997
+      },
+      "direction_better": {
+       "estimate": -1.0,
+       "low": -1.0,
+       "high": -1.0
+      }
+     },
+     "舗装の異常": {
+      "damages": 68,
+      "counts": {
+       "worse": 15,
+       "same": 53
+      },
+      "worsening_auroc": {
+       "estimate": 0.3867924528301887,
+       "low": 0.18571428571428572,
+       "high": 0.43827751196172243,
+       "p_above": 1.0
+      },
+      "worsening_shift": {
+       "estimate": -0.005310971348707208,
+       "low": -0.17724867724867727,
+       "high": 0.0941358024691358
+      },
+      "repair_auroc": {
+       "estimate": NaN,
+       "low": NaN,
+       "high": NaN
+      },
+      "direction_worse": {
+       "estimate": 0.06666666666666671,
+       "low": 0.0,
+       "high": 0.21428571428571427
+      },
+      "direction_same": {
+       "estimate": 0.4716981132075472,
+       "low": 0.4375,
+       "high": 1.0
+      },
+      "direction_better": {
+       "estimate": NaN,
+       "low": NaN,
+       "high": NaN
+      }
+     }
+    },
+    "without_largest_site": {
+     "site_worse": 45,
+     "damages": 635,
+     "counts": {
+      "worse": 150,
+      "same": 480,
+      "better": 5
+     },
+     "worsening_auroc": {
+      "estimate": 0.5446597222222221,
+      "low": 0.4880103051922315,
+      "high": 0.6373694779116466,
+      "p_above": 0.0695
+     },
+     "worsening_shift": {
+      "estimate": 0.03885898919753086,
+      "low": -0.015326796756735676,
+      "high": 0.12548903123782162
+     },
+     "repair_auroc": {
+      "estimate": 0.743125,
+      "low": 0.6830827067669174,
+      "high": 0.7518213866039953,
+      "p_above": 0.0
+     },
+     "direction_worse": {
+      "estimate": 0.24,
+      "low": 0.13274336283185845,
+      "high": 0.489869860987873
+     },
+     "direction_same": {
+      "estimate": 0.13541666666666663,
+      "low": 0.026041666666666685,
+      "high": 0.2992700729927007
+     },
+     "direction_better": {
+      "estimate": -0.6000000000000001,
+      "low": -0.6000000000000001,
+      "high": -0.6000000000000001
+     }
+    }
+   },
+   "decisions": {
+    "H1": {
+     "estimate": 0.7444214876033058,
+     "p_above": 0.14084507042253522,
+     "supported": false
+    },
+    "H2": {
+     "damage_type": "ひびわれ",
+     "tested": true,
+     "estimate": 0.8108288770053476,
+     "p_above": 0.0015,
+     "p_holm": 0.0045000000000000005,
+     "supported": true
+    },
+    "H3": {
+     "tested": true,
+     "estimate": 0.5446597222222221,
+     "p_above": 0.152,
+     "p_holm": 0.304,
+     "supported": false
+    },
+    "H4": {
+     "damage_type": "腐食",
+     "tested": true,
+     "estimate": 0.48516548463356973,
+     "p_above": 0.583,
+     "p_holm": 0.583,
+     "supported": false
+    },
+    "interpreted": false
+   }
+  }
+ }
+}

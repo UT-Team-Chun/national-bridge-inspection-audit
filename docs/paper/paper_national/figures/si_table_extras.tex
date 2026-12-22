@@ -1,0 +1,106 @@
+% written by scripts/table_si_extras.py from docs/research/measurements/flagship_round2_extras.json
+% Two pages: panels a and b under the caption, panel c on the next page under a heading that
+% repeats the table's number (no second caption, so the number and its link stay single).
+\begin{sidewaystable}[p]
+\singlespacing
+\centering
+\footnotesize
+\caption{\textbf{Sensitivity checks after the pre-registered tests.} Descriptive; fine-tuned rater; AUROCs with 95\% intervals from 2,000 bootstraps over site units within regions. \textbf{a}, The two national cohorts: repairs (recorded better against unchanged, all types) and worsening of concrete cracking and of corrosion (recorded worse against unchanged). The first four rows combine the within-region AUROCs with van Elteren weights (all regions, or the eligible subset), with equal weight for each region having at least 15 positives and 15 unchanged controls (30 positives and 15 controls for repairs), or with weights proportional to the region's bridges on that year's xROAD list. The IPW rows restrict to pre-existing damages (previous grade b--e, matching Supplementary Table~7) and weight each pair by $1/\max(p, 0.01)$, where $p$ is the share of the cohort's pre-existing damages of its region and recorded change, or of its region, recorded change and previous grade, that became an audited pair; strata are combined either with sample van Elteren (VE) weights (under which cell weights cancel within region-and-grade strata) or with population comparable-pair weights $\tilde{N}_{w,s}\tilde{N}_{u,s}$. \textbf{b}, Corrosion worsenings by recorded grade transition (b to e, 2 to 9 per cohort, omitted), zero-attrition corrosion-only scoring (non-corrosion answers scored 0 rather than dropped, keeping 100\% of corrosion pairs), and worsening against all unchanged damages or only those whose record states no progression (progression label in Kanto and Chubu; keyword class of current notes nationally). Panel c follows on the next page.}
+\label{tab:si_extras}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.8cm}llllll}
+\toprule
+& \multicolumn{3}{c}{FY2024, nine regions} & \multicolumn{3}{c}{FY2025 cohort} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{a} & Repairs & Cracking worsening & Corrosion worsening & Repairs & Cracking worsening & Corrosion worsening \\
+\midrule
+\multicolumn{7}{l}{\emph{Within-region AUROCs combined over regions}} \\
+van Elteren weights (all regions) & 0.705 (0.659--0.741) & 0.686 (0.633--0.735) & 0.527 (0.459--0.595) & 0.736 (0.703--0.761) & 0.686 (0.649--0.724) & 0.591 (0.555--0.628) \\
+van Elteren weights (eligible regions) & 0.704 (0.658--0.740) & 0.695 (0.637--0.750) & 0.526 (0.456--0.594) & 0.741 (0.710--0.767) & 0.682 (0.644--0.720) & 0.594 (0.556--0.631) \\
+Equal weight per eligible region & 0.704 (0.659--0.729) & 0.711 (0.658--0.761) & 0.583 (0.547--0.638) & 0.764 (0.740--0.783) & 0.723 (0.680--0.760) & 0.590 (0.542--0.640) \\
+Weighted by the region's bridges on the xROAD list & 0.698 (0.668--0.724) & 0.735 (0.676--0.783) & 0.597 (0.553--0.667) & 0.774 (0.747--0.793) & 0.743 (0.692--0.786) & 0.587 (0.533--0.646) \\
+\addlinespace[2pt]
+\multicolumn{7}{l}{\emph{Inverse-probability weights (IPW) for the printed previous photograph}} \\
+Pooled, unweighted & -- & 0.706 (0.656--0.753) & 0.529 (0.455--0.606) & -- & 0.701 (0.665--0.736) & 0.594 (0.557--0.634) \\
+Pooled, IPW by region and change & -- & 0.691 (0.636--0.753) & 0.552 (0.476--0.631) & -- & 0.714 (0.667--0.753) & 0.595 (0.558--0.633) \\
+Pooled, IPW by region, change and previous grade & -- & 0.700 (0.638--0.765) & 0.556 (0.487--0.627) & -- & 0.695 (0.643--0.743) & 0.602 (0.565--0.638) \\
+Within regions (sample VE), IPW by region, change and previous grade & -- & 0.695 (0.640--0.742) & 0.543 (0.484--0.604) & -- & 0.686 (0.649--0.725) & 0.599 (0.563--0.636) \\
+Within regions (population pairs), IPW by region, change and previous grade & -- & 0.696 (0.618--0.766) & 0.522 (0.442--0.604) & -- & 0.675 (0.606--0.740) & 0.618 (0.573--0.661) \\
+Within region and previous grade (sample VE; IPW cancels) & -- & 0.643 (0.580--0.704) & 0.533 (0.469--0.604) & -- & 0.669 (0.632--0.708) & 0.606 (0.570--0.641) \\
+Within region and previous grade (population pairs), IPW & -- & 0.676 (0.593--0.771) & 0.574 (0.500--0.645) & -- & 0.669 (0.605--0.733) & 0.637 (0.586--0.683) \\
+\bottomrule
+\end{tabular}
+
+\vspace{10pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{7.4cm}llll}
+\toprule
+\textbf{b} & Kanto, confirmation half & Chubu & FY2024, nine regions & FY2025 cohort \\
+\midrule
+\multicolumn{5}{l}{\emph{Corrosion worsening by recorded transition, against unchanged corrosion of the same region and previous grade}} \\
+b to c (one step in extent) & 0.335 (0.000--0.511) & 0.301 (0.150--0.438) & 0.615 (0.516--0.711) & 0.623 (0.547--0.698) \\
+d to e (one step in extent) & 0.371 (0.180--0.703) & 0.424 (0.316--0.591) & 0.338 (0.211--0.575) & 0.524 (0.390--0.649) \\
+c to d (depth up, extent down) & 0.671 (0.443--0.834) & 0.545 (0.394--0.682) & 0.530 (0.297--0.701) & 0.507 (0.392--0.621) \\
+b to d (two steps in depth) & 0.647 (0.580--0.709) & 0.545 (0.450--0.668) & 0.584 (0.536--0.642) & 0.626 (0.587--0.664) \\
+c to e (two steps in depth) & 0.841 (0.733--0.944) & 0.575 (0.446--0.704) & 0.578 (0.275--0.900) & 0.511 (0.364--0.648) \\
+Worsenings, b to c / d to e / c to d / b to d / c to e & 3 / 7 / 20 / 94 / 2 & 12 / 25 / 33 / 235 / 14 & 46 / 75 / 42 / 391 / 9 & 91 / 56 / 70 / 579 / 24 \\
+\addlinespace[2pt]
+\multicolumn{5}{l}{\emph{Corrosion-only scoring without pair attrition (non-corrosion answers scored 0; 100\% of pairs kept)}} \\
+All corrosion worsenings, within region and previous grade & 0.640 (0.553--0.718) & 0.656 (0.583--0.728) & 0.596 (0.516--0.673) & 0.612 (0.579--0.644) \\
+b to d (two steps in depth) & 0.688 (0.579--0.772) & 0.704 (0.619--0.794) & 0.693 (0.635--0.737) & 0.629 (0.587--0.671) \\
+Corrosion repairs against unchanged corrosion & 0.915 (0.843--0.958) & 0.862 (0.827--0.891) & 0.826 (0.721--0.881) & 0.798 (0.728--0.834) \\
+\addlinespace[2pt]
+\multicolumn{5}{l}{\emph{Worsening against unchanged damages, within region, type and previous grade}} \\
+Corrosion, against all unchanged & 0.627 (0.570--0.681) & 0.524 (0.448--0.617) & 0.533 (0.471--0.604) & 0.606 (0.570--0.641) \\
+Corrosion, against unchanged without stated progression & 0.618 (0.558--0.675) & 0.519 (0.444--0.613) & 0.531 (0.464--0.602) & 0.607 (0.571--0.643) \\
+Concrete cracking, against all unchanged & 0.751 (0.625--0.891) & 0.693 (0.605--0.813) & 0.643 (0.577--0.705) & 0.669 (0.631--0.710) \\
+Concrete cracking, against unchanged without stated progression & 0.749 (0.626--0.891) & 0.690 (0.600--0.810) & 0.646 (0.579--0.709) & 0.668 (0.628--0.708) \\
+All types, against all unchanged & 0.636 (0.596--0.681) & 0.590 (0.533--0.657) & 0.547 (0.508--0.591) & 0.610 (0.580--0.634) \\
+All types, against unchanged without stated progression & 0.627 (0.585--0.676) & 0.588 (0.531--0.654) & 0.546 (0.506--0.592) & 0.613 (0.584--0.638) \\
+Largest absolute change from leaving out stated progression & 0.009 & 0.005 & 0.003 & 0.004 \\
+Unchanged pairs stating progression (\%), corrosion / cracking / all & 23.0 / 7.0 / 12.8 & 16.2 / 11.5 / 11.4 & 4.9 / 12.6 / 8.3 & 4.3 / 6.9 / 5.9 \\
+\bottomrule
+\end{tabular}
+\end{sidewaystable}
+
+\begin{sidewaystable}[p]
+\singlespacing
+\footnotesize
+\noindent \textbf{Supplementary Table~\thetable\ (continued).} \textbf{c}, Records only; 95\% intervals from bootstraps over site units (bridges for the registry and the printed grades). An improvement mentions a repair if its current note or finding names a repair, strengthening, repainting, cleaning, removal, replacement or other treatment, or its note is classed as repaired; a note that a repair is needed also counts, so these shares are upper bounds. Printed previous grades are matched to the FY2019 element forms by bridge, span, member, element number and damage type. Measured values: the Kanto confirmation half and the registry bridges whose FY2019 keys reappeared in FY2024 at a rate of at least 0.8; the chance level is computed within strata of bridge, damage type and unit as for the record-only measures (Methods).\par
+\vspace{8pt}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{7.4cm}llll}
+\toprule
+\textbf{c} & Kanto, confirmation half & Chubu & FY2024, nine regions & FY2025 cohort \\
+\midrule
+\multicolumn{5}{l}{\emph{Recorded improvements whose current record mentions a repair or treatment (\%)}} \\
+All types & 74.3 (56.6--86.5) & 79.2 (71.1--86.2) & 84.1 (78.1--88.6) & 86.2 (81.6--89.8) \\
+Corrosion & 86.4 (62.8--97.8) & 88.7 (79.7--95.6) & 93.2 (86.9--96.2) & 92.0 (83.9--96.3) \\
+Concrete cracking & 81.3 (36.4--90.9) & 80.7 (68.3--90.1) & 59.4 (42.0--75.6) & 62.9 (48.5--74.8) \\
+Recorded improvements, all / corrosion / cracking & 280 / 66 / 32 & 2,616 / 745 / 93 & 1,349 / 396 / 69 & 1,895 / 461 / 124 \\
+\addlinespace[2pt]
+\multicolumn{5}{l}{\emph{Previous grade printed in the FY2024 reports equal to the FY2019 element form (\%; keys and bridges in parentheses)}} \\
+All keys (71,775 keys; 1,260 bridges) & -- & -- & 97.7 (97.3--98.0) & -- \\
+Corrosion (20,333 keys; 851 bridges) & -- & -- & 98.8 (98.4--99.1) & -- \\
+Concrete cracking (9,887 keys; 1,105 bridges) & -- & -- & 96.5 (95.9--97.1) & -- \\
+Other types (41,555 keys; 1,247 bridges) & -- & -- & 97.4 (97.0--97.8) & -- \\
+Keys whose previous photograph is from FY2019 (12,567 keys; 794 bridges) & -- & -- & 98.1 (97.1--98.8) & -- \\
+Keys that disagree: printed grade milder / more severe & -- & -- & 1,446 / 223 & -- \\
+\addlinespace[2pt]
+\multicolumn{5}{l}{\emph{Measured values at both inspections, repeated number for number (nine regions: registry bridges, FY2019 to FY2024)}} \\
+Values with two or more numbers, keys & 3,270 & -- & 10,970 & -- \\
+\quad repeated (\%) & 51.4 (37.2--62.9) & -- & 58.8 (52.8--64.4) & -- \\
+\quad observed against chance within strata (\%) & 52.1 against 6.1 & -- & 59.4 against 4.2 & -- \\
+\quad difference (points) & +46.0 (32.5--56.6) & -- & +55.2 (48.9--60.8) & -- \\
+Grade changed, keys & 263 & -- & 1,402 & -- \\
+\quad repeated (\%) & 14.8 (6.4--25.2) & -- & 27.2 (17.7--37.2) & -- \\
+\quad above chance within strata (points) & +6.6 (0.4--15.7) & -- & +8.7 (4.6--13.2) & -- \\
+Grade unchanged, keys & 5,056 & -- & 20,337 & -- \\
+\quad repeated (\%) & 55.0 (42.7--65.6) & -- & 70.3 (64.2--75.4) & -- \\
+\quad above chance within strata (points) & +43.7 (31.9--54.0) & -- & +44.0 (39.7--48.4) & -- \\
+Grade changed minus unchanged (points) & $-$40.2 ($-$52.4 to $-$26.7) & -- & $-$43.1 ($-$52.8 to $-$32.5) & -- \\
+\bottomrule
+\end{tabular}
+\end{sidewaystable}

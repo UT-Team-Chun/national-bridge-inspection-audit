@@ -1,0 +1,16 @@
+"Source Data, Fig. 4a"
+Panel,"The nine answers per photograph on photographs recorded as corrosion, by what they name (Fine-tuned rater (internal key E7)); national cohorts split into Hokkaido and Shikoku and the other regions"
+Units,count of answers; share of answers (%)
+n,"answers per row (column 'Answers counted'; nine answers per photograph, unparsed answers excluded)"
+Generating script,docs/paper/paper_national/scripts/fig_scoring.py
+Input files,docs/research/measurements/p1_audit/answer_scoring_half_b.json; docs/research/measurements/chubu/answer_scoring.json; docs/research/measurements/national_s1/answer_scoring.json; docs/research/measurements/national_s1_confirm/answer_scoring.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,Numbers printed in the bars are these percentages rounded to integers (labels only on segments of at least 5%).
+
+Row,Answers counted,Answers naming: Corrosion (count),Answers naming: Coating deterioration (count),Answers naming: Another damage type (count),Answers naming: No damage (count),Answers naming: Corrosion (%),Answers naming: Coating deterioration (%),Answers naming: Another damage type (%),Answers naming: No damage (%)
+Kanto,13036,9870,836,1582,748,75.71340902117214,6.413010125805461,12.135624424670144,5.7379564283522555
+Chubu,31410,16161,4137,4919,6193,51.451766953199616,13.170964660936008,15.660617637695001,19.71665074816937
+"FY2024, Hokkaido and Shikoku",62953,31480,21787,3769,5917,50.0055597032707,34.608358616745825,5.987006179213063,9.399075500770417
+"FY2024, other regions",33048,22013,3937,4486,2612,66.60917453401115,11.912975066569837,13.574195110142822,7.903655289276204
+"FY2025, Hokkaido and Shikoku",98670,61974,22189,7849,6658,62.80936454849498,22.4880916185264,7.954798824364041,6.747745008614574
+"FY2025, other regions",23194,14639,2116,3814,2625,63.11546089505907,9.12304906441321,16.443907907217383,11.317582133310339

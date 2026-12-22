@@ -1,0 +1,47 @@
+{
+ "0": {
+  "region": "北海道",
+  "cross": 5453,
+  "within": 4527
+ },
+ "1": {
+  "region": "東北",
+  "cross": 398,
+  "within": 2407
+ },
+ "2": {
+  "region": "北陸",
+  "cross": 682,
+  "within": 843
+ },
+ "3": {
+  "region": "中部",
+  "cross": 820,
+  "within": 2839
+ },
+ "4": {
+  "region": "近畿",
+  "cross": 743,
+  "within": 3394
+ },
+ "5": {
+  "region": "中国",
+  "cross": 701,
+  "within": 1738
+ },
+ "6": {
+  "region": "四国",
+  "cross": 684,
+  "within": 3642
+ },
+ "7": {
+  "region": "九州",
+  "cross": 2288,
+  "within": 2207
+ },
+ "8": {
+  "region": "沖縄",
+  "cross": 1191,
+  "within": 3106
+ }
+}

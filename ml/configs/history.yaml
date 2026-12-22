@@ -1,0 +1,37 @@
+# The history model's evaluation (plan P1, S3; cgm_ml.eval.history), registered in
+# docs/research/2026-10-25_p1_s3_preregistration.md before any of these outputs existed. HIST is
+# Qwen3.5-9B fine-tuned on E7's SFT rows plus the fit damages' two-photograph rows
+# (inspection_pairs train); Q35 is the same base fine-tuned on E7's rows alone (JSCE's Qwen3.5-9B
+# SFT). Outputs come from Miyabi (BF16, greedy; 8 samples at temperature 1 where listed), fetched to
+# eval/p1-*. The reference rater is the audit's E7 (S1), on the same damages.
+#   cd ml && PYTHONPATH=src:../alg uv run --group analysis python -m cgm_ml.eval.history \
+#       --config configs/history.yaml --out ../docs/research/measurements/p1_history
+root: ../../data/derived/inspection_vlm/v1
+rows:
+  PM: export/pairs_history/rows_pm.jsonl
+  PMR: export/pairs_history/rows_pmr.jsonl
+  PMRP: export/pairs_history/rows.jsonl
+  PMRP-R: export/pairs_history/rows_norec.jsonl
+systems:
+  HIST:
+    PM:
+      greedy: eval/p1-hist-pm/outputs.jsonl
+      samples: eval/p1-hist-pm-n8/outputs.jsonl
+    PMR:
+      greedy: eval/p1-hist-pmr/outputs.jsonl
+    PMRP:
+      greedy: eval/p1-hist-pmrp/outputs.jsonl
+    PMRP-R:
+      greedy: eval/p1-hist-pmrpr/outputs.jsonl
+      samples: eval/p1-hist-pmrpr-n8/outputs.jsonl
+    previous:  # the previous photographs alone (export/pairs_previous/rows.jsonl), for the PCC
+      greedy: eval/p1-hist-prev/outputs.jsonl
+      samples: eval/p1-hist-prev-n8/outputs.jsonl
+  Q35:
+    PM:
+      greedy: eval/p1-q35-pm/outputs.jsonl
+    PMR:
+      greedy: eval/p1-q35-pmr/outputs.jsonl
+reference:
+  config: audit.yaml
+  rater: E7

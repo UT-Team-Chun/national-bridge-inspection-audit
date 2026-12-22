@@ -1,0 +1,24 @@
+"Source Data, Fig. 6a"
+Panel,"Sensitivity envelope of five-year Markov mean time to severe damage (d or e) across grade-carry-over coupling gamma in [0, 1] (pi_grade = gamma * pi_hat)"
+Units,mean years to severe damage (d or e)
+n,"53,981 national painted-steel, 43,711 Kanto corrosion and 11,176 national cracking transitions"
+Generating script,docs/paper/paper_national/scripts/fig_markov_triage.py
+Input files,docs/research/measurements/institutional_dynamics.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+
+Cohort and transition,Transitions (n),Excess repetition pi_hat,Coupling gamma,Mean years estimate,95% CI low,95% CI high
+"Painted steel unified, nine regions",53981,0.5684,0.0,158.6,126.83475,206.48399999999998
+"Painted steel unified, nine regions",53981,0.5684,0.25,136.06294,108.811532025,177.14262359999998
+"Painted steel unified, nine regions",53981,0.5684,0.5,113.52588,90.78831405,147.80124719999998
+"Painted steel unified, nine regions",53981,0.5684,0.75,90.98881999999999,72.765096075,118.45987079999999
+"Painted steel unified, nine regions",53981,0.5684,1.0,68.45176,54.7418781,89.11849439999999
+"Steel corrosion, Kanto database",43711,0.4463,0.0,83.3,63.324999999999996,110.96274999999999
+"Steel corrosion, Kanto database",43711,0.4463,0.25,74.0058025,56.259513125,98.58208116875
+"Steel corrosion, Kanto database",43711,0.4463,0.5,64.711605,49.19402625,86.20141233749999
+"Steel corrosion, Kanto database",43711,0.4463,0.75,55.4174075,42.128539375,73.82074350625
+"Steel corrosion, Kanto database",43711,0.4463,1.0,46.12321000000001,35.063052500000005,61.440074675
+"Concrete cracking, nine regions",11176,0.5684,0.0,52.79,44.427,64.3705
+"Concrete cracking, nine regions",11176,0.5684,0.25,45.288541,38.113923299999996,55.223451950000005
+"Concrete cracking, nine regions",11176,0.5684,0.5,37.787082,31.8008466,46.0764039
+"Concrete cracking, nine regions",11176,0.5684,0.75,30.285622999999998,25.4877699,36.92935585
+"Concrete cracking, nine regions",11176,0.5684,1.0,22.784164,19.1746932,27.7823078

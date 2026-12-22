@@ -1,0 +1,4696 @@
+{
+ "cohort": "confirm2025",
+ "damages_counted": 150528,
+ "skipped": {
+  "no damage or type not in the manual": 93965,
+  "grades disagree": 7682,
+  "no kept record": 2077,
+  "grade not a-e": 15051
+ },
+ "shares": {
+  "corrosion": {
+   "中国|worse": {
+    "damages": 288,
+    "printed": 24,
+    "paired": 24,
+    "printed_share": 0.0833,
+    "paired_share": 0.0833
+   },
+   "中国|worse|by_previous_grade": {
+    "a": {
+     "damages": 201,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 72,
+     "printed": 23,
+     "paired": 23,
+     "printed_share": 0.3194,
+     "paired_share": 0.3194
+    },
+    "c": {
+     "damages": 14,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.0714,
+     "paired_share": 0.0714
+    },
+    "d": {
+     "damages": 1,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    }
+   },
+   "中国|same": {
+    "damages": 734,
+    "printed": 5,
+    "paired": 5,
+    "printed_share": 0.0068,
+    "paired_share": 0.0068
+   },
+   "中国|same|by_previous_grade": {
+    "a": {
+     "damages": 1,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 434,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "c": {
+     "damages": 143,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.014,
+     "paired_share": 0.014
+    },
+    "d": {
+     "damages": 129,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.0078,
+     "paired_share": 0.0078
+    },
+    "e": {
+     "damages": 27,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.0741,
+     "paired_share": 0.0741
+    }
+   },
+   "中国|better": {
+    "damages": 70,
+    "printed": 42,
+    "paired": 42,
+    "printed_share": 0.6,
+    "paired_share": 0.6
+   },
+   "中国|better|by_previous_grade": {
+    "b": {
+     "damages": 7,
+     "printed": 6,
+     "paired": 6,
+     "printed_share": 0.8571,
+     "paired_share": 0.8571
+    },
+    "c": {
+     "damages": 15,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.1333,
+     "paired_share": 0.1333
+    },
+    "d": {
+     "damages": 44,
+     "printed": 33,
+     "paired": 33,
+     "printed_share": 0.75,
+     "paired_share": 0.75
+    },
+    "e": {
+     "damages": 4,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.25,
+     "paired_share": 0.25
+    }
+   },
+   "中国|all": {
+    "damages": 1092,
+    "printed": 71,
+    "paired": 71,
+    "printed_share": 0.065,
+    "paired_share": 0.065
+   },
+   "中国|all|by_previous_grade": {
+    "a": {
+     "damages": 202,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 513,
+     "printed": 29,
+     "paired": 29,
+     "printed_share": 0.0565,
+     "paired_share": 0.0565
+    },
+    "c": {
+     "damages": 172,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.0291,
+     "paired_share": 0.0291
+    },
+    "d": {
+     "damages": 174,
+     "printed": 34,
+     "paired": 34,
+     "printed_share": 0.1954,
+     "paired_share": 0.1954
+    },
+    "e": {
+     "damages": 31,
+     "printed": 3,
+     "paired": 3,
+     "printed_share": 0.0968,
+     "paired_share": 0.0968
+    }
+   },
+   "中部|worse": {
+    "damages": 417,
+    "printed": 32,
+    "paired": 32,
+    "printed_share": 0.0767,
+    "paired_share": 0.0767
+   },
+   "中部|worse|by_previous_grade": {
+    "a": {
+     "damages": 341,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 68,
+     "printed": 29,
+     "paired": 29,
+     "printed_share": 0.4265,
+     "paired_share": 0.4265
+    },
+    "c": {
+     "damages": 8,
+     "printed": 3,
+     "paired": 3,
+     "printed_share": 0.375,
+     "paired_share": 0.375
+    }
+   },
+   "中部|same": {
+    "damages": 1773,
+    "printed": 198,
+    "paired": 198,
+    "printed_share": 0.1117,
+    "paired_share": 0.1117
+   },
+   "中部|same|by_previous_grade": {
+    "b": {
+     "damages": 1198,
+     "printed": 39,
+     "paired": 39,
+     "printed_share": 0.0326,
+     "paired_share": 0.0326
+    },
+    "c": {
+     "damages": 134,
+     "printed": 12,
+     "paired": 12,
+     "printed_share": 0.0896,
+     "paired_share": 0.0896
+    },
+    "d": {
+     "damages": 330,
+     "printed": 46,
+     "paired": 46,
+     "printed_share": 0.1394,
+     "paired_share": 0.1394
+    },
+    "e": {
+     "damages": 111,
+     "printed": 101,
+     "paired": 101,
+     "printed_share": 0.9099,
+     "paired_share": 0.9099
+    }
+   },
+   "中部|better": {
+    "damages": 131,
+    "printed": 91,
+    "paired": 88,
+    "printed_share": 0.6947,
+    "paired_share": 0.6718
+   },
+   "中部|better|by_previous_grade": {
+    "b": {
+     "damages": 42,
+     "printed": 29,
+     "paired": 28,
+     "printed_share": 0.6905,
+     "paired_share": 0.6667
+    },
+    "c": {
+     "damages": 12,
+     "printed": 6,
+     "paired": 6,
+     "printed_share": 0.5,
+     "paired_share": 0.5
+    },
+    "d": {
+     "damages": 65,
+     "printed": 48,
+     "paired": 46,
+     "printed_share": 0.7385,
+     "paired_share": 0.7077
+    },
+    "e": {
+     "damages": 12,
+     "printed": 8,
+     "paired": 8,
+     "printed_share": 0.6667,
+     "paired_share": 0.6667
+    }
+   },
+   "中部|all": {
+    "damages": 2321,
+    "printed": 321,
+    "paired": 318,
+    "printed_share": 0.1383,
+    "paired_share": 0.137
+   },
+   "中部|all|by_previous_grade": {
+    "a": {
+     "damages": 341,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 1308,
+     "printed": 97,
+     "paired": 96,
+     "printed_share": 0.0742,
+     "paired_share": 0.0734
+    },
+    "c": {
+     "damages": 154,
+     "printed": 21,
+     "paired": 21,
+     "printed_share": 0.1364,
+     "paired_share": 0.1364
+    },
+    "d": {
+     "damages": 395,
+     "printed": 94,
+     "paired": 92,
+     "printed_share": 0.238,
+     "paired_share": 0.2329
+    },
+    "e": {
+     "damages": 123,
+     "printed": 109,
+     "paired": 109,
+     "printed_share": 0.8862,
+     "paired_share": 0.8862
+    }
+   },
+   "九州|worse": {
+    "damages": 228,
+    "printed": 35,
+    "paired": 35,
+    "printed_share": 0.1535,
+    "paired_share": 0.1535
+   },
+   "九州|worse|by_previous_grade": {
+    "a": {
+     "damages": 161,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 48,
+     "printed": 22,
+     "paired": 22,
+     "printed_share": 0.4583,
+     "paired_share": 0.4583
+    },
+    "c": {
+     "damages": 12,
+     "printed": 7,
+     "paired": 7,
+     "printed_share": 0.5833,
+     "paired_share": 0.5833
+    },
+    "d": {
+     "damages": 7,
+     "printed": 6,
+     "paired": 6,
+     "printed_share": 0.8571,
+     "paired_share": 0.8571
+    }
+   },
+   "九州|same": {
+    "damages": 491,
+    "printed": 149,
+    "paired": 149,
+    "printed_share": 0.3035,
+    "paired_share": 0.3035
+   },
+   "九州|same|by_previous_grade": {
+    "b": {
+     "damages": 236,
+     "printed": 81,
+     "paired": 81,
+     "printed_share": 0.3432,
+     "paired_share": 0.3432
+    },
+    "c": {
+     "damages": 154,
+     "printed": 45,
+     "paired": 45,
+     "printed_share": 0.2922,
+     "paired_share": 0.2922
+    },
+    "d": {
+     "damages": 80,
+     "printed": 11,
+     "paired": 11,
+     "printed_share": 0.1375,
+     "paired_share": 0.1375
+    },
+    "e": {
+     "damages": 21,
+     "printed": 12,
+     "paired": 12,
+     "printed_share": 0.5714,
+     "paired_share": 0.5714
+    }
+   },
+   "九州|better": {
+    "damages": 64,
+    "printed": 42,
+    "paired": 42,
+    "printed_share": 0.6562,
+    "paired_share": 0.6562
+   },
+   "九州|better|by_previous_grade": {
+    "b": {
+     "damages": 27,
+     "printed": 25,
+     "paired": 25,
+     "printed_share": 0.9259,
+     "paired_share": 0.9259
+    },
+    "c": {
+     "damages": 9,
+     "printed": 4,
+     "paired": 4,
+     "printed_share": 0.4444,
+     "paired_share": 0.4444
+    },
+    "d": {
+     "damages": 12,
+     "printed": 10,
+     "paired": 10,
+     "printed_share": 0.8333,
+     "paired_share": 0.8333
+    },
+    "e": {
+     "damages": 16,
+     "printed": 3,
+     "paired": 3,
+     "printed_share": 0.1875,
+     "paired_share": 0.1875
+    }
+   },
+   "九州|all": {
+    "damages": 783,
+    "printed": 226,
+    "paired": 226,
+    "printed_share": 0.2886,
+    "paired_share": 0.2886
+   },
+   "九州|all|by_previous_grade": {
+    "a": {
+     "damages": 161,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 311,
+     "printed": 128,
+     "paired": 128,
+     "printed_share": 0.4116,
+     "paired_share": 0.4116
+    },
+    "c": {
+     "damages": 175,
+     "printed": 56,
+     "paired": 56,
+     "printed_share": 0.32,
+     "paired_share": 0.32
+    },
+    "d": {
+     "damages": 99,
+     "printed": 27,
+     "paired": 27,
+     "printed_share": 0.2727,
+     "paired_share": 0.2727
+    },
+    "e": {
+     "damages": 37,
+     "printed": 15,
+     "paired": 15,
+     "printed_share": 0.4054,
+     "paired_share": 0.4054
+    }
+   },
+   "北海道|worse": {
+    "damages": 5715,
+    "printed": 478,
+    "paired": 478,
+    "printed_share": 0.0836,
+    "paired_share": 0.0836
+   },
+   "北海道|worse|by_previous_grade": {
+    "a": {
+     "damages": 4495,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 1018,
+     "printed": 373,
+     "paired": 373,
+     "printed_share": 0.3664,
+     "paired_share": 0.3664
+    },
+    "c": {
+     "damages": 149,
+     "printed": 63,
+     "paired": 63,
+     "printed_share": 0.4228,
+     "paired_share": 0.4228
+    },
+    "d": {
+     "damages": 53,
+     "printed": 42,
+     "paired": 42,
+     "printed_share": 0.7925,
+     "paired_share": 0.7925
+    }
+   },
+   "北海道|same": {
+    "damages": 27894,
+    "printed": 4083,
+    "paired": 4083,
+    "printed_share": 0.1464,
+    "paired_share": 0.1464
+   },
+   "北海道|same|by_previous_grade": {
+    "a": {
+     "damages": 26,
+     "printed": 16,
+     "paired": 16,
+     "printed_share": 0.6154,
+     "paired_share": 0.6154
+    },
+    "b": {
+     "damages": 23099,
+     "printed": 3451,
+     "paired": 3451,
+     "printed_share": 0.1494,
+     "paired_share": 0.1494
+    },
+    "c": {
+     "damages": 590,
+     "printed": 108,
+     "paired": 108,
+     "printed_share": 0.1831,
+     "paired_share": 0.1831
+    },
+    "d": {
+     "damages": 3908,
+     "printed": 466,
+     "paired": 466,
+     "printed_share": 0.1192,
+     "paired_share": 0.1192
+    },
+    "e": {
+     "damages": 271,
+     "printed": 42,
+     "paired": 42,
+     "printed_share": 0.155,
+     "paired_share": 0.155
+    }
+   },
+   "北海道|better": {
+    "damages": 365,
+    "printed": 121,
+    "paired": 121,
+    "printed_share": 0.3315,
+    "paired_share": 0.3315
+   },
+   "北海道|better|by_previous_grade": {
+    "b": {
+     "damages": 36,
+     "printed": 7,
+     "paired": 7,
+     "printed_share": 0.1944,
+     "paired_share": 0.1944
+    },
+    "c": {
+     "damages": 41,
+     "printed": 21,
+     "paired": 21,
+     "printed_share": 0.5122,
+     "paired_share": 0.5122
+    },
+    "d": {
+     "damages": 175,
+     "printed": 85,
+     "paired": 85,
+     "printed_share": 0.4857,
+     "paired_share": 0.4857
+    },
+    "e": {
+     "damages": 113,
+     "printed": 8,
+     "paired": 8,
+     "printed_share": 0.0708,
+     "paired_share": 0.0708
+    }
+   },
+   "北海道|all": {
+    "damages": 33974,
+    "printed": 4682,
+    "paired": 4682,
+    "printed_share": 0.1378,
+    "paired_share": 0.1378
+   },
+   "北海道|all|by_previous_grade": {
+    "a": {
+     "damages": 4521,
+     "printed": 16,
+     "paired": 16,
+     "printed_share": 0.0035,
+     "paired_share": 0.0035
+    },
+    "b": {
+     "damages": 24153,
+     "printed": 3831,
+     "paired": 3831,
+     "printed_share": 0.1586,
+     "paired_share": 0.1586
+    },
+    "c": {
+     "damages": 780,
+     "printed": 192,
+     "paired": 192,
+     "printed_share": 0.2462,
+     "paired_share": 0.2462
+    },
+    "d": {
+     "damages": 4136,
+     "printed": 593,
+     "paired": 593,
+     "printed_share": 0.1434,
+     "paired_share": 0.1434
+    },
+    "e": {
+     "damages": 384,
+     "printed": 50,
+     "paired": 50,
+     "printed_share": 0.1302,
+     "paired_share": 0.1302
+    }
+   },
+   "北陸|worse": {
+    "damages": 73,
+    "printed": 7,
+    "paired": 7,
+    "printed_share": 0.0959,
+    "paired_share": 0.0959
+   },
+   "北陸|worse|by_previous_grade": {
+    "a": {
+     "damages": 53,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 15,
+     "printed": 3,
+     "paired": 3,
+     "printed_share": 0.2,
+     "paired_share": 0.2
+    },
+    "c": {
+     "damages": 4,
+     "printed": 3,
+     "paired": 3,
+     "printed_share": 0.75,
+     "paired_share": 0.75
+    },
+    "d": {
+     "damages": 1,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 1.0,
+     "paired_share": 1.0
+    }
+   },
+   "北陸|same": {
+    "damages": 496,
+    "printed": 94,
+    "paired": 94,
+    "printed_share": 0.1895,
+    "paired_share": 0.1895
+   },
+   "北陸|same|by_previous_grade": {
+    "b": {
+     "damages": 232,
+     "printed": 10,
+     "paired": 10,
+     "printed_share": 0.0431,
+     "paired_share": 0.0431
+    },
+    "c": {
+     "damages": 35,
+     "printed": 10,
+     "paired": 10,
+     "printed_share": 0.2857,
+     "paired_share": 0.2857
+    },
+    "d": {
+     "damages": 217,
+     "printed": 69,
+     "paired": 69,
+     "printed_share": 0.318,
+     "paired_share": 0.318
+    },
+    "e": {
+     "damages": 12,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.4167,
+     "paired_share": 0.4167
+    }
+   },
+   "北陸|better": {
+    "damages": 1,
+    "printed": 1,
+    "paired": 1,
+    "printed_share": 1.0,
+    "paired_share": 1.0
+   },
+   "北陸|better|by_previous_grade": {
+    "d": {
+     "damages": 1,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 1.0,
+     "paired_share": 1.0
+    }
+   },
+   "北陸|all": {
+    "damages": 570,
+    "printed": 102,
+    "paired": 102,
+    "printed_share": 0.1789,
+    "paired_share": 0.1789
+   },
+   "北陸|all|by_previous_grade": {
+    "a": {
+     "damages": 53,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 247,
+     "printed": 13,
+     "paired": 13,
+     "printed_share": 0.0526,
+     "paired_share": 0.0526
+    },
+    "c": {
+     "damages": 39,
+     "printed": 13,
+     "paired": 13,
+     "printed_share": 0.3333,
+     "paired_share": 0.3333
+    },
+    "d": {
+     "damages": 219,
+     "printed": 71,
+     "paired": 71,
+     "printed_share": 0.3242,
+     "paired_share": 0.3242
+    },
+    "e": {
+     "damages": 12,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.4167,
+     "paired_share": 0.4167
+    }
+   },
+   "四国|worse": {
+    "damages": 894,
+    "printed": 160,
+    "paired": 160,
+    "printed_share": 0.179,
+    "paired_share": 0.179
+   },
+   "四国|worse|by_previous_grade": {
+    "a": {
+     "damages": 607,
+     "printed": 4,
+     "paired": 4,
+     "printed_share": 0.0066,
+     "paired_share": 0.0066
+    },
+    "b": {
+     "damages": 255,
+     "printed": 145,
+     "paired": 145,
+     "printed_share": 0.5686,
+     "paired_share": 0.5686
+    },
+    "c": {
+     "damages": 22,
+     "printed": 9,
+     "paired": 9,
+     "printed_share": 0.4091,
+     "paired_share": 0.4091
+    },
+    "d": {
+     "damages": 10,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.2,
+     "paired_share": 0.2
+    }
+   },
+   "四国|same": {
+    "damages": 3199,
+    "printed": 637,
+    "paired": 637,
+    "printed_share": 0.1991,
+    "paired_share": 0.1991
+   },
+   "四国|same|by_previous_grade": {
+    "b": {
+     "damages": 1475,
+     "printed": 235,
+     "paired": 235,
+     "printed_share": 0.1593,
+     "paired_share": 0.1593
+    },
+    "c": {
+     "damages": 224,
+     "printed": 28,
+     "paired": 28,
+     "printed_share": 0.125,
+     "paired_share": 0.125
+    },
+    "d": {
+     "damages": 1381,
+     "printed": 334,
+     "paired": 334,
+     "printed_share": 0.2419,
+     "paired_share": 0.2419
+    },
+    "e": {
+     "damages": 119,
+     "printed": 40,
+     "paired": 40,
+     "printed_share": 0.3361,
+     "paired_share": 0.3361
+    }
+   },
+   "四国|better": {
+    "damages": 49,
+    "printed": 11,
+    "paired": 11,
+    "printed_share": 0.2245,
+    "paired_share": 0.2245
+   },
+   "四国|better|by_previous_grade": {
+    "c": {
+     "damages": 9,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "d": {
+     "damages": 19,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "e": {
+     "damages": 21,
+     "printed": 11,
+     "paired": 11,
+     "printed_share": 0.5238,
+     "paired_share": 0.5238
+    }
+   },
+   "四国|all": {
+    "damages": 4142,
+    "printed": 808,
+    "paired": 808,
+    "printed_share": 0.1951,
+    "paired_share": 0.1951
+   },
+   "四国|all|by_previous_grade": {
+    "a": {
+     "damages": 607,
+     "printed": 4,
+     "paired": 4,
+     "printed_share": 0.0066,
+     "paired_share": 0.0066
+    },
+    "b": {
+     "damages": 1730,
+     "printed": 380,
+     "paired": 380,
+     "printed_share": 0.2197,
+     "paired_share": 0.2197
+    },
+    "c": {
+     "damages": 255,
+     "printed": 37,
+     "paired": 37,
+     "printed_share": 0.1451,
+     "paired_share": 0.1451
+    },
+    "d": {
+     "damages": 1410,
+     "printed": 336,
+     "paired": 336,
+     "printed_share": 0.2383,
+     "paired_share": 0.2383
+    },
+    "e": {
+     "damages": 140,
+     "printed": 51,
+     "paired": 51,
+     "printed_share": 0.3643,
+     "paired_share": 0.3643
+    }
+   },
+   "東北|worse": {
+    "damages": 318,
+    "printed": 17,
+    "paired": 17,
+    "printed_share": 0.0535,
+    "paired_share": 0.0535
+   },
+   "東北|worse|by_previous_grade": {
+    "a": {
+     "damages": 203,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.0049,
+     "paired_share": 0.0049
+    },
+    "b": {
+     "damages": 99,
+     "printed": 12,
+     "paired": 12,
+     "printed_share": 0.1212,
+     "paired_share": 0.1212
+    },
+    "c": {
+     "damages": 5,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.4,
+     "paired_share": 0.4
+    },
+    "d": {
+     "damages": 11,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.1818,
+     "paired_share": 0.1818
+    }
+   },
+   "東北|same": {
+    "damages": 1089,
+    "printed": 34,
+    "paired": 34,
+    "printed_share": 0.0312,
+    "paired_share": 0.0312
+   },
+   "東北|same|by_previous_grade": {
+    "b": {
+     "damages": 491,
+     "printed": 10,
+     "paired": 10,
+     "printed_share": 0.0204,
+     "paired_share": 0.0204
+    },
+    "c": {
+     "damages": 47,
+     "printed": 3,
+     "paired": 3,
+     "printed_share": 0.0638,
+     "paired_share": 0.0638
+    },
+    "d": {
+     "damages": 513,
+     "printed": 21,
+     "paired": 21,
+     "printed_share": 0.0409,
+     "paired_share": 0.0409
+    },
+    "e": {
+     "damages": 38,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    }
+   },
+   "東北|better": {
+    "damages": 66,
+    "printed": 38,
+    "paired": 38,
+    "printed_share": 0.5758,
+    "paired_share": 0.5758
+   },
+   "東北|better|by_previous_grade": {
+    "b": {
+     "damages": 17,
+     "printed": 13,
+     "paired": 13,
+     "printed_share": 0.7647,
+     "paired_share": 0.7647
+    },
+    "c": {
+     "damages": 4,
+     "printed": 4,
+     "paired": 4,
+     "printed_share": 1.0,
+     "paired_share": 1.0
+    },
+    "d": {
+     "damages": 38,
+     "printed": 21,
+     "paired": 21,
+     "printed_share": 0.5526,
+     "paired_share": 0.5526
+    },
+    "e": {
+     "damages": 7,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    }
+   },
+   "東北|all": {
+    "damages": 1473,
+    "printed": 89,
+    "paired": 89,
+    "printed_share": 0.0604,
+    "paired_share": 0.0604
+   },
+   "東北|all|by_previous_grade": {
+    "a": {
+     "damages": 203,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.0049,
+     "paired_share": 0.0049
+    },
+    "b": {
+     "damages": 607,
+     "printed": 35,
+     "paired": 35,
+     "printed_share": 0.0577,
+     "paired_share": 0.0577
+    },
+    "c": {
+     "damages": 56,
+     "printed": 9,
+     "paired": 9,
+     "printed_share": 0.1607,
+     "paired_share": 0.1607
+    },
+    "d": {
+     "damages": 562,
+     "printed": 44,
+     "paired": 44,
+     "printed_share": 0.0783,
+     "paired_share": 0.0783
+    },
+    "e": {
+     "damages": 45,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    }
+   },
+   "沖縄|worse": {
+    "damages": 125,
+    "printed": 28,
+    "paired": 28,
+    "printed_share": 0.224,
+    "paired_share": 0.224
+   },
+   "沖縄|worse|by_previous_grade": {
+    "a": {
+     "damages": 67,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 49,
+     "printed": 25,
+     "paired": 25,
+     "printed_share": 0.5102,
+     "paired_share": 0.5102
+    },
+    "c": {
+     "damages": 5,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.2,
+     "paired_share": 0.2
+    },
+    "d": {
+     "damages": 4,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.5,
+     "paired_share": 0.5
+    }
+   },
+   "沖縄|same": {
+    "damages": 887,
+    "printed": 224,
+    "paired": 224,
+    "printed_share": 0.2525,
+    "paired_share": 0.2525
+   },
+   "沖縄|same|by_previous_grade": {
+    "a": {
+     "damages": 1,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 1.0,
+     "paired_share": 1.0
+    },
+    "b": {
+     "damages": 357,
+     "printed": 91,
+     "paired": 91,
+     "printed_share": 0.2549,
+     "paired_share": 0.2549
+    },
+    "c": {
+     "damages": 42,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.119,
+     "paired_share": 0.119
+    },
+    "d": {
+     "damages": 476,
+     "printed": 122,
+     "paired": 122,
+     "printed_share": 0.2563,
+     "paired_share": 0.2563
+    },
+    "e": {
+     "damages": 11,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.4545,
+     "paired_share": 0.4545
+    }
+   },
+   "沖縄|better": {
+    "damages": 104,
+    "printed": 99,
+    "paired": 99,
+    "printed_share": 0.9519,
+    "paired_share": 0.9519
+   },
+   "沖縄|better|by_previous_grade": {
+    "b": {
+     "damages": 19,
+     "printed": 19,
+     "paired": 19,
+     "printed_share": 1.0,
+     "paired_share": 1.0
+    },
+    "c": {
+     "damages": 3,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.6667,
+     "paired_share": 0.6667
+    },
+    "d": {
+     "damages": 80,
+     "printed": 78,
+     "paired": 78,
+     "printed_share": 0.975,
+     "paired_share": 0.975
+    },
+    "e": {
+     "damages": 2,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    }
+   },
+   "沖縄|all": {
+    "damages": 1116,
+    "printed": 351,
+    "paired": 351,
+    "printed_share": 0.3145,
+    "paired_share": 0.3145
+   },
+   "沖縄|all|by_previous_grade": {
+    "a": {
+     "damages": 68,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.0147,
+     "paired_share": 0.0147
+    },
+    "b": {
+     "damages": 425,
+     "printed": 135,
+     "paired": 135,
+     "printed_share": 0.3176,
+     "paired_share": 0.3176
+    },
+    "c": {
+     "damages": 50,
+     "printed": 8,
+     "paired": 8,
+     "printed_share": 0.16,
+     "paired_share": 0.16
+    },
+    "d": {
+     "damages": 560,
+     "printed": 202,
+     "paired": 202,
+     "printed_share": 0.3607,
+     "paired_share": 0.3607
+    },
+    "e": {
+     "damages": 13,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.3846,
+     "paired_share": 0.3846
+    }
+   },
+   "近畿|worse": {
+    "damages": 211,
+    "printed": 55,
+    "paired": 55,
+    "printed_share": 0.2607,
+    "paired_share": 0.2607
+   },
+   "近畿|worse|by_previous_grade": {
+    "a": {
+     "damages": 131,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.0382,
+     "paired_share": 0.0382
+    },
+    "b": {
+     "damages": 71,
+     "printed": 44,
+     "paired": 44,
+     "printed_share": 0.6197,
+     "paired_share": 0.6197
+    },
+    "c": {
+     "damages": 8,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.625,
+     "paired_share": 0.625
+    },
+    "d": {
+     "damages": 1,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 1.0,
+     "paired_share": 1.0
+    }
+   },
+   "近畿|same": {
+    "damages": 1487,
+    "printed": 60,
+    "paired": 60,
+    "printed_share": 0.0403,
+    "paired_share": 0.0403
+   },
+   "近畿|same|by_previous_grade": {
+    "b": {
+     "damages": 926,
+     "printed": 12,
+     "paired": 12,
+     "printed_share": 0.013,
+     "paired_share": 0.013
+    },
+    "c": {
+     "damages": 194,
+     "printed": 11,
+     "paired": 11,
+     "printed_share": 0.0567,
+     "paired_share": 0.0567
+    },
+    "d": {
+     "damages": 327,
+     "printed": 32,
+     "paired": 32,
+     "printed_share": 0.0979,
+     "paired_share": 0.0979
+    },
+    "e": {
+     "damages": 40,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.125,
+     "paired_share": 0.125
+    }
+   },
+   "近畿|better": {
+    "damages": 51,
+    "printed": 19,
+    "paired": 19,
+    "printed_share": 0.3725,
+    "paired_share": 0.3725
+   },
+   "近畿|better|by_previous_grade": {
+    "b": {
+     "damages": 11,
+     "printed": 6,
+     "paired": 6,
+     "printed_share": 0.5455,
+     "paired_share": 0.5455
+    },
+    "c": {
+     "damages": 10,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.2,
+     "paired_share": 0.2
+    },
+    "d": {
+     "damages": 21,
+     "printed": 10,
+     "paired": 10,
+     "printed_share": 0.4762,
+     "paired_share": 0.4762
+    },
+    "e": {
+     "damages": 9,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.1111,
+     "paired_share": 0.1111
+    }
+   },
+   "近畿|all": {
+    "damages": 1749,
+    "printed": 134,
+    "paired": 134,
+    "printed_share": 0.0766,
+    "paired_share": 0.0766
+   },
+   "近畿|all|by_previous_grade": {
+    "a": {
+     "damages": 131,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.0382,
+     "paired_share": 0.0382
+    },
+    "b": {
+     "damages": 1008,
+     "printed": 62,
+     "paired": 62,
+     "printed_share": 0.0615,
+     "paired_share": 0.0615
+    },
+    "c": {
+     "damages": 212,
+     "printed": 18,
+     "paired": 18,
+     "printed_share": 0.0849,
+     "paired_share": 0.0849
+    },
+    "d": {
+     "damages": 349,
+     "printed": 43,
+     "paired": 43,
+     "printed_share": 0.1232,
+     "paired_share": 0.1232
+    },
+    "e": {
+     "damages": 49,
+     "printed": 6,
+     "paired": 6,
+     "printed_share": 0.1224,
+     "paired_share": 0.1224
+    }
+   },
+   "all|worse": {
+    "damages": 8269,
+    "printed": 836,
+    "paired": 836,
+    "printed_share": 0.1011,
+    "paired_share": 0.1011
+   },
+   "all|worse|by_previous_grade": {
+    "a": {
+     "damages": 6259,
+     "printed": 10,
+     "paired": 10,
+     "printed_share": 0.0016,
+     "paired_share": 0.0016
+    },
+    "b": {
+     "damages": 1695,
+     "printed": 676,
+     "paired": 676,
+     "printed_share": 0.3988,
+     "paired_share": 0.3988
+    },
+    "c": {
+     "damages": 227,
+     "printed": 94,
+     "paired": 94,
+     "printed_share": 0.4141,
+     "paired_share": 0.4141
+    },
+    "d": {
+     "damages": 88,
+     "printed": 56,
+     "paired": 56,
+     "printed_share": 0.6364,
+     "paired_share": 0.6364
+    }
+   },
+   "all|same": {
+    "damages": 38050,
+    "printed": 5484,
+    "paired": 5484,
+    "printed_share": 0.1441,
+    "paired_share": 0.1441
+   },
+   "all|same|by_previous_grade": {
+    "a": {
+     "damages": 28,
+     "printed": 17,
+     "paired": 17,
+     "printed_share": 0.6071,
+     "paired_share": 0.6071
+    },
+    "b": {
+     "damages": 28448,
+     "printed": 3929,
+     "paired": 3929,
+     "printed_share": 0.1381,
+     "paired_share": 0.1381
+    },
+    "c": {
+     "damages": 1563,
+     "printed": 224,
+     "paired": 224,
+     "printed_share": 0.1433,
+     "paired_share": 0.1433
+    },
+    "d": {
+     "damages": 7361,
+     "printed": 1102,
+     "paired": 1102,
+     "printed_share": 0.1497,
+     "paired_share": 0.1497
+    },
+    "e": {
+     "damages": 650,
+     "printed": 212,
+     "paired": 212,
+     "printed_share": 0.3262,
+     "paired_share": 0.3262
+    }
+   },
+   "all|better": {
+    "damages": 901,
+    "printed": 464,
+    "paired": 461,
+    "printed_share": 0.515,
+    "paired_share": 0.5117
+   },
+   "all|better|by_previous_grade": {
+    "b": {
+     "damages": 159,
+     "printed": 105,
+     "paired": 104,
+     "printed_share": 0.6604,
+     "paired_share": 0.6541
+    },
+    "c": {
+     "damages": 103,
+     "printed": 41,
+     "paired": 41,
+     "printed_share": 0.3981,
+     "paired_share": 0.3981
+    },
+    "d": {
+     "damages": 455,
+     "printed": 286,
+     "paired": 284,
+     "printed_share": 0.6286,
+     "paired_share": 0.6242
+    },
+    "e": {
+     "damages": 184,
+     "printed": 32,
+     "paired": 32,
+     "printed_share": 0.1739,
+     "paired_share": 0.1739
+    }
+   },
+   "all|all": {
+    "damages": 47220,
+    "printed": 6784,
+    "paired": 6781,
+    "printed_share": 0.1437,
+    "paired_share": 0.1436
+   },
+   "all|all|by_previous_grade": {
+    "a": {
+     "damages": 6287,
+     "printed": 27,
+     "paired": 27,
+     "printed_share": 0.0043,
+     "paired_share": 0.0043
+    },
+    "b": {
+     "damages": 30302,
+     "printed": 4710,
+     "paired": 4709,
+     "printed_share": 0.1554,
+     "paired_share": 0.1554
+    },
+    "c": {
+     "damages": 1893,
+     "printed": 359,
+     "paired": 359,
+     "printed_share": 0.1896,
+     "paired_share": 0.1896
+    },
+    "d": {
+     "damages": 7904,
+     "printed": 1444,
+     "paired": 1442,
+     "printed_share": 0.1827,
+     "paired_share": 0.1824
+    },
+    "e": {
+     "damages": 834,
+     "printed": 244,
+     "paired": 244,
+     "printed_share": 0.2926,
+     "paired_share": 0.2926
+    }
+   }
+  },
+  "cracking": {
+   "中国|worse": {
+    "damages": 288,
+    "printed": 33,
+    "paired": 33,
+    "printed_share": 0.1146,
+    "paired_share": 0.1146
+   },
+   "中国|worse|by_previous_grade": {
+    "a": {
+     "damages": 191,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.0105,
+     "paired_share": 0.0105
+    },
+    "b": {
+     "damages": 40,
+     "printed": 16,
+     "paired": 16,
+     "printed_share": 0.4,
+     "paired_share": 0.4
+    },
+    "c": {
+     "damages": 42,
+     "printed": 13,
+     "paired": 13,
+     "printed_share": 0.3095,
+     "paired_share": 0.3095
+    },
+    "d": {
+     "damages": 15,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.1333,
+     "paired_share": 0.1333
+    }
+   },
+   "中国|same": {
+    "damages": 1041,
+    "printed": 48,
+    "paired": 48,
+    "printed_share": 0.0461,
+    "paired_share": 0.0461
+   },
+   "中国|same|by_previous_grade": {
+    "b": {
+     "damages": 192,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.0104,
+     "paired_share": 0.0104
+    },
+    "c": {
+     "damages": 322,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.0155,
+     "paired_share": 0.0155
+    },
+    "d": {
+     "damages": 438,
+     "printed": 32,
+     "paired": 32,
+     "printed_share": 0.0731,
+     "paired_share": 0.0731
+    },
+    "e": {
+     "damages": 89,
+     "printed": 9,
+     "paired": 9,
+     "printed_share": 0.1011,
+     "paired_share": 0.1011
+    }
+   },
+   "中国|better": {
+    "damages": 34,
+    "printed": 7,
+    "paired": 7,
+    "printed_share": 0.2059,
+    "paired_share": 0.2059
+   },
+   "中国|better|by_previous_grade": {
+    "c": {
+     "damages": 12,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.0833,
+     "paired_share": 0.0833
+    },
+    "d": {
+     "damages": 12,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.4167,
+     "paired_share": 0.4167
+    },
+    "e": {
+     "damages": 10,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.1,
+     "paired_share": 0.1
+    }
+   },
+   "中国|all": {
+    "damages": 1363,
+    "printed": 88,
+    "paired": 88,
+    "printed_share": 0.0646,
+    "paired_share": 0.0646
+   },
+   "中国|all|by_previous_grade": {
+    "a": {
+     "damages": 191,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.0105,
+     "paired_share": 0.0105
+    },
+    "b": {
+     "damages": 232,
+     "printed": 18,
+     "paired": 18,
+     "printed_share": 0.0776,
+     "paired_share": 0.0776
+    },
+    "c": {
+     "damages": 376,
+     "printed": 19,
+     "paired": 19,
+     "printed_share": 0.0505,
+     "paired_share": 0.0505
+    },
+    "d": {
+     "damages": 465,
+     "printed": 39,
+     "paired": 39,
+     "printed_share": 0.0839,
+     "paired_share": 0.0839
+    },
+    "e": {
+     "damages": 99,
+     "printed": 10,
+     "paired": 10,
+     "printed_share": 0.101,
+     "paired_share": 0.101
+    }
+   },
+   "中部|worse": {
+    "damages": 164,
+    "printed": 18,
+    "paired": 18,
+    "printed_share": 0.1098,
+    "paired_share": 0.1098
+   },
+   "中部|worse|by_previous_grade": {
+    "a": {
+     "damages": 116,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 28,
+     "printed": 9,
+     "paired": 9,
+     "printed_share": 0.3214,
+     "paired_share": 0.3214
+    },
+    "c": {
+     "damages": 20,
+     "printed": 9,
+     "paired": 9,
+     "printed_share": 0.45,
+     "paired_share": 0.45
+    }
+   },
+   "中部|same": {
+    "damages": 1279,
+    "printed": 95,
+    "paired": 95,
+    "printed_share": 0.0743,
+    "paired_share": 0.0743
+   },
+   "中部|same|by_previous_grade": {
+    "b": {
+     "damages": 511,
+     "printed": 35,
+     "paired": 35,
+     "printed_share": 0.0685,
+     "paired_share": 0.0685
+    },
+    "c": {
+     "damages": 343,
+     "printed": 12,
+     "paired": 12,
+     "printed_share": 0.035,
+     "paired_share": 0.035
+    },
+    "d": {
+     "damages": 417,
+     "printed": 44,
+     "paired": 44,
+     "printed_share": 0.1055,
+     "paired_share": 0.1055
+    },
+    "e": {
+     "damages": 8,
+     "printed": 4,
+     "paired": 4,
+     "printed_share": 0.5,
+     "paired_share": 0.5
+    }
+   },
+   "中部|better": {
+    "damages": 40,
+    "printed": 21,
+    "paired": 21,
+    "printed_share": 0.525,
+    "paired_share": 0.525
+   },
+   "中部|better|by_previous_grade": {
+    "b": {
+     "damages": 8,
+     "printed": 6,
+     "paired": 6,
+     "printed_share": 0.75,
+     "paired_share": 0.75
+    },
+    "c": {
+     "damages": 12,
+     "printed": 3,
+     "paired": 3,
+     "printed_share": 0.25,
+     "paired_share": 0.25
+    },
+    "d": {
+     "damages": 19,
+     "printed": 12,
+     "paired": 12,
+     "printed_share": 0.6316,
+     "paired_share": 0.6316
+    },
+    "e": {
+     "damages": 1,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    }
+   },
+   "中部|all": {
+    "damages": 1483,
+    "printed": 134,
+    "paired": 134,
+    "printed_share": 0.0904,
+    "paired_share": 0.0904
+   },
+   "中部|all|by_previous_grade": {
+    "a": {
+     "damages": 116,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 547,
+     "printed": 50,
+     "paired": 50,
+     "printed_share": 0.0914,
+     "paired_share": 0.0914
+    },
+    "c": {
+     "damages": 375,
+     "printed": 24,
+     "paired": 24,
+     "printed_share": 0.064,
+     "paired_share": 0.064
+    },
+    "d": {
+     "damages": 436,
+     "printed": 56,
+     "paired": 56,
+     "printed_share": 0.1284,
+     "paired_share": 0.1284
+    },
+    "e": {
+     "damages": 9,
+     "printed": 4,
+     "paired": 4,
+     "printed_share": 0.4444,
+     "paired_share": 0.4444
+    }
+   },
+   "九州|worse": {
+    "damages": 168,
+    "printed": 33,
+    "paired": 33,
+    "printed_share": 0.1964,
+    "paired_share": 0.1964
+   },
+   "九州|worse|by_previous_grade": {
+    "a": {
+     "damages": 85,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.0235,
+     "paired_share": 0.0235
+    },
+    "b": {
+     "damages": 38,
+     "printed": 12,
+     "paired": 12,
+     "printed_share": 0.3158,
+     "paired_share": 0.3158
+    },
+    "c": {
+     "damages": 36,
+     "printed": 14,
+     "paired": 14,
+     "printed_share": 0.3889,
+     "paired_share": 0.3889
+    },
+    "d": {
+     "damages": 9,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.5556,
+     "paired_share": 0.5556
+    }
+   },
+   "九州|same": {
+    "damages": 822,
+    "printed": 211,
+    "paired": 211,
+    "printed_share": 0.2567,
+    "paired_share": 0.2567
+   },
+   "九州|same|by_previous_grade": {
+    "b": {
+     "damages": 221,
+     "printed": 41,
+     "paired": 41,
+     "printed_share": 0.1855,
+     "paired_share": 0.1855
+    },
+    "c": {
+     "damages": 289,
+     "printed": 86,
+     "paired": 86,
+     "printed_share": 0.2976,
+     "paired_share": 0.2976
+    },
+    "d": {
+     "damages": 273,
+     "printed": 61,
+     "paired": 61,
+     "printed_share": 0.2234,
+     "paired_share": 0.2234
+    },
+    "e": {
+     "damages": 39,
+     "printed": 23,
+     "paired": 23,
+     "printed_share": 0.5897,
+     "paired_share": 0.5897
+    }
+   },
+   "九州|better": {
+    "damages": 46,
+    "printed": 29,
+    "paired": 29,
+    "printed_share": 0.6304,
+    "paired_share": 0.6304
+   },
+   "九州|better|by_previous_grade": {
+    "b": {
+     "damages": 4,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.5,
+     "paired_share": 0.5
+    },
+    "c": {
+     "damages": 10,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.5,
+     "paired_share": 0.5
+    },
+    "d": {
+     "damages": 21,
+     "printed": 15,
+     "paired": 15,
+     "printed_share": 0.7143,
+     "paired_share": 0.7143
+    },
+    "e": {
+     "damages": 11,
+     "printed": 7,
+     "paired": 7,
+     "printed_share": 0.6364,
+     "paired_share": 0.6364
+    }
+   },
+   "九州|all": {
+    "damages": 1036,
+    "printed": 273,
+    "paired": 273,
+    "printed_share": 0.2635,
+    "paired_share": 0.2635
+   },
+   "九州|all|by_previous_grade": {
+    "a": {
+     "damages": 85,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.0235,
+     "paired_share": 0.0235
+    },
+    "b": {
+     "damages": 263,
+     "printed": 55,
+     "paired": 55,
+     "printed_share": 0.2091,
+     "paired_share": 0.2091
+    },
+    "c": {
+     "damages": 335,
+     "printed": 105,
+     "paired": 105,
+     "printed_share": 0.3134,
+     "paired_share": 0.3134
+    },
+    "d": {
+     "damages": 303,
+     "printed": 81,
+     "paired": 81,
+     "printed_share": 0.2673,
+     "paired_share": 0.2673
+    },
+    "e": {
+     "damages": 50,
+     "printed": 30,
+     "paired": 30,
+     "printed_share": 0.6,
+     "paired_share": 0.6
+    }
+   },
+   "北海道|worse": {
+    "damages": 819,
+    "printed": 116,
+    "paired": 116,
+    "printed_share": 0.1416,
+    "paired_share": 0.1416
+   },
+   "北海道|worse|by_previous_grade": {
+    "a": {
+     "damages": 482,
+     "printed": 4,
+     "paired": 4,
+     "printed_share": 0.0083,
+     "paired_share": 0.0083
+    },
+    "b": {
+     "damages": 208,
+     "printed": 54,
+     "paired": 54,
+     "printed_share": 0.2596,
+     "paired_share": 0.2596
+    },
+    "c": {
+     "damages": 110,
+     "printed": 47,
+     "paired": 47,
+     "printed_share": 0.4273,
+     "paired_share": 0.4273
+    },
+    "d": {
+     "damages": 19,
+     "printed": 11,
+     "paired": 11,
+     "printed_share": 0.5789,
+     "paired_share": 0.5789
+    }
+   },
+   "北海道|same": {
+    "damages": 4479,
+    "printed": 1211,
+    "paired": 1211,
+    "printed_share": 0.2704,
+    "paired_share": 0.2704
+   },
+   "北海道|same|by_previous_grade": {
+    "a": {
+     "damages": 4,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 1294,
+     "printed": 519,
+     "paired": 519,
+     "printed_share": 0.4011,
+     "paired_share": 0.4011
+    },
+    "c": {
+     "damages": 1714,
+     "printed": 401,
+     "paired": 401,
+     "printed_share": 0.234,
+     "paired_share": 0.234
+    },
+    "d": {
+     "damages": 1338,
+     "printed": 259,
+     "paired": 259,
+     "printed_share": 0.1936,
+     "paired_share": 0.1936
+    },
+    "e": {
+     "damages": 129,
+     "printed": 32,
+     "paired": 32,
+     "printed_share": 0.2481,
+     "paired_share": 0.2481
+    }
+   },
+   "北海道|better": {
+    "damages": 107,
+    "printed": 45,
+    "paired": 44,
+    "printed_share": 0.4206,
+    "paired_share": 0.4112
+   },
+   "北海道|better|by_previous_grade": {
+    "b": {
+     "damages": 3,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.6667,
+     "paired_share": 0.6667
+    },
+    "c": {
+     "damages": 25,
+     "printed": 13,
+     "paired": 12,
+     "printed_share": 0.52,
+     "paired_share": 0.48
+    },
+    "d": {
+     "damages": 66,
+     "printed": 27,
+     "paired": 27,
+     "printed_share": 0.4091,
+     "paired_share": 0.4091
+    },
+    "e": {
+     "damages": 13,
+     "printed": 3,
+     "paired": 3,
+     "printed_share": 0.2308,
+     "paired_share": 0.2308
+    }
+   },
+   "北海道|all": {
+    "damages": 5405,
+    "printed": 1372,
+    "paired": 1371,
+    "printed_share": 0.2538,
+    "paired_share": 0.2537
+   },
+   "北海道|all|by_previous_grade": {
+    "a": {
+     "damages": 486,
+     "printed": 4,
+     "paired": 4,
+     "printed_share": 0.0082,
+     "paired_share": 0.0082
+    },
+    "b": {
+     "damages": 1505,
+     "printed": 575,
+     "paired": 575,
+     "printed_share": 0.3821,
+     "paired_share": 0.3821
+    },
+    "c": {
+     "damages": 1849,
+     "printed": 461,
+     "paired": 460,
+     "printed_share": 0.2493,
+     "paired_share": 0.2488
+    },
+    "d": {
+     "damages": 1423,
+     "printed": 297,
+     "paired": 297,
+     "printed_share": 0.2087,
+     "paired_share": 0.2087
+    },
+    "e": {
+     "damages": 142,
+     "printed": 35,
+     "paired": 35,
+     "printed_share": 0.2465,
+     "paired_share": 0.2465
+    }
+   },
+   "北陸|worse": {
+    "damages": 68,
+    "printed": 8,
+    "paired": 8,
+    "printed_share": 0.1176,
+    "paired_share": 0.1176
+   },
+   "北陸|worse|by_previous_grade": {
+    "a": {
+     "damages": 54,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.037,
+     "paired_share": 0.037
+    },
+    "b": {
+     "damages": 5,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.4,
+     "paired_share": 0.4
+    },
+    "c": {
+     "damages": 6,
+     "printed": 3,
+     "paired": 3,
+     "printed_share": 0.5,
+     "paired_share": 0.5
+    },
+    "d": {
+     "damages": 3,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.3333,
+     "paired_share": 0.3333
+    }
+   },
+   "北陸|same": {
+    "damages": 866,
+    "printed": 120,
+    "paired": 120,
+    "printed_share": 0.1386,
+    "paired_share": 0.1386
+   },
+   "北陸|same|by_previous_grade": {
+    "b": {
+     "damages": 122,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.0082,
+     "paired_share": 0.0082
+    },
+    "c": {
+     "damages": 231,
+     "printed": 16,
+     "paired": 16,
+     "printed_share": 0.0693,
+     "paired_share": 0.0693
+    },
+    "d": {
+     "damages": 452,
+     "printed": 71,
+     "paired": 71,
+     "printed_share": 0.1571,
+     "paired_share": 0.1571
+    },
+    "e": {
+     "damages": 61,
+     "printed": 32,
+     "paired": 32,
+     "printed_share": 0.5246,
+     "paired_share": 0.5246
+    }
+   },
+   "北陸|better": {
+    "damages": 9,
+    "printed": 4,
+    "paired": 4,
+    "printed_share": 0.4444,
+    "paired_share": 0.4444
+   },
+   "北陸|better|by_previous_grade": {
+    "c": {
+     "damages": 2,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "d": {
+     "damages": 4,
+     "printed": 3,
+     "paired": 3,
+     "printed_share": 0.75,
+     "paired_share": 0.75
+    },
+    "e": {
+     "damages": 3,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.3333,
+     "paired_share": 0.3333
+    }
+   },
+   "北陸|all": {
+    "damages": 943,
+    "printed": 132,
+    "paired": 132,
+    "printed_share": 0.14,
+    "paired_share": 0.14
+   },
+   "北陸|all|by_previous_grade": {
+    "a": {
+     "damages": 54,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.037,
+     "paired_share": 0.037
+    },
+    "b": {
+     "damages": 127,
+     "printed": 3,
+     "paired": 3,
+     "printed_share": 0.0236,
+     "paired_share": 0.0236
+    },
+    "c": {
+     "damages": 239,
+     "printed": 19,
+     "paired": 19,
+     "printed_share": 0.0795,
+     "paired_share": 0.0795
+    },
+    "d": {
+     "damages": 459,
+     "printed": 75,
+     "paired": 75,
+     "printed_share": 0.1634,
+     "paired_share": 0.1634
+    },
+    "e": {
+     "damages": 64,
+     "printed": 33,
+     "paired": 33,
+     "printed_share": 0.5156,
+     "paired_share": 0.5156
+    }
+   },
+   "四国|worse": {
+    "damages": 742,
+    "printed": 38,
+    "paired": 38,
+    "printed_share": 0.0512,
+    "paired_share": 0.0512
+   },
+   "四国|worse|by_previous_grade": {
+    "a": {
+     "damages": 480,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.0021,
+     "paired_share": 0.0021
+    },
+    "b": {
+     "damages": 111,
+     "printed": 6,
+     "paired": 6,
+     "printed_share": 0.0541,
+     "paired_share": 0.0541
+    },
+    "c": {
+     "damages": 111,
+     "printed": 25,
+     "paired": 25,
+     "printed_share": 0.2252,
+     "paired_share": 0.2252
+    },
+    "d": {
+     "damages": 40,
+     "printed": 6,
+     "paired": 6,
+     "printed_share": 0.15,
+     "paired_share": 0.15
+    }
+   },
+   "四国|same": {
+    "damages": 4780,
+    "printed": 404,
+    "paired": 404,
+    "printed_share": 0.0845,
+    "paired_share": 0.0845
+   },
+   "四国|same|by_previous_grade": {
+    "a": {
+     "damages": 2,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 983,
+     "printed": 61,
+     "paired": 61,
+     "printed_share": 0.0621,
+     "paired_share": 0.0621
+    },
+    "c": {
+     "damages": 1493,
+     "printed": 75,
+     "paired": 75,
+     "printed_share": 0.0502,
+     "paired_share": 0.0502
+    },
+    "d": {
+     "damages": 2076,
+     "printed": 257,
+     "paired": 257,
+     "printed_share": 0.1238,
+     "paired_share": 0.1238
+    },
+    "e": {
+     "damages": 226,
+     "printed": 11,
+     "paired": 11,
+     "printed_share": 0.0487,
+     "paired_share": 0.0487
+    }
+   },
+   "四国|better": {
+    "damages": 129,
+    "printed": 3,
+    "paired": 3,
+    "printed_share": 0.0233,
+    "paired_share": 0.0233
+   },
+   "四国|better|by_previous_grade": {
+    "c": {
+     "damages": 23,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "d": {
+     "damages": 56,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.0179,
+     "paired_share": 0.0179
+    },
+    "e": {
+     "damages": 50,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.04,
+     "paired_share": 0.04
+    }
+   },
+   "四国|all": {
+    "damages": 5651,
+    "printed": 445,
+    "paired": 445,
+    "printed_share": 0.0787,
+    "paired_share": 0.0787
+   },
+   "四国|all|by_previous_grade": {
+    "a": {
+     "damages": 482,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.0021,
+     "paired_share": 0.0021
+    },
+    "b": {
+     "damages": 1094,
+     "printed": 67,
+     "paired": 67,
+     "printed_share": 0.0612,
+     "paired_share": 0.0612
+    },
+    "c": {
+     "damages": 1627,
+     "printed": 100,
+     "paired": 100,
+     "printed_share": 0.0615,
+     "paired_share": 0.0615
+    },
+    "d": {
+     "damages": 2172,
+     "printed": 264,
+     "paired": 264,
+     "printed_share": 0.1215,
+     "paired_share": 0.1215
+    },
+    "e": {
+     "damages": 276,
+     "printed": 13,
+     "paired": 13,
+     "printed_share": 0.0471,
+     "paired_share": 0.0471
+    }
+   },
+   "東北|worse": {
+    "damages": 200,
+    "printed": 3,
+    "paired": 3,
+    "printed_share": 0.015,
+    "paired_share": 0.015
+   },
+   "東北|worse|by_previous_grade": {
+    "a": {
+     "damages": 141,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 19,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.0526,
+     "paired_share": 0.0526
+    },
+    "c": {
+     "damages": 30,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.0333,
+     "paired_share": 0.0333
+    },
+    "d": {
+     "damages": 10,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.1,
+     "paired_share": 0.1
+    }
+   },
+   "東北|same": {
+    "damages": 661,
+    "printed": 22,
+    "paired": 22,
+    "printed_share": 0.0333,
+    "paired_share": 0.0333
+   },
+   "東北|same|by_previous_grade": {
+    "b": {
+     "damages": 89,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "c": {
+     "damages": 248,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.0202,
+     "paired_share": 0.0202
+    },
+    "d": {
+     "damages": 289,
+     "printed": 17,
+     "paired": 17,
+     "printed_share": 0.0588,
+     "paired_share": 0.0588
+    },
+    "e": {
+     "damages": 35,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    }
+   },
+   "東北|better": {
+    "damages": 14,
+    "printed": 1,
+    "paired": 1,
+    "printed_share": 0.0714,
+    "paired_share": 0.0714
+   },
+   "東北|better|by_previous_grade": {
+    "c": {
+     "damages": 4,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "d": {
+     "damages": 6,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.1667,
+     "paired_share": 0.1667
+    },
+    "e": {
+     "damages": 4,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    }
+   },
+   "東北|all": {
+    "damages": 875,
+    "printed": 26,
+    "paired": 26,
+    "printed_share": 0.0297,
+    "paired_share": 0.0297
+   },
+   "東北|all|by_previous_grade": {
+    "a": {
+     "damages": 141,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 108,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.0093,
+     "paired_share": 0.0093
+    },
+    "c": {
+     "damages": 282,
+     "printed": 6,
+     "paired": 6,
+     "printed_share": 0.0213,
+     "paired_share": 0.0213
+    },
+    "d": {
+     "damages": 305,
+     "printed": 19,
+     "paired": 19,
+     "printed_share": 0.0623,
+     "paired_share": 0.0623
+    },
+    "e": {
+     "damages": 39,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    }
+   },
+   "沖縄|worse": {
+    "damages": 81,
+    "printed": 31,
+    "paired": 31,
+    "printed_share": 0.3827,
+    "paired_share": 0.3827
+   },
+   "沖縄|worse|by_previous_grade": {
+    "a": {
+     "damages": 45,
+     "printed": 4,
+     "paired": 4,
+     "printed_share": 0.0889,
+     "paired_share": 0.0889
+    },
+    "b": {
+     "damages": 18,
+     "printed": 14,
+     "paired": 14,
+     "printed_share": 0.7778,
+     "paired_share": 0.7778
+    },
+    "c": {
+     "damages": 13,
+     "printed": 8,
+     "paired": 8,
+     "printed_share": 0.6154,
+     "paired_share": 0.6154
+    },
+    "d": {
+     "damages": 5,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 1.0,
+     "paired_share": 1.0
+    }
+   },
+   "沖縄|same": {
+    "damages": 553,
+    "printed": 217,
+    "paired": 217,
+    "printed_share": 0.3924,
+    "paired_share": 0.3924
+   },
+   "沖縄|same|by_previous_grade": {
+    "b": {
+     "damages": 167,
+     "printed": 52,
+     "paired": 52,
+     "printed_share": 0.3114,
+     "paired_share": 0.3114
+    },
+    "c": {
+     "damages": 183,
+     "printed": 73,
+     "paired": 73,
+     "printed_share": 0.3989,
+     "paired_share": 0.3989
+    },
+    "d": {
+     "damages": 174,
+     "printed": 77,
+     "paired": 77,
+     "printed_share": 0.4425,
+     "paired_share": 0.4425
+    },
+    "e": {
+     "damages": 29,
+     "printed": 15,
+     "paired": 15,
+     "printed_share": 0.5172,
+     "paired_share": 0.5172
+    }
+   },
+   "沖縄|better": {
+    "damages": 11,
+    "printed": 6,
+    "paired": 6,
+    "printed_share": 0.5455,
+    "paired_share": 0.5455
+   },
+   "沖縄|better|by_previous_grade": {
+    "b": {
+     "damages": 1,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 1.0,
+     "paired_share": 1.0
+    },
+    "c": {
+     "damages": 4,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.5,
+     "paired_share": 0.5
+    },
+    "d": {
+     "damages": 6,
+     "printed": 3,
+     "paired": 3,
+     "printed_share": 0.5,
+     "paired_share": 0.5
+    }
+   },
+   "沖縄|all": {
+    "damages": 645,
+    "printed": 254,
+    "paired": 254,
+    "printed_share": 0.3938,
+    "paired_share": 0.3938
+   },
+   "沖縄|all|by_previous_grade": {
+    "a": {
+     "damages": 45,
+     "printed": 4,
+     "paired": 4,
+     "printed_share": 0.0889,
+     "paired_share": 0.0889
+    },
+    "b": {
+     "damages": 186,
+     "printed": 67,
+     "paired": 67,
+     "printed_share": 0.3602,
+     "paired_share": 0.3602
+    },
+    "c": {
+     "damages": 200,
+     "printed": 83,
+     "paired": 83,
+     "printed_share": 0.415,
+     "paired_share": 0.415
+    },
+    "d": {
+     "damages": 185,
+     "printed": 85,
+     "paired": 85,
+     "printed_share": 0.4595,
+     "paired_share": 0.4595
+    },
+    "e": {
+     "damages": 29,
+     "printed": 15,
+     "paired": 15,
+     "printed_share": 0.5172,
+     "paired_share": 0.5172
+    }
+   },
+   "近畿|worse": {
+    "damages": 147,
+    "printed": 26,
+    "paired": 26,
+    "printed_share": 0.1769,
+    "paired_share": 0.1769
+   },
+   "近畿|worse|by_previous_grade": {
+    "a": {
+     "damages": 100,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 29,
+     "printed": 17,
+     "paired": 17,
+     "printed_share": 0.5862,
+     "paired_share": 0.5862
+    },
+    "c": {
+     "damages": 15,
+     "printed": 7,
+     "paired": 7,
+     "printed_share": 0.4667,
+     "paired_share": 0.4667
+    },
+    "d": {
+     "damages": 3,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.6667,
+     "paired_share": 0.6667
+    }
+   },
+   "近畿|same": {
+    "damages": 1856,
+    "printed": 52,
+    "paired": 52,
+    "printed_share": 0.028,
+    "paired_share": 0.028
+   },
+   "近畿|same|by_previous_grade": {
+    "a": {
+     "damages": 1,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 711,
+     "printed": 12,
+     "paired": 12,
+     "printed_share": 0.0169,
+     "paired_share": 0.0169
+    },
+    "c": {
+     "damages": 522,
+     "printed": 9,
+     "paired": 9,
+     "printed_share": 0.0172,
+     "paired_share": 0.0172
+    },
+    "d": {
+     "damages": 553,
+     "printed": 26,
+     "paired": 26,
+     "printed_share": 0.047,
+     "paired_share": 0.047
+    },
+    "e": {
+     "damages": 69,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.0725,
+     "paired_share": 0.0725
+    }
+   },
+   "近畿|better": {
+    "damages": 17,
+    "printed": 9,
+    "paired": 9,
+    "printed_share": 0.5294,
+    "paired_share": 0.5294
+   },
+   "近畿|better|by_previous_grade": {
+    "b": {
+     "damages": 3,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "c": {
+     "damages": 3,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.3333,
+     "paired_share": 0.3333
+    },
+    "d": {
+     "damages": 3,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.6667,
+     "paired_share": 0.6667
+    },
+    "e": {
+     "damages": 8,
+     "printed": 6,
+     "paired": 6,
+     "printed_share": 0.75,
+     "paired_share": 0.75
+    }
+   },
+   "近畿|all": {
+    "damages": 2020,
+    "printed": 87,
+    "paired": 87,
+    "printed_share": 0.0431,
+    "paired_share": 0.0431
+   },
+   "近畿|all|by_previous_grade": {
+    "a": {
+     "damages": 101,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 743,
+     "printed": 29,
+     "paired": 29,
+     "printed_share": 0.039,
+     "paired_share": 0.039
+    },
+    "c": {
+     "damages": 540,
+     "printed": 17,
+     "paired": 17,
+     "printed_share": 0.0315,
+     "paired_share": 0.0315
+    },
+    "d": {
+     "damages": 559,
+     "printed": 30,
+     "paired": 30,
+     "printed_share": 0.0537,
+     "paired_share": 0.0537
+    },
+    "e": {
+     "damages": 77,
+     "printed": 11,
+     "paired": 11,
+     "printed_share": 0.1429,
+     "paired_share": 0.1429
+    }
+   },
+   "all|worse": {
+    "damages": 2677,
+    "printed": 306,
+    "paired": 306,
+    "printed_share": 0.1143,
+    "paired_share": 0.1143
+   },
+   "all|worse|by_previous_grade": {
+    "a": {
+     "damages": 1694,
+     "printed": 15,
+     "paired": 15,
+     "printed_share": 0.0089,
+     "paired_share": 0.0089
+    },
+    "b": {
+     "damages": 496,
+     "printed": 131,
+     "paired": 131,
+     "printed_share": 0.2641,
+     "paired_share": 0.2641
+    },
+    "c": {
+     "damages": 383,
+     "printed": 127,
+     "paired": 127,
+     "printed_share": 0.3316,
+     "paired_share": 0.3316
+    },
+    "d": {
+     "damages": 104,
+     "printed": 33,
+     "paired": 33,
+     "printed_share": 0.3173,
+     "paired_share": 0.3173
+    }
+   },
+   "all|same": {
+    "damages": 16337,
+    "printed": 2380,
+    "paired": 2380,
+    "printed_share": 0.1457,
+    "paired_share": 0.1457
+   },
+   "all|same|by_previous_grade": {
+    "a": {
+     "damages": 7,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 4290,
+     "printed": 723,
+     "paired": 723,
+     "printed_share": 0.1685,
+     "paired_share": 0.1685
+    },
+    "c": {
+     "damages": 5345,
+     "printed": 682,
+     "paired": 682,
+     "printed_share": 0.1276,
+     "paired_share": 0.1276
+    },
+    "d": {
+     "damages": 6010,
+     "printed": 844,
+     "paired": 844,
+     "printed_share": 0.1404,
+     "paired_share": 0.1404
+    },
+    "e": {
+     "damages": 685,
+     "printed": 131,
+     "paired": 131,
+     "printed_share": 0.1912,
+     "paired_share": 0.1912
+    }
+   },
+   "all|better": {
+    "damages": 407,
+    "printed": 125,
+    "paired": 124,
+    "printed_share": 0.3071,
+    "paired_share": 0.3047
+   },
+   "all|better|by_previous_grade": {
+    "b": {
+     "damages": 19,
+     "printed": 11,
+     "paired": 11,
+     "printed_share": 0.5789,
+     "paired_share": 0.5789
+    },
+    "c": {
+     "damages": 95,
+     "printed": 25,
+     "paired": 24,
+     "printed_share": 0.2632,
+     "paired_share": 0.2526
+    },
+    "d": {
+     "damages": 193,
+     "printed": 69,
+     "paired": 69,
+     "printed_share": 0.3575,
+     "paired_share": 0.3575
+    },
+    "e": {
+     "damages": 100,
+     "printed": 20,
+     "paired": 20,
+     "printed_share": 0.2,
+     "paired_share": 0.2
+    }
+   },
+   "all|all": {
+    "damages": 19421,
+    "printed": 2811,
+    "paired": 2810,
+    "printed_share": 0.1447,
+    "paired_share": 0.1447
+   },
+   "all|all|by_previous_grade": {
+    "a": {
+     "damages": 1701,
+     "printed": 15,
+     "paired": 15,
+     "printed_share": 0.0088,
+     "paired_share": 0.0088
+    },
+    "b": {
+     "damages": 4805,
+     "printed": 865,
+     "paired": 865,
+     "printed_share": 0.18,
+     "paired_share": 0.18
+    },
+    "c": {
+     "damages": 5823,
+     "printed": 834,
+     "paired": 833,
+     "printed_share": 0.1432,
+     "paired_share": 0.1431
+    },
+    "d": {
+     "damages": 6307,
+     "printed": 946,
+     "paired": 946,
+     "printed_share": 0.15,
+     "paired_share": 0.15
+    },
+    "e": {
+     "damages": 785,
+     "printed": 151,
+     "paired": 151,
+     "printed_share": 0.1924,
+     "paired_share": 0.1924
+    }
+   }
+  },
+  "all": {
+   "中国|worse": {
+    "damages": 1600,
+    "printed": 81,
+    "paired": 81,
+    "printed_share": 0.0506,
+    "paired_share": 0.0506
+   },
+   "中国|worse|by_previous_grade": {
+    "a": {
+     "damages": 1345,
+     "printed": 9,
+     "paired": 9,
+     "printed_share": 0.0067,
+     "paired_share": 0.0067
+    },
+    "b": {
+     "damages": 124,
+     "printed": 39,
+     "paired": 39,
+     "printed_share": 0.3145,
+     "paired_share": 0.3145
+    },
+    "c": {
+     "damages": 104,
+     "printed": 28,
+     "paired": 28,
+     "printed_share": 0.2692,
+     "paired_share": 0.2692
+    },
+    "d": {
+     "damages": 27,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.1852,
+     "paired_share": 0.1852
+    }
+   },
+   "中国|same": {
+    "damages": 4767,
+    "printed": 194,
+    "paired": 194,
+    "printed_share": 0.0407,
+    "paired_share": 0.0407
+   },
+   "中国|same|by_previous_grade": {
+    "a": {
+     "damages": 27,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 659,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.003,
+     "paired_share": 0.003
+    },
+    "c": {
+     "damages": 1249,
+     "printed": 46,
+     "paired": 46,
+     "printed_share": 0.0368,
+     "paired_share": 0.0368
+    },
+    "d": {
+     "damages": 1226,
+     "printed": 54,
+     "paired": 54,
+     "printed_share": 0.044,
+     "paired_share": 0.044
+    },
+    "e": {
+     "damages": 1606,
+     "printed": 92,
+     "paired": 92,
+     "printed_share": 0.0573,
+     "paired_share": 0.0573
+    }
+   },
+   "中国|better": {
+    "damages": 233,
+    "printed": 125,
+    "paired": 125,
+    "printed_share": 0.5365,
+    "paired_share": 0.5365
+   },
+   "中国|better|by_previous_grade": {
+    "b": {
+     "damages": 7,
+     "printed": 6,
+     "paired": 6,
+     "printed_share": 0.8571,
+     "paired_share": 0.8571
+    },
+    "c": {
+     "damages": 52,
+     "printed": 23,
+     "paired": 23,
+     "printed_share": 0.4423,
+     "paired_share": 0.4423
+    },
+    "d": {
+     "damages": 65,
+     "printed": 40,
+     "paired": 40,
+     "printed_share": 0.6154,
+     "paired_share": 0.6154
+    },
+    "e": {
+     "damages": 109,
+     "printed": 56,
+     "paired": 56,
+     "printed_share": 0.5138,
+     "paired_share": 0.5138
+    }
+   },
+   "中国|all": {
+    "damages": 6600,
+    "printed": 400,
+    "paired": 400,
+    "printed_share": 0.0606,
+    "paired_share": 0.0606
+   },
+   "中国|all|by_previous_grade": {
+    "a": {
+     "damages": 1372,
+     "printed": 9,
+     "paired": 9,
+     "printed_share": 0.0066,
+     "paired_share": 0.0066
+    },
+    "b": {
+     "damages": 790,
+     "printed": 47,
+     "paired": 47,
+     "printed_share": 0.0595,
+     "paired_share": 0.0595
+    },
+    "c": {
+     "damages": 1405,
+     "printed": 97,
+     "paired": 97,
+     "printed_share": 0.069,
+     "paired_share": 0.069
+    },
+    "d": {
+     "damages": 1318,
+     "printed": 99,
+     "paired": 99,
+     "printed_share": 0.0751,
+     "paired_share": 0.0751
+    },
+    "e": {
+     "damages": 1715,
+     "printed": 148,
+     "paired": 148,
+     "printed_share": 0.0863,
+     "paired_share": 0.0863
+    }
+   },
+   "中部|worse": {
+    "damages": 1757,
+    "printed": 65,
+    "paired": 65,
+    "printed_share": 0.037,
+    "paired_share": 0.037
+   },
+   "中部|worse|by_previous_grade": {
+    "a": {
+     "damages": 1528,
+     "printed": 3,
+     "paired": 3,
+     "printed_share": 0.002,
+     "paired_share": 0.002
+    },
+    "b": {
+     "damages": 106,
+     "printed": 38,
+     "paired": 38,
+     "printed_share": 0.3585,
+     "paired_share": 0.3585
+    },
+    "c": {
+     "damages": 112,
+     "printed": 24,
+     "paired": 24,
+     "printed_share": 0.2143,
+     "paired_share": 0.2143
+    },
+    "d": {
+     "damages": 11,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    }
+   },
+   "中部|same": {
+    "damages": 8503,
+    "printed": 755,
+    "paired": 753,
+    "printed_share": 0.0888,
+    "paired_share": 0.0886
+   },
+   "中部|same|by_previous_grade": {
+    "a": {
+     "damages": 131,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 1757,
+     "printed": 75,
+     "paired": 75,
+     "printed_share": 0.0427,
+     "paired_share": 0.0427
+    },
+    "c": {
+     "damages": 2199,
+     "printed": 120,
+     "paired": 120,
+     "printed_share": 0.0546,
+     "paired_share": 0.0546
+    },
+    "d": {
+     "damages": 2034,
+     "printed": 186,
+     "paired": 186,
+     "printed_share": 0.0914,
+     "paired_share": 0.0914
+    },
+    "e": {
+     "damages": 2382,
+     "printed": 374,
+     "paired": 372,
+     "printed_share": 0.157,
+     "paired_share": 0.1562
+    }
+   },
+   "中部|better": {
+    "damages": 883,
+    "printed": 503,
+    "paired": 500,
+    "printed_share": 0.5696,
+    "paired_share": 0.5663
+   },
+   "中部|better|by_previous_grade": {
+    "b": {
+     "damages": 50,
+     "printed": 35,
+     "paired": 34,
+     "printed_share": 0.7,
+     "paired_share": 0.68
+    },
+    "c": {
+     "damages": 135,
+     "printed": 98,
+     "paired": 98,
+     "printed_share": 0.7259,
+     "paired_share": 0.7259
+    },
+    "d": {
+     "damages": 370,
+     "printed": 127,
+     "paired": 125,
+     "printed_share": 0.3432,
+     "paired_share": 0.3378
+    },
+    "e": {
+     "damages": 328,
+     "printed": 243,
+     "paired": 243,
+     "printed_share": 0.7409,
+     "paired_share": 0.7409
+    }
+   },
+   "中部|all": {
+    "damages": 11143,
+    "printed": 1323,
+    "paired": 1318,
+    "printed_share": 0.1187,
+    "paired_share": 0.1183
+   },
+   "中部|all|by_previous_grade": {
+    "a": {
+     "damages": 1659,
+     "printed": 3,
+     "paired": 3,
+     "printed_share": 0.0018,
+     "paired_share": 0.0018
+    },
+    "b": {
+     "damages": 1913,
+     "printed": 148,
+     "paired": 147,
+     "printed_share": 0.0774,
+     "paired_share": 0.0768
+    },
+    "c": {
+     "damages": 2446,
+     "printed": 242,
+     "paired": 242,
+     "printed_share": 0.0989,
+     "paired_share": 0.0989
+    },
+    "d": {
+     "damages": 2415,
+     "printed": 313,
+     "paired": 311,
+     "printed_share": 0.1296,
+     "paired_share": 0.1288
+    },
+    "e": {
+     "damages": 2710,
+     "printed": 617,
+     "paired": 615,
+     "printed_share": 0.2277,
+     "paired_share": 0.2269
+    }
+   },
+   "九州|worse": {
+    "damages": 1252,
+    "printed": 99,
+    "paired": 99,
+    "printed_share": 0.0791,
+    "paired_share": 0.0791
+   },
+   "九州|worse|by_previous_grade": {
+    "a": {
+     "damages": 990,
+     "printed": 12,
+     "paired": 12,
+     "printed_share": 0.0121,
+     "paired_share": 0.0121
+    },
+    "b": {
+     "damages": 113,
+     "printed": 38,
+     "paired": 38,
+     "printed_share": 0.3363,
+     "paired_share": 0.3363
+    },
+    "c": {
+     "damages": 118,
+     "printed": 36,
+     "paired": 36,
+     "printed_share": 0.3051,
+     "paired_share": 0.3051
+    },
+    "d": {
+     "damages": 31,
+     "printed": 13,
+     "paired": 13,
+     "printed_share": 0.4194,
+     "paired_share": 0.4194
+    }
+   },
+   "九州|same": {
+    "damages": 5379,
+    "printed": 1538,
+    "paired": 1538,
+    "printed_share": 0.2859,
+    "paired_share": 0.2859
+   },
+   "九州|same|by_previous_grade": {
+    "a": {
+     "damages": 64,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.0312,
+     "paired_share": 0.0312
+    },
+    "b": {
+     "damages": 467,
+     "printed": 125,
+     "paired": 125,
+     "printed_share": 0.2677,
+     "paired_share": 0.2677
+    },
+    "c": {
+     "damages": 1421,
+     "printed": 394,
+     "paired": 394,
+     "printed_share": 0.2773,
+     "paired_share": 0.2773
+    },
+    "d": {
+     "damages": 1450,
+     "printed": 384,
+     "paired": 384,
+     "printed_share": 0.2648,
+     "paired_share": 0.2648
+    },
+    "e": {
+     "damages": 1977,
+     "printed": 633,
+     "paired": 633,
+     "printed_share": 0.3202,
+     "paired_share": 0.3202
+    }
+   },
+   "九州|better": {
+    "damages": 356,
+    "printed": 248,
+    "paired": 248,
+    "printed_share": 0.6966,
+    "paired_share": 0.6966
+   },
+   "九州|better|by_previous_grade": {
+    "b": {
+     "damages": 31,
+     "printed": 27,
+     "paired": 27,
+     "printed_share": 0.871,
+     "paired_share": 0.871
+    },
+    "c": {
+     "damages": 73,
+     "printed": 35,
+     "paired": 35,
+     "printed_share": 0.4795,
+     "paired_share": 0.4795
+    },
+    "d": {
+     "damages": 93,
+     "printed": 79,
+     "paired": 79,
+     "printed_share": 0.8495,
+     "paired_share": 0.8495
+    },
+    "e": {
+     "damages": 159,
+     "printed": 107,
+     "paired": 107,
+     "printed_share": 0.673,
+     "paired_share": 0.673
+    }
+   },
+   "九州|all": {
+    "damages": 6987,
+    "printed": 1885,
+    "paired": 1885,
+    "printed_share": 0.2698,
+    "paired_share": 0.2698
+   },
+   "九州|all|by_previous_grade": {
+    "a": {
+     "damages": 1054,
+     "printed": 14,
+     "paired": 14,
+     "printed_share": 0.0133,
+     "paired_share": 0.0133
+    },
+    "b": {
+     "damages": 611,
+     "printed": 190,
+     "paired": 190,
+     "printed_share": 0.311,
+     "paired_share": 0.311
+    },
+    "c": {
+     "damages": 1612,
+     "printed": 465,
+     "paired": 465,
+     "printed_share": 0.2885,
+     "paired_share": 0.2885
+    },
+    "d": {
+     "damages": 1574,
+     "printed": 476,
+     "paired": 476,
+     "printed_share": 0.3024,
+     "paired_share": 0.3024
+    },
+    "e": {
+     "damages": 2136,
+     "printed": 740,
+     "paired": 740,
+     "printed_share": 0.3464,
+     "paired_share": 0.3464
+    }
+   },
+   "北海道|worse": {
+    "damages": 12767,
+    "printed": 1298,
+    "paired": 1296,
+    "printed_share": 0.1017,
+    "paired_share": 0.1015
+   },
+   "北海道|worse|by_previous_grade": {
+    "a": {
+     "damages": 9456,
+     "printed": 42,
+     "paired": 42,
+     "printed_share": 0.0044,
+     "paired_share": 0.0044
+    },
+    "b": {
+     "damages": 1489,
+     "printed": 443,
+     "paired": 443,
+     "printed_share": 0.2975,
+     "paired_share": 0.2975
+    },
+    "c": {
+     "damages": 822,
+     "printed": 417,
+     "paired": 415,
+     "printed_share": 0.5073,
+     "paired_share": 0.5049
+    },
+    "d": {
+     "damages": 1000,
+     "printed": 396,
+     "paired": 396,
+     "printed_share": 0.396,
+     "paired_share": 0.396
+    }
+   },
+   "北海道|same": {
+    "damages": 63035,
+    "printed": 11964,
+    "paired": 11963,
+    "printed_share": 0.1898,
+    "paired_share": 0.1898
+   },
+   "北海道|same|by_previous_grade": {
+    "a": {
+     "damages": 788,
+     "printed": 45,
+     "paired": 44,
+     "printed_share": 0.0571,
+     "paired_share": 0.0558
+    },
+    "b": {
+     "damages": 24414,
+     "printed": 3974,
+     "paired": 3974,
+     "printed_share": 0.1628,
+     "paired_share": 0.1628
+    },
+    "c": {
+     "damages": 8562,
+     "printed": 2135,
+     "paired": 2135,
+     "printed_share": 0.2494,
+     "paired_share": 0.2494
+    },
+    "d": {
+     "damages": 14263,
+     "printed": 2581,
+     "paired": 2581,
+     "printed_share": 0.181,
+     "paired_share": 0.181
+    },
+    "e": {
+     "damages": 15008,
+     "printed": 3229,
+     "paired": 3229,
+     "printed_share": 0.2152,
+     "paired_share": 0.2152
+    }
+   },
+   "北海道|better": {
+    "damages": 1295,
+    "printed": 620,
+    "paired": 618,
+    "printed_share": 0.4788,
+    "paired_share": 0.4772
+   },
+   "北海道|better|by_previous_grade": {
+    "b": {
+     "damages": 41,
+     "printed": 10,
+     "paired": 10,
+     "printed_share": 0.2439,
+     "paired_share": 0.2439
+    },
+    "c": {
+     "damages": 187,
+     "printed": 130,
+     "paired": 129,
+     "printed_share": 0.6952,
+     "paired_share": 0.6898
+    },
+    "d": {
+     "damages": 350,
+     "printed": 170,
+     "paired": 170,
+     "printed_share": 0.4857,
+     "paired_share": 0.4857
+    },
+    "e": {
+     "damages": 717,
+     "printed": 310,
+     "paired": 309,
+     "printed_share": 0.4324,
+     "paired_share": 0.431
+    }
+   },
+   "北海道|all": {
+    "damages": 77097,
+    "printed": 13882,
+    "paired": 13877,
+    "printed_share": 0.1801,
+    "paired_share": 0.18
+   },
+   "北海道|all|by_previous_grade": {
+    "a": {
+     "damages": 10244,
+     "printed": 87,
+     "paired": 86,
+     "printed_share": 0.0085,
+     "paired_share": 0.0084
+    },
+    "b": {
+     "damages": 25944,
+     "printed": 4427,
+     "paired": 4427,
+     "printed_share": 0.1706,
+     "paired_share": 0.1706
+    },
+    "c": {
+     "damages": 9571,
+     "printed": 2682,
+     "paired": 2679,
+     "printed_share": 0.2802,
+     "paired_share": 0.2799
+    },
+    "d": {
+     "damages": 15613,
+     "printed": 3147,
+     "paired": 3147,
+     "printed_share": 0.2016,
+     "paired_share": 0.2016
+    },
+    "e": {
+     "damages": 15725,
+     "printed": 3539,
+     "paired": 3538,
+     "printed_share": 0.2251,
+     "paired_share": 0.225
+    }
+   },
+   "北陸|worse": {
+    "damages": 461,
+    "printed": 36,
+    "paired": 36,
+    "printed_share": 0.0781,
+    "paired_share": 0.0781
+   },
+   "北陸|worse|by_previous_grade": {
+    "a": {
+     "damages": 404,
+     "printed": 14,
+     "paired": 14,
+     "printed_share": 0.0347,
+     "paired_share": 0.0347
+    },
+    "b": {
+     "damages": 21,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.2381,
+     "paired_share": 0.2381
+    },
+    "c": {
+     "damages": 26,
+     "printed": 15,
+     "paired": 15,
+     "printed_share": 0.5769,
+     "paired_share": 0.5769
+    },
+    "d": {
+     "damages": 10,
+     "printed": 2,
+     "paired": 2,
+     "printed_share": 0.2,
+     "paired_share": 0.2
+    }
+   },
+   "北陸|same": {
+    "damages": 2967,
+    "printed": 348,
+    "paired": 347,
+    "printed_share": 0.1173,
+    "paired_share": 0.117
+   },
+   "北陸|same|by_previous_grade": {
+    "b": {
+     "damages": 368,
+     "printed": 12,
+     "paired": 12,
+     "printed_share": 0.0326,
+     "paired_share": 0.0326
+    },
+    "c": {
+     "damages": 657,
+     "printed": 47,
+     "paired": 47,
+     "printed_share": 0.0715,
+     "paired_share": 0.0715
+    },
+    "d": {
+     "damages": 1093,
+     "printed": 172,
+     "paired": 172,
+     "printed_share": 0.1574,
+     "paired_share": 0.1574
+    },
+    "e": {
+     "damages": 849,
+     "printed": 117,
+     "paired": 116,
+     "printed_share": 0.1378,
+     "paired_share": 0.1366
+    }
+   },
+   "北陸|better": {
+    "damages": 38,
+    "printed": 13,
+    "paired": 13,
+    "printed_share": 0.3421,
+    "paired_share": 0.3421
+   },
+   "北陸|better|by_previous_grade": {
+    "c": {
+     "damages": 6,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "d": {
+     "damages": 9,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.5556,
+     "paired_share": 0.5556
+    },
+    "e": {
+     "damages": 23,
+     "printed": 8,
+     "paired": 8,
+     "printed_share": 0.3478,
+     "paired_share": 0.3478
+    }
+   },
+   "北陸|all": {
+    "damages": 3466,
+    "printed": 397,
+    "paired": 396,
+    "printed_share": 0.1145,
+    "paired_share": 0.1143
+   },
+   "北陸|all|by_previous_grade": {
+    "a": {
+     "damages": 404,
+     "printed": 14,
+     "paired": 14,
+     "printed_share": 0.0347,
+     "paired_share": 0.0347
+    },
+    "b": {
+     "damages": 389,
+     "printed": 17,
+     "paired": 17,
+     "printed_share": 0.0437,
+     "paired_share": 0.0437
+    },
+    "c": {
+     "damages": 689,
+     "printed": 62,
+     "paired": 62,
+     "printed_share": 0.09,
+     "paired_share": 0.09
+    },
+    "d": {
+     "damages": 1112,
+     "printed": 179,
+     "paired": 179,
+     "printed_share": 0.161,
+     "paired_share": 0.161
+    },
+    "e": {
+     "damages": 872,
+     "printed": 125,
+     "paired": 124,
+     "printed_share": 0.1433,
+     "paired_share": 0.1422
+    }
+   },
+   "四国|worse": {
+    "damages": 4099,
+    "printed": 308,
+    "paired": 308,
+    "printed_share": 0.0751,
+    "paired_share": 0.0751
+   },
+   "四国|worse|by_previous_grade": {
+    "a": {
+     "damages": 3172,
+     "printed": 13,
+     "paired": 13,
+     "printed_share": 0.0041,
+     "paired_share": 0.0041
+    },
+    "b": {
+     "damages": 417,
+     "printed": 151,
+     "paired": 151,
+     "printed_share": 0.3621,
+     "paired_share": 0.3621
+    },
+    "c": {
+     "damages": 397,
+     "printed": 122,
+     "paired": 122,
+     "printed_share": 0.3073,
+     "paired_share": 0.3073
+    },
+    "d": {
+     "damages": 113,
+     "printed": 22,
+     "paired": 22,
+     "printed_share": 0.1947,
+     "paired_share": 0.1947
+    }
+   },
+   "四国|same": {
+    "damages": 20686,
+    "printed": 2416,
+    "paired": 2416,
+    "printed_share": 0.1168,
+    "paired_share": 0.1168
+   },
+   "四国|same|by_previous_grade": {
+    "a": {
+     "damages": 10,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 2545,
+     "printed": 297,
+     "paired": 297,
+     "printed_share": 0.1167,
+     "paired_share": 0.1167
+    },
+    "c": {
+     "damages": 5062,
+     "printed": 240,
+     "paired": 240,
+     "printed_share": 0.0474,
+     "paired_share": 0.0474
+    },
+    "d": {
+     "damages": 6965,
+     "printed": 1048,
+     "paired": 1048,
+     "printed_share": 0.1505,
+     "paired_share": 0.1505
+    },
+    "e": {
+     "damages": 6104,
+     "printed": 831,
+     "paired": 831,
+     "printed_share": 0.1361,
+     "paired_share": 0.1361
+    }
+   },
+   "四国|better": {
+    "damages": 402,
+    "printed": 17,
+    "paired": 17,
+    "printed_share": 0.0423,
+    "paired_share": 0.0423
+   },
+   "四国|better|by_previous_grade": {
+    "c": {
+     "damages": 39,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "d": {
+     "damages": 149,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.0067,
+     "paired_share": 0.0067
+    },
+    "e": {
+     "damages": 214,
+     "printed": 16,
+     "paired": 16,
+     "printed_share": 0.0748,
+     "paired_share": 0.0748
+    }
+   },
+   "四国|all": {
+    "damages": 25187,
+    "printed": 2741,
+    "paired": 2741,
+    "printed_share": 0.1088,
+    "paired_share": 0.1088
+   },
+   "四国|all|by_previous_grade": {
+    "a": {
+     "damages": 3182,
+     "printed": 13,
+     "paired": 13,
+     "printed_share": 0.0041,
+     "paired_share": 0.0041
+    },
+    "b": {
+     "damages": 2962,
+     "printed": 448,
+     "paired": 448,
+     "printed_share": 0.1512,
+     "paired_share": 0.1512
+    },
+    "c": {
+     "damages": 5498,
+     "printed": 362,
+     "paired": 362,
+     "printed_share": 0.0658,
+     "paired_share": 0.0658
+    },
+    "d": {
+     "damages": 7227,
+     "printed": 1071,
+     "paired": 1071,
+     "printed_share": 0.1482,
+     "paired_share": 0.1482
+    },
+    "e": {
+     "damages": 6318,
+     "printed": 847,
+     "paired": 847,
+     "printed_share": 0.1341,
+     "paired_share": 0.1341
+    }
+   },
+   "東北|worse": {
+    "damages": 1573,
+    "printed": 32,
+    "paired": 32,
+    "printed_share": 0.0203,
+    "paired_share": 0.0203
+   },
+   "東北|worse|by_previous_grade": {
+    "a": {
+     "damages": 1274,
+     "printed": 4,
+     "paired": 4,
+     "printed_share": 0.0031,
+     "paired_share": 0.0031
+    },
+    "b": {
+     "damages": 123,
+     "printed": 14,
+     "paired": 14,
+     "printed_share": 0.1138,
+     "paired_share": 0.1138
+    },
+    "c": {
+     "damages": 126,
+     "printed": 9,
+     "paired": 9,
+     "printed_share": 0.0714,
+     "paired_share": 0.0714
+    },
+    "d": {
+     "damages": 50,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.1,
+     "paired_share": 0.1
+    }
+   },
+   "東北|same": {
+    "damages": 4404,
+    "printed": 153,
+    "paired": 152,
+    "printed_share": 0.0347,
+    "paired_share": 0.0345
+   },
+   "東北|same|by_previous_grade": {
+    "a": {
+     "damages": 25,
+     "printed": 0,
+     "paired": 0,
+     "printed_share": 0.0,
+     "paired_share": 0.0
+    },
+    "b": {
+     "damages": 588,
+     "printed": 10,
+     "paired": 10,
+     "printed_share": 0.017,
+     "paired_share": 0.017
+    },
+    "c": {
+     "damages": 891,
+     "printed": 35,
+     "paired": 35,
+     "printed_share": 0.0393,
+     "paired_share": 0.0393
+    },
+    "d": {
+     "damages": 1580,
+     "printed": 74,
+     "paired": 73,
+     "printed_share": 0.0468,
+     "paired_share": 0.0462
+    },
+    "e": {
+     "damages": 1320,
+     "printed": 34,
+     "paired": 34,
+     "printed_share": 0.0258,
+     "paired_share": 0.0258
+    }
+   },
+   "東北|better": {
+    "damages": 231,
+    "printed": 103,
+    "paired": 103,
+    "printed_share": 0.4459,
+    "paired_share": 0.4459
+   },
+   "東北|better|by_previous_grade": {
+    "b": {
+     "damages": 17,
+     "printed": 13,
+     "paired": 13,
+     "printed_share": 0.7647,
+     "paired_share": 0.7647
+    },
+    "c": {
+     "damages": 21,
+     "printed": 11,
+     "paired": 11,
+     "printed_share": 0.5238,
+     "paired_share": 0.5238
+    },
+    "d": {
+     "damages": 74,
+     "printed": 36,
+     "paired": 36,
+     "printed_share": 0.4865,
+     "paired_share": 0.4865
+    },
+    "e": {
+     "damages": 119,
+     "printed": 43,
+     "paired": 43,
+     "printed_share": 0.3613,
+     "paired_share": 0.3613
+    }
+   },
+   "東北|all": {
+    "damages": 6208,
+    "printed": 288,
+    "paired": 287,
+    "printed_share": 0.0464,
+    "paired_share": 0.0462
+   },
+   "東北|all|by_previous_grade": {
+    "a": {
+     "damages": 1299,
+     "printed": 4,
+     "paired": 4,
+     "printed_share": 0.0031,
+     "paired_share": 0.0031
+    },
+    "b": {
+     "damages": 728,
+     "printed": 37,
+     "paired": 37,
+     "printed_share": 0.0508,
+     "paired_share": 0.0508
+    },
+    "c": {
+     "damages": 1038,
+     "printed": 55,
+     "paired": 55,
+     "printed_share": 0.053,
+     "paired_share": 0.053
+    },
+    "d": {
+     "damages": 1704,
+     "printed": 115,
+     "paired": 114,
+     "printed_share": 0.0675,
+     "paired_share": 0.0669
+    },
+    "e": {
+     "damages": 1439,
+     "printed": 77,
+     "paired": 77,
+     "printed_share": 0.0535,
+     "paired_share": 0.0535
+    }
+   },
+   "沖縄|worse": {
+    "damages": 512,
+    "printed": 67,
+    "paired": 67,
+    "printed_share": 0.1309,
+    "paired_share": 0.1309
+   },
+   "沖縄|worse|by_previous_grade": {
+    "a": {
+     "damages": 406,
+     "printed": 6,
+     "paired": 6,
+     "printed_share": 0.0148,
+     "paired_share": 0.0148
+    },
+    "b": {
+     "damages": 68,
+     "printed": 39,
+     "paired": 39,
+     "printed_share": 0.5735,
+     "paired_share": 0.5735
+    },
+    "c": {
+     "damages": 23,
+     "printed": 12,
+     "paired": 12,
+     "printed_share": 0.5217,
+     "paired_share": 0.5217
+    },
+    "d": {
+     "damages": 15,
+     "printed": 10,
+     "paired": 10,
+     "printed_share": 0.6667,
+     "paired_share": 0.6667
+    }
+   },
+   "沖縄|same": {
+    "damages": 3749,
+    "printed": 866,
+    "paired": 866,
+    "printed_share": 0.231,
+    "paired_share": 0.231
+   },
+   "沖縄|same|by_previous_grade": {
+    "a": {
+     "damages": 7,
+     "printed": 5,
+     "paired": 5,
+     "printed_share": 0.7143,
+     "paired_share": 0.7143
+    },
+    "b": {
+     "damages": 535,
+     "printed": 146,
+     "paired": 146,
+     "printed_share": 0.2729,
+     "paired_share": 0.2729
+    },
+    "c": {
+     "damages": 767,
+     "printed": 187,
+     "paired": 187,
+     "printed_share": 0.2438,
+     "paired_share": 0.2438
+    },
+    "d": {
+     "damages": 1143,
+     "printed": 260,
+     "paired": 260,
+     "printed_share": 0.2275,
+     "paired_share": 0.2275
+    },
+    "e": {
+     "damages": 1297,
+     "printed": 268,
+     "paired": 268,
+     "printed_share": 0.2066,
+     "paired_share": 0.2066
+    }
+   },
+   "沖縄|better": {
+    "damages": 182,
+    "printed": 152,
+    "paired": 152,
+    "printed_share": 0.8352,
+    "paired_share": 0.8352
+   },
+   "沖縄|better|by_previous_grade": {
+    "b": {
+     "damages": 20,
+     "printed": 20,
+     "paired": 20,
+     "printed_share": 1.0,
+     "paired_share": 1.0
+    },
+    "c": {
+     "damages": 16,
+     "printed": 9,
+     "paired": 9,
+     "printed_share": 0.5625,
+     "paired_share": 0.5625
+    },
+    "d": {
+     "damages": 101,
+     "printed": 90,
+     "paired": 90,
+     "printed_share": 0.8911,
+     "paired_share": 0.8911
+    },
+    "e": {
+     "damages": 45,
+     "printed": 33,
+     "paired": 33,
+     "printed_share": 0.7333,
+     "paired_share": 0.7333
+    }
+   },
+   "沖縄|all": {
+    "damages": 4443,
+    "printed": 1085,
+    "paired": 1085,
+    "printed_share": 0.2442,
+    "paired_share": 0.2442
+   },
+   "沖縄|all|by_previous_grade": {
+    "a": {
+     "damages": 413,
+     "printed": 11,
+     "paired": 11,
+     "printed_share": 0.0266,
+     "paired_share": 0.0266
+    },
+    "b": {
+     "damages": 623,
+     "printed": 205,
+     "paired": 205,
+     "printed_share": 0.3291,
+     "paired_share": 0.3291
+    },
+    "c": {
+     "damages": 806,
+     "printed": 208,
+     "paired": 208,
+     "printed_share": 0.2581,
+     "paired_share": 0.2581
+    },
+    "d": {
+     "damages": 1259,
+     "printed": 360,
+     "paired": 360,
+     "printed_share": 0.2859,
+     "paired_share": 0.2859
+    },
+    "e": {
+     "damages": 1342,
+     "printed": 301,
+     "paired": 301,
+     "printed_share": 0.2243,
+     "paired_share": 0.2243
+    }
+   },
+   "近畿|worse": {
+    "damages": 1023,
+    "printed": 121,
+    "paired": 121,
+    "printed_share": 0.1183,
+    "paired_share": 0.1183
+   },
+   "近畿|worse|by_previous_grade": {
+    "a": {
+     "damages": 802,
+     "printed": 14,
+     "paired": 14,
+     "printed_share": 0.0175,
+     "paired_share": 0.0175
+    },
+    "b": {
+     "damages": 129,
+     "printed": 62,
+     "paired": 62,
+     "printed_share": 0.4806,
+     "paired_share": 0.4806
+    },
+    "c": {
+     "damages": 77,
+     "printed": 41,
+     "paired": 41,
+     "printed_share": 0.5325,
+     "paired_share": 0.5325
+    },
+    "d": {
+     "damages": 15,
+     "printed": 4,
+     "paired": 4,
+     "printed_share": 0.2667,
+     "paired_share": 0.2667
+    }
+   },
+   "近畿|same": {
+    "damages": 8088,
+    "printed": 393,
+    "paired": 385,
+    "printed_share": 0.0486,
+    "paired_share": 0.0476
+   },
+   "近畿|same|by_previous_grade": {
+    "a": {
+     "damages": 39,
+     "printed": 1,
+     "paired": 1,
+     "printed_share": 0.0256,
+     "paired_share": 0.0256
+    },
+    "b": {
+     "damages": 1692,
+     "printed": 25,
+     "paired": 25,
+     "printed_share": 0.0148,
+     "paired_share": 0.0148
+    },
+    "c": {
+     "damages": 1924,
+     "printed": 41,
+     "paired": 41,
+     "printed_share": 0.0213,
+     "paired_share": 0.0213
+    },
+    "d": {
+     "damages": 2070,
+     "printed": 84,
+     "paired": 81,
+     "printed_share": 0.0406,
+     "paired_share": 0.0391
+    },
+    "e": {
+     "damages": 2363,
+     "printed": 242,
+     "paired": 237,
+     "printed_share": 0.1024,
+     "paired_share": 0.1003
+    }
+   },
+   "近畿|better": {
+    "damages": 286,
+    "printed": 120,
+    "paired": 119,
+    "printed_share": 0.4196,
+    "paired_share": 0.4161
+   },
+   "近畿|better|by_previous_grade": {
+    "b": {
+     "damages": 16,
+     "printed": 6,
+     "paired": 6,
+     "printed_share": 0.375,
+     "paired_share": 0.375
+    },
+    "c": {
+     "damages": 91,
+     "printed": 15,
+     "paired": 15,
+     "printed_share": 0.1648,
+     "paired_share": 0.1648
+    },
+    "d": {
+     "damages": 44,
+     "printed": 25,
+     "paired": 25,
+     "printed_share": 0.5682,
+     "paired_share": 0.5682
+    },
+    "e": {
+     "damages": 135,
+     "printed": 74,
+     "paired": 73,
+     "printed_share": 0.5481,
+     "paired_share": 0.5407
+    }
+   },
+   "近畿|all": {
+    "damages": 9397,
+    "printed": 634,
+    "paired": 625,
+    "printed_share": 0.0675,
+    "paired_share": 0.0665
+   },
+   "近畿|all|by_previous_grade": {
+    "a": {
+     "damages": 841,
+     "printed": 15,
+     "paired": 15,
+     "printed_share": 0.0178,
+     "paired_share": 0.0178
+    },
+    "b": {
+     "damages": 1837,
+     "printed": 93,
+     "paired": 93,
+     "printed_share": 0.0506,
+     "paired_share": 0.0506
+    },
+    "c": {
+     "damages": 2092,
+     "printed": 97,
+     "paired": 97,
+     "printed_share": 0.0464,
+     "paired_share": 0.0464
+    },
+    "d": {
+     "damages": 2129,
+     "printed": 113,
+     "paired": 110,
+     "printed_share": 0.0531,
+     "paired_share": 0.0517
+    },
+    "e": {
+     "damages": 2498,
+     "printed": 316,
+     "paired": 310,
+     "printed_share": 0.1265,
+     "paired_share": 0.1241
+    }
+   },
+   "all|worse": {
+    "damages": 25044,
+    "printed": 2107,
+    "paired": 2105,
+    "printed_share": 0.0841,
+    "paired_share": 0.0841
+   },
+   "all|worse|by_previous_grade": {
+    "a": {
+     "damages": 19377,
+     "printed": 117,
+     "paired": 117,
+     "printed_share": 0.006,
+     "paired_share": 0.006
+    },
+    "b": {
+     "damages": 2590,
+     "printed": 829,
+     "paired": 829,
+     "printed_share": 0.3201,
+     "paired_share": 0.3201
+    },
+    "c": {
+     "damages": 1805,
+     "printed": 704,
+     "paired": 702,
+     "printed_share": 0.39,
+     "paired_share": 0.3889
+    },
+    "d": {
+     "damages": 1272,
+     "printed": 457,
+     "paired": 457,
+     "printed_share": 0.3593,
+     "paired_share": 0.3593
+    }
+   },
+   "all|same": {
+    "damages": 121578,
+    "printed": 18627,
+    "paired": 18614,
+    "printed_share": 0.1532,
+    "paired_share": 0.1531
+   },
+   "all|same|by_previous_grade": {
+    "a": {
+     "damages": 1091,
+     "printed": 53,
+     "paired": 52,
+     "printed_share": 0.0486,
+     "paired_share": 0.0477
+    },
+    "b": {
+     "damages": 33025,
+     "printed": 4666,
+     "paired": 4666,
+     "printed_share": 0.1413,
+     "paired_share": 0.1413
+    },
+    "c": {
+     "damages": 22732,
+     "printed": 3245,
+     "paired": 3245,
+     "printed_share": 0.1428,
+     "paired_share": 0.1428
+    },
+    "d": {
+     "damages": 31824,
+     "printed": 4843,
+     "paired": 4839,
+     "printed_share": 0.1522,
+     "paired_share": 0.1521
+    },
+    "e": {
+     "damages": 32906,
+     "printed": 5820,
+     "paired": 5812,
+     "printed_share": 0.1769,
+     "paired_share": 0.1766
+    }
+   },
+   "all|better": {
+    "damages": 3906,
+    "printed": 1901,
+    "paired": 1895,
+    "printed_share": 0.4867,
+    "paired_share": 0.4852
+   },
+   "all|better|by_previous_grade": {
+    "b": {
+     "damages": 182,
+     "printed": 117,
+     "paired": 116,
+     "printed_share": 0.6429,
+     "paired_share": 0.6374
+    },
+    "c": {
+     "damages": 620,
+     "printed": 321,
+     "paired": 320,
+     "printed_share": 0.5177,
+     "paired_share": 0.5161
+    },
+    "d": {
+     "damages": 1255,
+     "printed": 573,
+     "paired": 571,
+     "printed_share": 0.4566,
+     "paired_share": 0.455
+    },
+    "e": {
+     "damages": 1849,
+     "printed": 890,
+     "paired": 888,
+     "printed_share": 0.4813,
+     "paired_share": 0.4803
+    }
+   },
+   "all|all": {
+    "damages": 150528,
+    "printed": 22635,
+    "paired": 22614,
+    "printed_share": 0.1504,
+    "paired_share": 0.1502
+   },
+   "all|all|by_previous_grade": {
+    "a": {
+     "damages": 20468,
+     "printed": 170,
+     "paired": 169,
+     "printed_share": 0.0083,
+     "paired_share": 0.0083
+    },
+    "b": {
+     "damages": 35797,
+     "printed": 5612,
+     "paired": 5611,
+     "printed_share": 0.1568,
+     "paired_share": 0.1567
+    },
+    "c": {
+     "damages": 25157,
+     "printed": 4270,
+     "paired": 4267,
+     "printed_share": 0.1697,
+     "paired_share": 0.1696
+    },
+    "d": {
+     "damages": 34351,
+     "printed": 5873,
+     "paired": 5867,
+     "printed_share": 0.171,
+     "paired_share": 0.1708
+    },
+    "e": {
+     "damages": 34755,
+     "printed": 6710,
+     "paired": 6700,
+     "printed_share": 0.1931,
+     "paired_share": 0.1928
+    }
+   }
+  }
+ }
+}

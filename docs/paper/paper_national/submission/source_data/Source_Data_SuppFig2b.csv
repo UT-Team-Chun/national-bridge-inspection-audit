@@ -1,0 +1,23 @@
+"Source Data, Supplementary Fig. 2b"
+Panel,"The FY2025 cohort's pre-registered contrast: within-region AUROC minus 0.5 for corrosion worsening in the other seven regions and in Hokkaido and Shikoku, and their difference, with sensitivity readings (Fine-tuned rater (internal key E7))"
+Units,plotted: AUROC minus 0.5 (groups) or difference in AUROC (Difference row); raw AUROC also given
+n,"recorded corrosion worsenings: other seven regions 198, Hokkaido and Shikoku 638"
+Generating script,docs/paper/paper_national/scripts/fig_corrosion.py
+Input files,docs/research/measurements/national_s1_confirm/contrast.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,95% region-stratified site-bootstrap intervals; 'Offices as clusters' resamples offices.
+Note,Holm-adjusted p (pre-registered decisions): difference (V-H3) p = 0.4481; other seven regions above 0.5 (V-H4) p = 0.0018; cracking (V-H2) p = 0.0.
+
+Row,Reading,Plotted estimate,Plotted 95% CI low,Plotted 95% CI high,AUROC or difference (raw),Raw 95% CI low,Raw 95% CI high,One-sided bootstrap p (p_above)
+Other seven regions,Primary,0.09405640424748463,0.03459417570306356,0.1527992298001074,0.5940564042474846,0.5345941757030636,0.6527992298001074,0.0009
+Other seven regions,Without largest site,0.09405640424748463,0.03459417570306356,0.1527992298001074,0.5940564042474846,0.5345941757030636,0.6527992298001074,0.0009
+Other seven regions,Offices as clusters,0.09405640424748463,0.03785525877885454,0.1382735481480709,0.5940564042474846,0.5378552587788545,0.6382735481480709,0.0011
+Other seven regions,b-to-d worsening only,0.09412471462350591,0.019393710795396868,0.16084511150200387,0.5941247146235059,0.5193937107953969,0.6608451115020039,0.0083
+Hokkaido and Shikoku,Primary,0.09083436015719526,0.04693095779733847,0.13305708099269786,0.5908343601571953,0.5469309577973385,0.6330570809926979,0.0
+Hokkaido and Shikoku,Without largest site,0.09693267743190359,0.05118814512694114,0.1392242864138512,0.5969326774319036,0.5511881451269411,0.6392242864138512,0.0
+Hokkaido and Shikoku,Offices as clusters,0.09083436015719526,0.030109926266647435,0.1339377427075683,0.5908343601571953,0.5301099262666474,0.6339377427075683,0.0021
+Hokkaido and Shikoku,b-to-d worsening only,0.09510851295747169,0.050673736471797626,0.14149011134127898,0.5951085129574717,0.5506737364717976,0.641490111341279,0.0
+Difference,Primary,0.0032220440902893666,-0.06920661512562892,0.07702279410526412,0.0032220440902893666,-0.06920661512562892,0.07702279410526412,0.4481
+Difference,Without largest site,-0.002876273184418965,-0.07531192163111326,0.07258408926220636,-0.002876273184418965,-0.07531192163111326,0.07258408926220636,0.5033
+Difference,Offices as clusters,0.0032220440902893666,-0.0677779253405451,0.07811544938611037,0.0032220440902893666,-0.0677779253405451,0.07811544938611037,0.4565
+Difference,b-to-d worsening only,-0.0009837983339657796,-0.0885689118509051,0.07999688342058435,-0.0009837983339657796,-0.0885689118509051,0.07999688342058435,0.5154

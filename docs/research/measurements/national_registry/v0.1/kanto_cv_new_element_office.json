@@ -1,0 +1,279 @@
+{
+ "n": 148692,
+ "events": 12433,
+ "groups": 539,
+ "group": "bridge",
+ "rate": 0.08362,
+ "models": {
+  "table": {
+   "auroc": {
+    "estimate": 0.50564,
+    "low": 0.45306,
+    "high": 0.56567
+   },
+   "log_loss": {
+    "estimate": 0.29135,
+    "low": 0.25033,
+    "high": 0.33792
+   },
+   "brier": {
+    "estimate": 0.07686,
+    "low": 0.06414,
+    "high": 0.09165
+   },
+   "calibration_slope": {
+    "estimate": 0.34772,
+    "low": 0.06017,
+    "high": 0.66123
+   },
+   "calibration_intercept": {
+    "estimate": -0.04182,
+    "low": -0.29432,
+    "high": 0.17647
+   }
+  },
+  "record": {
+   "auroc": {
+    "estimate": 0.63734,
+    "low": 0.58034,
+    "high": 0.69343
+   },
+   "log_loss": {
+    "estimate": 0.31913,
+    "low": 0.26753,
+    "high": 0.37307
+   },
+   "brier": {
+    "estimate": 0.08434,
+    "low": 0.07005,
+    "high": 0.09883
+   },
+   "calibration_slope": {
+    "estimate": 0.30048,
+    "low": 0.16978,
+    "high": 0.45184
+   },
+   "calibration_intercept": {
+    "estimate": 0.00961,
+    "low": -0.39602,
+    "high": 0.36188
+   }
+  },
+  "record_recal": {
+   "auroc": {
+    "estimate": 0.60434,
+    "low": 0.53635,
+    "high": 0.67311
+   },
+   "log_loss": {
+    "estimate": 0.29235,
+    "low": 0.25169,
+    "high": 0.33537
+   },
+   "brier": {
+    "estimate": 0.07826,
+    "low": 0.06517,
+    "high": 0.09115
+   },
+   "calibration_slope": {
+    "estimate": 0.41934,
+    "low": 0.09201,
+    "high": 0.79545
+   },
+   "calibration_intercept": {
+    "estimate": -0.19236,
+    "low": -0.47301,
+    "high": 0.04579
+   }
+  },
+  "record_climate": {
+   "auroc": {
+    "estimate": 0.70437,
+    "low": 0.66986,
+    "high": 0.74454
+   },
+   "log_loss": {
+    "estimate": 0.28942,
+    "low": 0.24636,
+    "high": 0.33314
+   },
+   "brier": {
+    "estimate": 0.07582,
+    "low": 0.06385,
+    "high": 0.0894
+   },
+   "calibration_slope": {
+    "estimate": 0.50557,
+    "low": 0.42021,
+    "high": 0.62172
+   },
+   "calibration_intercept": {
+    "estimate": 0.46379,
+    "low": 0.20252,
+    "high": 0.69725
+   }
+  },
+  "record_climate_recal": {
+   "auroc": {
+    "estimate": 0.69272,
+    "low": 0.65627,
+    "high": 0.73414
+   },
+   "log_loss": {
+    "estimate": 0.27104,
+    "low": 0.23519,
+    "high": 0.30956
+   },
+   "brier": {
+    "estimate": 0.07398,
+    "low": 0.06234,
+    "high": 0.08724
+   },
+   "calibration_slope": {
+    "estimate": 0.82296,
+    "low": 0.65817,
+    "high": 1.02886
+   },
+   "calibration_intercept": {
+    "estimate": 0.05596,
+    "low": -0.1646,
+    "high": 0.25599
+   }
+  }
+ },
+ "differences": {
+  "record_minus_table": {
+   "auroc": {
+    "estimate": 0.1317,
+    "low": 0.09109,
+    "high": 0.17697
+   },
+   "log_loss": {
+    "estimate": 0.02777,
+    "low": 0.00467,
+    "high": 0.05464
+   },
+   "brier": {
+    "estimate": 0.00749,
+    "low": 0.00092,
+    "high": 0.01773
+   }
+  },
+  "record_climate_minus_record": {
+   "auroc": {
+    "estimate": 0.06703,
+    "low": 0.01217,
+    "high": 0.12586
+   },
+   "log_loss": {
+    "estimate": -0.0297,
+    "low": -0.05933,
+    "high": -0.00424
+   },
+   "brier": {
+    "estimate": -0.00852,
+    "low": -0.01805,
+    "high": -0.00251
+   }
+  },
+  "record_recal_minus_table": {
+   "auroc": {
+    "estimate": 0.0987,
+    "low": 0.0615,
+    "high": 0.13878
+   },
+   "log_loss": {
+    "estimate": 0.001,
+    "low": -0.00918,
+    "high": 0.01252
+   },
+   "brier": {
+    "estimate": 0.0014,
+    "low": -0.00146,
+    "high": 0.00496
+   }
+  },
+  "record_climate_recal_minus_record_recal": {
+   "auroc": {
+    "estimate": 0.08838,
+    "low": 0.02658,
+    "high": 0.15566
+   },
+   "log_loss": {
+    "estimate": -0.02131,
+    "low": -0.03604,
+    "high": -0.00814
+   },
+   "brier": {
+    "estimate": -0.00428,
+    "low": -0.00749,
+    "high": -0.00172
+   }
+  }
+ },
+ "pass_marks": {
+  "record_minus_table": {
+   "auroc_gain": 0.1317,
+   "auroc_gain_met": true,
+   "log_loss_reduction": -0.0953,
+   "log_loss_reduction_met": false,
+   "slope": 0.3005,
+   "slope_in_range": false
+  },
+  "record_climate_minus_record": {
+   "auroc_gain": 0.06703,
+   "auroc_gain_met": true,
+   "log_loss_reduction": 0.0931,
+   "log_loss_reduction_met": true,
+   "slope": 0.5056,
+   "slope_in_range": false
+  },
+  "record_recal_minus_table": {
+   "auroc_gain": 0.0987,
+   "auroc_gain_met": true,
+   "log_loss_reduction": -0.0034,
+   "log_loss_reduction_met": false,
+   "slope": 0.4193,
+   "slope_in_range": false
+  },
+  "record_climate_recal_minus_record_recal": {
+   "auroc_gain": 0.08838,
+   "auroc_gain_met": true,
+   "log_loss_reduction": 0.0729,
+   "log_loss_reduction_met": true,
+   "slope": 0.823,
+   "slope_in_range": false
+  }
+ },
+ "folds_by": "office",
+ "within_office": {
+  "strata": "office",
+  "n_strata": 12,
+  "models": {
+   "record_climate": {
+    "estimate": 0.69963,
+    "low": 0.64962,
+    "high": 0.74224
+   },
+   "record": {
+    "estimate": 0.63074,
+    "low": 0.58157,
+    "high": 0.68885
+   }
+  },
+  "difference": {
+   "name": "record_climate_minus_record",
+   "estimate": 0.06889,
+   "low": 0.01744,
+   "high": 0.11435
+  }
+ },
+ "climate_matched": 244779,
+ "with_climate": 244779,
+ "sha256": {
+  "panel": "1ccf6ee9a98a693200cca0bbec3d4529c036242b3b2b54e57496b429531afbb5",
+  "no_damage": "7fe84db469154d2aa594b1ed4c8a010aaf2a834189cbd1ad3e7c563393e73e69",
+  "element_bridges": "1590fd5cca872ef3a321d478193e5f7f7d3203e8ed1dc542baa1b30768c5661b",
+  "module": "d363cc82d58153a4311583828dfe0d45c6e0397bf02aa461f3ee6bdcfe0a5bbf"
+ }
+}

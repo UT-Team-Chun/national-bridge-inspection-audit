@@ -1,0 +1,28 @@
+# Chubu C-M (pre-registration docs/research/2026-11-27_chubu_preregistration.md, section 5): the raters
+# on 5,000 Chubu photographs drawn in salted order (selection/sample.txt), the quantities of the OES
+# test-ID table (cgm_ml.eval.progress), to set beside Kanto's test-ID values. Descriptive.
+#   cd ml && PYTHONPATH=src:../alg uv run --group analysis python -m cgm_ml.eval.progress \
+#       --config configs/progress_chubu.yaml --out ../docs/research/measurements/chubu/progress --no-figures
+title: Chubu, a region the raters never trained on (5,000 photographs)
+root: ../../data/derived/inspection_vlm/chubu_v1
+alpha: 0.15
+n_boot: 2000
+items:
+  PM: export/test_region/rows_sample.jsonl
+groups:
+  pm: 中部・写真＋部材（PM）
+baselines:
+  pm: E7
+systems:
+- id: E7
+  label: E7 (SFT)
+  outputs: eval/chubu-e7-cur/outputs.jsonl
+  samples: eval/chubu-e7-cur-n8/outputs.jsonl
+  k: 2  # Kanto's (test-ID config), not chosen on Chubu
+  group: pm
+- id: E14
+  label: E14 (RL)
+  outputs: eval/chubu-e14-cur/outputs.jsonl
+  samples: eval/chubu-e14-cur-n8/outputs.jsonl
+  k: 1  # Kanto's (test-ID config), not chosen on Chubu
+  group: pm

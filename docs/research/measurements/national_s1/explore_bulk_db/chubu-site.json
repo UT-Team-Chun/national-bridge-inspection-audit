@@ -1,0 +1,325 @@
+{
+ "region": "中部",
+ "unit": "site",
+ "pairs": "/mnt/nas/civil-graph-model/national/repo/data/derived/inspection_vlm/chubu_v1/pairs",
+ "n_boot": 2000,
+ "rule": "bulk_contrast.bulk_units (5+ pairs, 80%+ worse)",
+ "cohorts": {
+  "confirm": {
+   "E7": {
+    "units": 308,
+    "pairs": 7720,
+    "worse": 597,
+    "bulk_units": 0,
+    "bulk_pairs": 0,
+    "bulk_bridges": 0,
+    "bulk_offices": 0,
+    "bulk_worse": 0,
+    "bulk_worse_by_type": {},
+    "unit_sizes": {
+     "pairs_per_unit": [
+      3.0,
+      10.0,
+      26.25,
+      51.900000000000034
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      2.0,
+      3.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 308,
+      "pairs": 7720,
+      "worse": 597,
+      "bulk_units": 2,
+      "bulk_pairs": 27,
+      "bulk_bridges": 2,
+      "bulk_offices": 1,
+      "bulk_worse": 21,
+      "bulk_worse_by_type": {
+       "腐食": 21
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 308,
+      "pairs": 7720,
+      "worse": 597,
+      "bulk_units": 0,
+      "bulk_pairs": 0,
+      "bulk_bridges": 0,
+      "bulk_offices": 0,
+      "bulk_worse": 0,
+      "bulk_worse_by_type": {}
+     }
+    },
+    "damages_readable": 7720,
+    "bulk_worse_vs_same": {
+     "estimate": NaN,
+     "low": NaN,
+     "high": NaN,
+     "p_above": NaN
+    },
+    "other_worse_vs_same": {
+     "estimate": 0.6179755603768007,
+     "low": 0.5713655883776928,
+     "high": 0.6631775057149438,
+     "p_above": 0.0
+    },
+    "corrosion": {
+     "bulk_worse_vs_same": {
+      "estimate": NaN,
+      "low": NaN,
+      "high": NaN,
+      "p_above": NaN
+     },
+     "other_worse_vs_same": {
+      "estimate": 0.565736815255251,
+      "low": 0.49133808441831983,
+      "high": 0.6478818782223554,
+      "p_above": 0.0465
+     }
+    }
+   },
+   "E14": {
+    "units": 308,
+    "pairs": 7720,
+    "worse": 597,
+    "bulk_units": 0,
+    "bulk_pairs": 0,
+    "bulk_bridges": 0,
+    "bulk_offices": 0,
+    "bulk_worse": 0,
+    "bulk_worse_by_type": {},
+    "unit_sizes": {
+     "pairs_per_unit": [
+      3.0,
+      10.0,
+      26.25,
+      51.900000000000034
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      2.0,
+      3.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 308,
+      "pairs": 7720,
+      "worse": 597,
+      "bulk_units": 2,
+      "bulk_pairs": 27,
+      "bulk_bridges": 2,
+      "bulk_offices": 1,
+      "bulk_worse": 21,
+      "bulk_worse_by_type": {
+       "腐食": 21
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 308,
+      "pairs": 7720,
+      "worse": 597,
+      "bulk_units": 0,
+      "bulk_pairs": 0,
+      "bulk_bridges": 0,
+      "bulk_offices": 0,
+      "bulk_worse": 0,
+      "bulk_worse_by_type": {}
+     }
+    },
+    "damages_readable": 7720,
+    "bulk_worse_vs_same": {
+     "estimate": NaN,
+     "low": NaN,
+     "high": NaN,
+     "p_above": NaN
+    },
+    "other_worse_vs_same": {
+     "estimate": 0.6229216745956939,
+     "low": 0.5767182658250208,
+     "high": 0.6680086612987148,
+     "p_above": 0.0
+    },
+    "corrosion": {
+     "bulk_worse_vs_same": {
+      "estimate": NaN,
+      "low": NaN,
+      "high": NaN,
+      "p_above": NaN
+     },
+     "other_worse_vs_same": {
+      "estimate": 0.5717750589311473,
+      "low": 0.49731057840413667,
+      "high": 0.652372685180957,
+      "p_above": 0.029
+     }
+    }
+   }
+  },
+  "all": {
+   "E7": {
+    "units": 308,
+    "pairs": 7720,
+    "worse": 597,
+    "bulk_units": 0,
+    "bulk_pairs": 0,
+    "bulk_bridges": 0,
+    "bulk_offices": 0,
+    "bulk_worse": 0,
+    "bulk_worse_by_type": {},
+    "unit_sizes": {
+     "pairs_per_unit": [
+      3.0,
+      10.0,
+      26.25,
+      51.900000000000034
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      2.0,
+      3.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 308,
+      "pairs": 7720,
+      "worse": 597,
+      "bulk_units": 2,
+      "bulk_pairs": 27,
+      "bulk_bridges": 2,
+      "bulk_offices": 1,
+      "bulk_worse": 21,
+      "bulk_worse_by_type": {
+       "腐食": 21
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 308,
+      "pairs": 7720,
+      "worse": 597,
+      "bulk_units": 0,
+      "bulk_pairs": 0,
+      "bulk_bridges": 0,
+      "bulk_offices": 0,
+      "bulk_worse": 0,
+      "bulk_worse_by_type": {}
+     }
+    },
+    "damages_readable": 7720,
+    "bulk_worse_vs_same": {
+     "estimate": NaN,
+     "low": NaN,
+     "high": NaN,
+     "p_above": NaN
+    },
+    "other_worse_vs_same": {
+     "estimate": 0.6179755603768007,
+     "low": 0.5713655883776928,
+     "high": 0.6631775057149438,
+     "p_above": 0.0
+    },
+    "corrosion": {
+     "bulk_worse_vs_same": {
+      "estimate": NaN,
+      "low": NaN,
+      "high": NaN,
+      "p_above": NaN
+     },
+     "other_worse_vs_same": {
+      "estimate": 0.565736815255251,
+      "low": 0.49133808441831983,
+      "high": 0.6478818782223554,
+      "p_above": 0.0465
+     }
+    }
+   },
+   "E14": {
+    "units": 308,
+    "pairs": 7720,
+    "worse": 597,
+    "bulk_units": 0,
+    "bulk_pairs": 0,
+    "bulk_bridges": 0,
+    "bulk_offices": 0,
+    "bulk_worse": 0,
+    "bulk_worse_by_type": {},
+    "unit_sizes": {
+     "pairs_per_unit": [
+      3.0,
+      10.0,
+      26.25,
+      51.900000000000034
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      2.0,
+      3.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 308,
+      "pairs": 7720,
+      "worse": 597,
+      "bulk_units": 2,
+      "bulk_pairs": 27,
+      "bulk_bridges": 2,
+      "bulk_offices": 1,
+      "bulk_worse": 21,
+      "bulk_worse_by_type": {
+       "腐食": 21
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 308,
+      "pairs": 7720,
+      "worse": 597,
+      "bulk_units": 0,
+      "bulk_pairs": 0,
+      "bulk_bridges": 0,
+      "bulk_offices": 0,
+      "bulk_worse": 0,
+      "bulk_worse_by_type": {}
+     }
+    },
+    "damages_readable": 7720,
+    "bulk_worse_vs_same": {
+     "estimate": NaN,
+     "low": NaN,
+     "high": NaN,
+     "p_above": NaN
+    },
+    "other_worse_vs_same": {
+     "estimate": 0.6229216745956939,
+     "low": 0.5767182658250208,
+     "high": 0.6680086612987148,
+     "p_above": 0.0
+    },
+    "corrosion": {
+     "bulk_worse_vs_same": {
+      "estimate": NaN,
+      "low": NaN,
+      "high": NaN,
+      "p_above": NaN
+     },
+     "other_worse_vs_same": {
+      "estimate": 0.5717750589311473,
+      "low": 0.49731057840413667,
+      "high": 0.652372685180957,
+      "p_above": 0.029
+     }
+    }
+   }
+  }
+ }
+}

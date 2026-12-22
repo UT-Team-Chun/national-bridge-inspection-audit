@@ -1,0 +1,18 @@
+"Source Data, Fig. 7b"
+Panel,Calibration slope with its bridge-bootstrap interval across forecast models for both outcomes
+Units,calibration slope (1 = calibrated)
+n,"worsening: 101,086 records, 6,897 events; new damage: 151,042 records, 13,115 events"
+Generating script,docs/paper/paper_national/scripts/fig_registry.py
+Input files,docs/research/measurements/national_registry/score/score.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,Shaded band: 0.9 to 1.1.
+
+Outcome,Model,Registered forecast,Slope estimate,95% CI low,95% CI high
+Worsening of a recorded damage,Transition table,yes,0.51115,0.41993,0.61662
+Worsening of a recorded damage,Surrounding record,no,0.42194,0.34313,0.51209
+Worsening of a recorded damage,Record and climate,no,0.49391,0.40221,0.59696
+New damage on an undamaged element,Transition table,no,0.80303,0.68013,0.93443
+New damage on an undamaged element,Surrounding record,yes,0.48444,0.36779,0.60317
+New damage on an undamaged element,Record and climate,no,0.37972,0.27464,0.50745
+New damage on an undamaged element,"Record, recalibrated",no,1.08039,0.82025,1.34518
+New damage on an undamaged element,"Record and climate, recal.",no,0.53133,0.38429,0.71005

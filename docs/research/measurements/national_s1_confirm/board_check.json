@@ -1,0 +1,218 @@
+{
+ "kind": "board",
+ "half": "all",
+ "pairs": 22614,
+ "pairs_without_detection": 0,
+ "photos": {
+  "detected": 51135,
+  "unparsed": 23,
+  "board": 3638,
+  "answer": 13
+ },
+ "pairs_flagged": {
+  "board": 2467,
+  "answer": 11
+ },
+ "raters": {
+  "E7": {
+   "damages": 22614,
+   "all": {
+    "pairs": 22614,
+    "corrosion": {
+     "estimate": 0.5914469797148612,
+     "low": 0.5546027970610081,
+     "high": 0.628350834993527,
+     "p_above": 0.0
+    },
+    "cracking": {
+     "estimate": 0.6859128146778305,
+     "low": 0.6488224765954029,
+     "high": 0.723697751256452,
+     "p_above": 0.0
+    },
+    "repair": {
+     "estimate": 0.7357360739776241,
+     "low": 0.7033775564410584,
+     "high": 0.7613618382671254,
+     "p_above": 0.0
+    }
+   },
+   "without_board": {
+    "pairs": 20147,
+    "corrosion": {
+     "estimate": 0.5944666130175507,
+     "low": 0.5559591576085946,
+     "high": 0.632730799495291,
+     "p_above": 0.0
+    },
+    "cracking": {
+     "estimate": 0.6758384569657047,
+     "low": 0.6347434220931184,
+     "high": 0.716563338336264,
+     "p_above": 0.0
+    },
+    "repair": {
+     "estimate": 0.7400115343055632,
+     "low": 0.7061992113000307,
+     "high": 0.7682873536630741,
+     "p_above": 0.0
+    }
+   },
+   "without_answer": {
+    "pairs": 22603,
+    "corrosion": {
+     "estimate": 0.591462147727318,
+     "low": 0.5546027970610081,
+     "high": 0.6283659825910529,
+     "p_above": 0.0
+    },
+    "cracking": {
+     "estimate": 0.6859899649497977,
+     "low": 0.6488833327399265,
+     "high": 0.723766579073855,
+     "p_above": 0.0
+    },
+    "repair": {
+     "estimate": 0.7357046645523472,
+     "low": 0.7033668472561059,
+     "high": 0.7613237742095608,
+     "p_above": 0.0
+    }
+   },
+   "flagged_share": {
+    "worse": {
+     "pairs": 2105,
+     "board": 0.1259,
+     "answer": 0.0
+    },
+    "same": {
+     "pairs": 18614,
+     "board": 0.1018,
+     "answer": 0.0005
+    },
+    "better": {
+     "pairs": 1895,
+     "board": 0.1625,
+     "answer": 0.0005
+    }
+   },
+   "flagged_share_by_type": {
+    "corrosion": {
+     "pairs": 6781,
+     "board": 0.0771,
+     "answer": 0.0001
+    },
+    "cracking": {
+     "pairs": 2810,
+     "board": 0.1199,
+     "answer": 0.0004
+    },
+    "other": {
+     "pairs": 13023,
+     "board": 0.1234,
+     "answer": 0.0007
+    }
+   }
+  },
+  "E14": {
+   "damages": 22614,
+   "all": {
+    "pairs": 22614,
+    "corrosion": {
+     "estimate": 0.5982397666549348,
+     "low": 0.5626479205370585,
+     "high": 0.63167746538226,
+     "p_above": 0.0
+    },
+    "cracking": {
+     "estimate": 0.6923474237938396,
+     "low": 0.6570747940344521,
+     "high": 0.7254972149487531,
+     "p_above": 0.0
+    },
+    "repair": {
+     "estimate": 0.7550890784254572,
+     "low": 0.7232825879465675,
+     "high": 0.7786028877980408,
+     "p_above": 0.0
+    }
+   },
+   "without_board": {
+    "pairs": 20147,
+    "corrosion": {
+     "estimate": 0.6014142153130532,
+     "low": 0.5640202004507162,
+     "high": 0.6375042771291544,
+     "p_above": 0.0
+    },
+    "cracking": {
+     "estimate": 0.6793703707096116,
+     "low": 0.6387488855899185,
+     "high": 0.7176597687625829,
+     "p_above": 0.0
+    },
+    "repair": {
+     "estimate": 0.7603615719886573,
+     "low": 0.7259909072005911,
+     "high": 0.7856680036041166,
+     "p_above": 0.0
+    }
+   },
+   "without_answer": {
+    "pairs": 22603,
+    "corrosion": {
+     "estimate": 0.5981952288626331,
+     "low": 0.5626479205370585,
+     "high": 0.6316765267314371,
+     "p_above": 0.0
+    },
+    "cracking": {
+     "estimate": 0.6923537926520823,
+     "low": 0.6570750778770653,
+     "high": 0.7254970117848617,
+     "p_above": 0.0
+    },
+    "repair": {
+     "estimate": 0.7550125269045976,
+     "low": 0.7231704568559645,
+     "high": 0.7785720403731166,
+     "p_above": 0.0
+    }
+   },
+   "flagged_share": {
+    "worse": {
+     "pairs": 2105,
+     "board": 0.1259,
+     "answer": 0.0
+    },
+    "same": {
+     "pairs": 18614,
+     "board": 0.1018,
+     "answer": 0.0005
+    },
+    "better": {
+     "pairs": 1895,
+     "board": 0.1625,
+     "answer": 0.0005
+    }
+   },
+   "flagged_share_by_type": {
+    "corrosion": {
+     "pairs": 6781,
+     "board": 0.0771,
+     "answer": 0.0001
+    },
+    "cracking": {
+     "pairs": 2810,
+     "board": 0.1199,
+     "answer": 0.0004
+    },
+    "other": {
+     "pairs": 13023,
+     "board": 0.1234,
+     "answer": 0.0007
+    }
+   }
+  }
+ }
+}

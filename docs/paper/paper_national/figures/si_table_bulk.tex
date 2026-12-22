@@ -1,0 +1,34 @@
+% written by scripts/table_si_confirm.py from docs/research/measurements/national_s1_confirm
+\begin{sidewaystable}[p]
+\singlespacing
+\centering
+\caption{\textbf{The two pre-specified descriptions of bulk-recorded worsenings.} Site units with at least five damage pairs of which at least 80\% were recorded worse. FT, fine-tuned rater; RL, reinforcement-learned rater; FY2024 values are from the exploration. \textbf{a}, Office means of each worsening's placement among other units' worsenings of the same region and type (the share with larger visible change, so that an office mean above 0.5 means smaller visible change), the one-sided $t$-test of the office means against 0.5, and the AUROC within region-and-type strata oriented in the same direction (other worsenings against bulk-recorded worsenings, so values above 0.5 indicate smaller visible change on bulk-recorded worsenings) with site-unit and office bootstrap intervals; offices in parentheses, those with at least five placed worsenings. \textbf{b}, Visible severity of the previous and the current photographs minus the mean of photographs outside the bulk units with the same side, damage type and recorded grade (national or regional means), with office bootstrap intervals for bulk-recorded worsenings and site-unit intervals otherwise. Both were fixed as descriptions before the FY2025 cohort's damage pairs were built; they are not tests.}
+\label{tab:si_bulk}
+\scriptsize
+\begin{tabular}{lllllllll}
+\toprule
+& & & & Offices & Mean of & & AUROC & AUROC \\
+Cohort and rater & Units & Worsenings & Offices & above 0.5 & office means & $t$-test $p$ & (site interval) & (office interval) \\
+\midrule
+\multicolumn{9}{l}{\emph{a, Placement among other recorded worsenings}} \\
+FY2025, FT & 18 & 209 & 12 (11) & 4 & 0.472 & 0.705 & 0.415 (0.353--0.527) & 0.415 (0.355--0.534) \\
+FY2025, RL & 18 & 209 & 12 (11) & 4 & 0.440 & 0.893 & 0.385 (0.320--0.509) & 0.385 (0.327--0.505) \\
+FY2024, FT & 9 & 215 & 6 (6) & 3 & 0.510 & 0.445 & 0.649 (0.443--0.724) & 0.649 (0.408--0.703) \\
+\addlinespace
+\multicolumn{9}{l}{\emph{b, Excess visible severity of the previous and current photographs}} \\
+Cohort and rater & Means & Side & \multicolumn{2}{l}{Bulk-recorded worsenings} & \multicolumn{2}{l}{Bulk minus other worsenings} & Other worsenings & Unchanged \\
+FY2025, FT & national & previous & \multicolumn{2}{l}{$-$0.038 ($-$0.065 to 0.017)} & \multicolumn{2}{l}{$-$0.036 ($-$0.067 to 0.020)} & $-$0.002 ($-$0.019 to 0.015) & $-$0.001 ($-$0.016 to 0.019) \\
+ & national & current & \multicolumn{2}{l}{0.152 ($-$0.037 to 0.258)} & \multicolumn{2}{l}{0.144 ($-$0.046 to 0.254)} & 0.008 ($-$0.007 to 0.023) & $-$0.001 ($-$0.010 to 0.008) \\
+ & regional & previous & \multicolumn{2}{l}{$-$0.007 ($-$0.051 to 0.079)} & \multicolumn{2}{l}{$-$0.007 ($-$0.052 to 0.078)} & 0.000 ($-$0.017 to 0.017) & 0.000 ($-$0.015 to 0.018) \\
+ & regional & current & \multicolumn{2}{l}{0.118 ($-$0.025 to 0.186)} & \multicolumn{2}{l}{0.119 ($-$0.026 to 0.190)} & $-$0.001 ($-$0.014 to 0.014) & $-$0.001 ($-$0.009 to 0.008) \\
+FY2025, RL & national & previous & \multicolumn{2}{l}{$-$0.048 ($-$0.102 to 0.045)} & \multicolumn{2}{l}{$-$0.051 ($-$0.107 to 0.041)} & 0.003 ($-$0.018 to 0.024) & $-$0.001 ($-$0.016 to 0.016) \\
+ & national & current & \multicolumn{2}{l}{0.184 ($-$0.014 to 0.301)} & \multicolumn{2}{l}{0.177 ($-$0.023 to 0.299)} & 0.007 ($-$0.009 to 0.024) & 0.000 ($-$0.009 to 0.008) \\
+ & regional & previous & \multicolumn{2}{l}{$-$0.022 ($-$0.088 to 0.100)} & \multicolumn{2}{l}{$-$0.026 ($-$0.093 to 0.094)} & 0.004 ($-$0.016 to 0.025) & 0.000 ($-$0.014 to 0.016) \\
+ & regional & current & \multicolumn{2}{l}{0.150 (0.001 to 0.224)} & \multicolumn{2}{l}{0.153 (0.001 to 0.233)} & $-$0.003 ($-$0.018 to 0.013) & 0.000 ($-$0.008 to 0.008) \\
+FY2024, FT & national & previous & \multicolumn{2}{l}{0.090 ($-$0.063 to 0.126)} & \multicolumn{2}{l}{0.095 ($-$0.050 to 0.134)} & $-$0.006 ($-$0.026 to 0.015) & $-$0.002 ($-$0.022 to 0.023) \\
+ & national & current & \multicolumn{2}{l}{$-$0.056 ($-$0.088 to 0.068)} & \multicolumn{2}{l}{$-$0.054 ($-$0.091 to 0.075)} & $-$0.003 ($-$0.021 to 0.015) & 0.001 ($-$0.019 to 0.020) \\
+ & regional & previous & \multicolumn{2}{l}{0.127 ($-$0.010 to 0.150)} & \multicolumn{2}{l}{0.109 ($-$0.027 to 0.138)} & 0.018 (0.001 to 0.035) & $-$0.003 ($-$0.022 to 0.019) \\
+ & regional & current & \multicolumn{2}{l}{$-$0.061 ($-$0.121 to 0.103)} & \multicolumn{2}{l}{$-$0.057 ($-$0.120 to 0.107)} & $-$0.004 ($-$0.019 to 0.011) & $-$0.001 ($-$0.019 to 0.016) \\
+\bottomrule
+\end{tabular}
+\end{sidewaystable}

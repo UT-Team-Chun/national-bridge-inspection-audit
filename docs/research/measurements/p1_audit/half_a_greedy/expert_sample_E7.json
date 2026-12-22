@@ -1,0 +1,438 @@
+{
+ "cells": {
+  "better|flat": {
+   "size": 295,
+   "sampled": 35
+  },
+  "same|flat": {
+   "size": 4128,
+   "sampled": 35
+  },
+  "worse|flat": {
+   "size": 258,
+   "sampled": 35
+  }
+ },
+ "damages": [
+  {
+   "damage": "5887ea5d2578e58f",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "38ecf14e9e097e78",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "19945b785a9060b3",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "3bbac4f15c983fdf",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "7fb95cfe11db7916",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "0b373e860f6b9f78",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "a4d7024b2981e7cf",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "34890daee3ebfbc9",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "4293d9d7b278e413",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "999d42299531131a",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "0e600204a7f56e20",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "e4203a3a9a81826d",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "4fcc0fa2e78f923e",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "0e582de627053082",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "189c620a8d8adcbb",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "1c7abfa08d50bf55",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "177e25335066e638",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "1bc3d808959cffb0",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "763f2ee06df7068b",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "19bb7152e77af3f3",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "562843b589339ba5",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "33109478d4ad7326",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "b4ef083d67f2fa96",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "1800af70e312e5e8",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "09c2411c72ba71db",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "667713e691ba4e2c",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "35cc50971022dc48",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "e4f0926973af3dbb",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "1d8899fb8fd48def",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "1791f0382f0c1c7f",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "b0b28881c08456d5",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "4c75f245bbb8fdcc",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "15e1e92ae18e3974",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "3728a06ad4bf350f",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "e0ae48e8e8a67903",
+   "cell": "better|flat"
+  },
+  {
+   "damage": "d72bcff4bae33cf6",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "2b7d804d5c181eb8",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "209e258f6858269c",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "b3496b9fa89bb236",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "c1317fd58e382f8b",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "011490559b4ef9dd",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "7e5f237787aa39f4",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "8db381e46e01c7ed",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "ad292bc3c7ce4789",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "04e2cbb9d389ae8b",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "c599e267300d9699",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "661302302a04058a",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "a59ceb733a51c817",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "05a7c00e9757fb13",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "6905c34ff8167c41",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "0605b0cfe4efcc42",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "29376ee7bdc67af2",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "a0418225e2f1df23",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "a21857c7fa5fd5b0",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "182e027c4611ee84",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "a271a7918577f367",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "f9931733d890bc04",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "8b6263b852a82afa",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "2748dfd829b9fac4",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "4f1c6be3998359e9",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "a67578f53138c15f",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "ab57b3f10079ea9e",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "9a8b169217cb0016",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "577b54961032b1c9",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "ce49b4b96bde80bc",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "95da0ab3fc05abe8",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "ed72cd1a81ab89d1",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "61e07a994a195240",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "a79c3ec04f14740d",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "916cee851f99ff51",
+   "cell": "same|flat"
+  },
+  {
+   "damage": "627009b1bd8b6e49",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "af4cc7506ff271af",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "9af953e26f65b953",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "db30c3570345569c",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "29c4ba1ed88b4a57",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "3e4bafc2b3daaa9c",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "427ab295a47cfb1f",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "5ca8cb2afdc82d07",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "a990b55459e11ae3",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "3ac304174433adea",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "631d53d21bc793d8",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "b98ffaf1e5171df2",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "313be45fce79cfe8",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "befae571847b5607",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "c2722fa67b30ac45",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "49c9b71dce343574",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "37ade125d909a2e6",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "250ad03205de1750",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "62d847daa47c3d07",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "0f5dedad3002f860",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "0bf4e642e59c8208",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "0a396bee12aec2a4",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "7a409577070bb163",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "061140d7e9483e33",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "51b8120fe81a7756",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "be17aa5c46d6165c",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "988d65a515b5adb9",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "b039c10e98ca829a",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "2a09ddebe49cfeaf",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "493f70f9f877a377",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "2a83c8e883d8f9e4",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "81ede15a39501f26",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "945237d73a807f8f",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "2552eda04e3ce62b",
+   "cell": "worse|flat"
+  },
+  {
+   "damage": "3a68eebd56512e0c",
+   "cell": "worse|flat"
+  }
+ ]
+}

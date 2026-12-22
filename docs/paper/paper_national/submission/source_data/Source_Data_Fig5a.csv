@@ -1,0 +1,14 @@
+"Source Data, Fig. 5a"
+Panel,"Standard deviation of the random intercept (log-odds of recorded change) between site units (Kanto) or bridges (nine regions) within an office, with 95% profile-likelihood intervals"
+Units,SD of random intercept (log-odds)
+n,site units or bridges and offices per row (columns)
+Generating script,docs/paper/paper_national/scripts/fig_records.py
+Input files,docs/research/measurements/p1_panel_forecast/confirm/unit.json; docs/research/measurements/national_registry/score/score.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,"Dashed reference line: 0.5, the pre-registered threshold."
+Note,"Kanto: 12 offices (worsening, site units); nine regions: offices as printed in the row label."
+
+Row,SD estimate (tau),95% CI low,95% CI high,Site units or bridges (groups),Offices (count)
+"Kanto, worsening (site units, 12 offices)",1.166,1.0081,1.3586,151,12
+"Nine regions, worsening (774 bridges, 76 offices)",1.2258,1.1336,1.3276,774,76
+"Nine regions, new damage (1,024 bridges, 77 offices)",1.1442,1.0754,1.2182,1024,77

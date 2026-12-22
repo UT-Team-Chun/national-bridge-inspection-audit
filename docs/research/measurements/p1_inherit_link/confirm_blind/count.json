@@ -1,0 +1,46 @@
+{
+ "role": "confirm",
+ "half": null,
+ "keys": 471640,
+ "expectation": "table",
+ "eligibility_expectation": "table",
+ "outcome_keys": "earlier",
+ "keep_folded": false,
+ "provenance": {
+  "panel_sha256": "1ccf6ee9a98a693200cca0bbec3d4529c036242b3b2b54e57496b429531afbb5",
+  "salt_sha256": "7f3e1712c8d6c0eaaa8a43d939f74f2666860bb2efa14bc67b54d3a5fa11c21d",
+  "module_sha256": "97192ea4507b96a37204bf5eeb2f76dee4d8d61329a58384575bfd1e8d7ce6c2",
+  "new_predictions_sha256": "5058553cead192690deaac0cfc303aa18cc1cdfcca01d441fe880a3c7fa98311",
+  "worse_predictions_sha256": "1c95ac39ece50e0bf0378785ba3bf030d76d47a53ec3d1b7c364c56e46e97e05"
+ },
+ "outcomes": {
+  "new": {
+   "multi_same_grade": {
+    "eligible_units": 70
+   },
+   "all_same_grade": {
+    "eligible_units": 86
+   },
+   "multi_number": {
+    "eligible_units": 70
+   },
+   "all_values": {
+    "eligible_units": 86
+   }
+  },
+  "worse": {
+   "multi_same_grade": {
+    "eligible_units": 42
+   },
+   "all_same_grade": {
+    "eligible_units": 47
+   },
+   "multi_number": {
+    "eligible_units": 42
+   },
+   "all_values": {
+    "eligible_units": 47
+   }
+  }
+ }
+}

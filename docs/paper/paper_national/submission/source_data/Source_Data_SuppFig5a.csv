@@ -1,0 +1,12 @@
+"Source Data, Supplementary Fig. 5a"
+Panel,"Grade changes of recorded corrosion worsenings, Hokkaido and Shikoku against the other seven regions, FY2024 (records only, no photograph)"
+Units,share of recorded corrosion worsenings (%)
+n,recorded corrosion worsenings per group (column 'n')
+Generating script,docs/paper/paper_national/scripts/fig_hs_records.py
+Input files,docs/research/measurements/national_s1/explore_hs_notes/hs_corrosion_notes.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,Bars print these percentages rounded to integers (segments of at least 5%).
+
+Group,n (recorded worsenings),b to c (%),b to d (%),c to d (%),d to e (%),other (%)
+Hokkaido and Shikoku,284,6.338028169014085,63.028169014084504,4.225352112676056,19.366197183098592,7.042253521126762
+Other seven regions,300,8.333333333333334,70.66666666666667,8.333333333333334,6.666666666666667,6.000000000000005

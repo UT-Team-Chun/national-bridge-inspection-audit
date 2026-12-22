@@ -1,0 +1,37 @@
+% written by scripts/table_si_prereg.py from committed push-activity, request-log and timestamp records
+\begin{sidewaystable}[p]
+\singlespacing
+\centering
+\caption{\textbf{Pre-registration audit trail, data state at freeze, and third-party timestamps.} All times are UTC. GitHub push timestamps were captured from GitHub's repository activity and events APIs while the repository was private; they become directly checkable alongside the commit history when the repository is made public, whereas OpenTimestamps (\texttt{.ots}) proofs are independently verifiable immediately against Bitcoin block headers with \texttt{ots verify}.}
+\label{tab:si_prereg}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.18\linewidth} >{\raggedright\arraybackslash}p{0.19\linewidth} >{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.24\linewidth}}
+\toprule
+Analysis or deposit & Freeze commit / GitHub push (UTC) & State of data and answers at freeze & Verification record and hashes \\
+\midrule
+Kanto forecast with earlier photographs & \texttt{8de452b} / 2026-10-24 14:21:51 & Embeddings being computed on Kanto sites; no confirmation outcome scored (author attestation). & Saved GitHub push record (private repo at freeze); plan sha256 \texttt{9f5aea717e13}. \\
+\addlinespace[2pt]
+Kanto photograph audit (confirmation half) & \texttt{363d6de} / 2026-10-24 22:25:09 & Exploration half seen; confirmation-half rater answers already on disk; no confirmation audit statistic computed (attested; results pushed 2026-10-24 22:29:32, 4 min 23 s later). & Saved GitHub push record; plan sha256 \texttt{ed2c20bfe7c0}. \\
+\addlinespace[2pt]
+Kanto records only & \texttt{0188ee1} / 2026-11-22 08:26:34 & Out-of-fold predictions fixed without reading confirmation outcomes (author attestation). & Saved GitHub push record; plan sha256 \texttt{8bca86529631}. \\
+\addlinespace[2pt]
+FY2024 forecast deposits (three stages) & \texttt{9d0d486}, \texttt{1795782}, \texttt{f7c4d39} / 2026-11-22 08:26:34, 2026-11-22 18:39:39, 2026-11-23 06:14:19 & FY2024 reports already public on xROAD (blind to authors only); 150 Chubu bridges existed unopened on a lab drive; first FY2024 PDF requested 2026-11-23 06:15:18 (59 s after third push, for Kanto parser check). & Saved GitHub push events; forecast sha256s \texttt{7781ff1446f1}, \texttt{d849b2479456}, \texttt{1d21729880fa}. \\
+\addlinespace[2pt]
+National FY2024 photograph audit & \texttt{7a2f448} / 2026-11-25 01:41:30 (amended \texttt{98e8de5}, 2026-11-27 09:10:49) & FY2024 PDFs being downloaded to score forecasts; no photograph page read and no national rater answer existed (attested). & Frozen record \texttt{final.json} sha256 \texttt{81849a261eea} (amended \texttt{3366407c800b}). \\
+\addlinespace[2pt]
+Chubu database replication & \texttt{cf91eac} / 2026-11-27 09:17:43 & Database counts of recorded change by type read; 28 near-duplicate training photos excluded; zero Chubu rater answers existed. & Frozen record \texttt{final.json} sha256 \texttt{406a610f2da5}; answer sha256 committed before audit. \\
+\addlinespace[2pt]
+FY2025 confirmation cohort (plan) & \texttt{c3c87ed} / 2026-12-01 10:31:37 & Only FY2020/FY2025 bridge lists requested; zero FY2025 PDFs downloaded (first PDF request 2026-12-01 10:33:10, 93 s after push); zero pairs or rater answers. & GitHub push precedes first PDF request; OpenTimestamps submitted 2026-12-01 15:02 UTC, anchored in Bitcoin blocks 978352--978353 (proof upgraded 2026-12-01 17:33 UTC) before any pair existed; \texttt{final.json} sha256 \texttt{531006a9b922}. \\
+\addlinespace[2pt]
+FY2025 addenda (bulk sites; photo sides) & \texttt{31c69a2} / 2026-12-01 12:15:37; \texttt{13830a6} / 2026-12-01 16:05:42 & Structural check on first 81 bridges extracted to disk without inspecting grades (attested); zero damage pairs or rater answers. & OpenTimestamps submitted 2026-12-01 15:02 and 16:05 UTC, anchored in Bitcoin blocks 978352--978353 (bulk) and 978352 (sides; proofs upgraded 17:18--17:33 UTC); \texttt{final.json} sha256s \texttt{2a4f59d82b4a}, \texttt{1cda75e300c2}. \\
+\addlinespace[2pt]
+FY2025 pre-written outcome text \& answer hashes & \texttt{d0fec66} / 2026-12-04 08:20:57; \texttt{efd2698} / 2026-12-07 03:10:46 & Outcome prose fixed 3 days before answer hashes were sealed; audit script executed once after \texttt{efd2698}. & Saved GitHub push records; text sha256 \texttt{ab5494f23759}, answer-manifest sha256 \texttt{d835bd791a8e}. \\
+\addlinespace[2pt]
+FY2026 blind forecast deposit (2,463 bridges) & \texttt{bcdb9d4} / 2026-12-04 04:02:14 & Unpublished FY2026 outcomes (blind to authors and public); xROAD FY2026 list counted 0 bridges at 03:46:09 UTC before build and at 04:02:28 UTC after push (FY2025 control list: 8,542). & GitHub push + OpenTimestamps of \texttt{manifest.json} (sha256 \texttt{9f24067e27b9}, submitted 04:02 UTC, Bitcoin block 978706 at 06:07 UTC), pinning \texttt{registry.jsonl.gz} (sha256 \texttt{861d9d9e0925}). \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+{\scriptsize\raggedright\par
+Full 64-character sha256 digests verified directly by \texttt{.ots} proofs: FY2025 plan \texttt{final.json}, \texttt{531006a9b922815a58f9fa0ad5c2619ddb148bcc1766b206b80fc2eab6441a22}; FY2025 bulk addendum \texttt{final.json}, \texttt{2a4f59d82b4a5c3241afd7d5cf2284a2913fc849ae351de15dd95a8d0d536fc0}; FY2025 sides addendum \texttt{final.json}, \texttt{1cda75e300c21127e40d0b1eb6e8f81edbea47d529ece944e3025b97fde66d0a}; FY2026 deposit \texttt{manifest.json}, \texttt{9f24067e27b946dc6647defba5c248fbb97176cf8ba4ca65f6c4d1ad1d86761e} (which pins \texttt{registry.jsonl.gz}, sha256 \texttt{861d9d9e092576cc8c077daf5bff1b7042bac121de0b0890e16d52a8183b0881}).\par}
+\end{sidewaystable}

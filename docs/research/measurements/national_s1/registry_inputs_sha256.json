@@ -1,0 +1,10 @@
+{
+ "note": "sha256 of the national S1's pairs and inference rows on the NAS (national/repo/data/xroad/photos/registry), recorded 2026-11-27 23:20 JST before any answer; made by cgm_ml.datasets.xroad_pairs (job cgm-script-xr-s1-pairs-6642830000) with the final code and salt",
+ "pairs/cross.jsonl.gz": "5996c1e72ee324eb0be4bbe8843ad014cc4960543e13f7766eef57c121e3a835",
+ "pairs/within.jsonl.gz": "4c7db91eb4c1dbe6401e43fd3027a5a2cc30e19500b6a3b2fbc4ebc07c17917a",
+ "pairs/stats.json": "99aebf77d9a0713966c453d8a5946c2b56f10df8b43b2763571036ba095f9265",
+ "export/current/rows.jsonl": "cad5d631ffe3742b640fcf1002d9d95735bf8968f91f52ae73bc0b319d798f16",
+ "export/previous/rows.jsonl": "d3604d2d4b2cca2763716e1d4ef0361933bfc4f408a8ada6d89efc08afa9430e",
+ "export/current/shards/SHA256SUMS": "77a485d6990348dd7ff7a7db4ef084df826ac0183294bfe46a852920f25e8a58",
+ "export/previous/shards/SHA256SUMS": "b1fcc3cf9d497c55afb53359cb03eab3dcea2661b356bfa4e83f08db8f25572f"
+}

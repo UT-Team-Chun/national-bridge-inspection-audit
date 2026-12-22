@@ -1,0 +1,15 @@
+"Source Data, Fig. 5c"
+Panel,"Within-office leave-one-bridge-out (LOBO) Spearman rank correlations across 477 Kanto bridges for three operational tiers, with non-colocated (>300 m) covariate-adjusted permutation p values"
+Units,"Spearman rank correlation rho; permutation p value (2,000 within-office permutations)"
+n,477 Kanto longitudinal panel bridges across 12 offices
+Generating script,docs/paper/paper_national/scripts/fig_records.py
+Input files,docs/research/measurements/institutional_dynamics.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+
+Grouping tier within regional office,Outcome,Bridges tested (n),Groups tested (n),Within-office excess Spearman rho,Within-office permutation p,Non-colocated (>300 m) covariate-adjusted p
+Maintenance sub-office,Excess measurement repetition,398,42,0.6252,0.0,0.0
+Maintenance sub-office,Recorded grade worsening,410,42,0.4515,0.0015,0.012
+Inspection year-month,Excess measurement repetition,404,62,0.4074,0.0,0.0
+Inspection year-month,Recorded grade worsening,418,64,0.3624,0.046,0.004
+Multi-bridge site cluster,Excess measurement repetition,276,113,0.5554,0.0,
+Multi-bridge site cluster,Recorded grade worsening,288,117,0.5205,0.0,

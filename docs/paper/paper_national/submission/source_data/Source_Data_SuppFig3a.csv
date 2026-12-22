@@ -1,0 +1,17 @@
+"Source Data, Supplementary Fig. 3a"
+Panel,"Image route: the same damages read from the report photographs and from the bureau databases' original files, AUROC for recorded repair and recorded worsening (Fine-tuned rater (internal key E7))"
+Units,"AUROC (dimensionless, 0 to 1)"
+n,Kanto: 377 damages (755 photographs; 91.0% identical greedy answers); Chubu: 816 damages
+Generating script,docs/paper/paper_national/scripts/fig_robustness.py
+Input files,docs/research/measurements/national_s1/image_route.json; docs/research/measurements/chubu/pdf_db/pdf/audit.json; docs/research/measurements/chubu/pdf_db/db/audit.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+
+Row,Image route,Damages,Recorded events (better or worse),AUROC estimate,95% CI low,95% CI high
+"Kanto, repair",Report photographs,377,26,0.814925899788285,0.6546576076076077,0.9263325976564937
+"Kanto, repair",Database originals,377,26,0.7912255939778876,0.6292679632000884,0.9124064114937792
+"Kanto, worsening",Report photographs,377,24,0.5384174311926606,0.473981224056048,0.6802600291307094
+"Kanto, worsening",Database originals,377,24,0.571164627930683,0.5177827332898465,0.7184646651698281
+"Chubu, repair",Report photographs,816,265,0.7475487006774083,0.6405175220543844,0.8076427620720876
+"Chubu, repair",Database originals,816,265,0.7495235179302691,0.6395686751095407,0.8136383016547954
+"Chubu, worsening",Report photographs,816,58,0.6291005105966286,0.579494483347769,0.7743888691236532
+"Chubu, worsening",Database originals,816,58,0.6339791564663915,0.5775971246125711,0.7698736364616816

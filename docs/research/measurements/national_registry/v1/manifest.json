@@ -1,0 +1,138 @@
+{
+ "registry": "national forecast registry v1",
+ "earlier_year": 2021,
+ "target_year": 2026,
+ "target_list_open_at_fetch": false,
+ "target_list_check": {
+  "count": 0,
+  "replies": [
+   {
+    "file": "2026_20261203T153300Z_a60aac94fdb2.json",
+    "sha256": "a60aac94fdb2e00537062404d4fb874fbbbe72b53fe3f0142cb861a4581f18b3",
+    "count": 0
+   },
+   {
+    "file": "2026_20261204T034609Z_200_a60aac94fdb2.json",
+    "sha256": "a60aac94fdb2e00537062404d4fb874fbbbe72b53fe3f0142cb861a4581f18b3",
+    "count": 0
+   }
+  ],
+  "unreadable": [],
+  "last_check": {
+   "2026": {
+    "file": "2026_20261204T034609Z_200_a60aac94fdb2.json",
+    "status": 200,
+    "sha256": "a60aac94fdb2e00537062404d4fb874fbbbe72b53fe3f0142cb861a4581f18b3",
+    "count": 0
+   },
+   "2025": {
+    "file": "2025_20261204T034609Z_200_ac6fc4d8a2d6.json",
+    "status": 200,
+    "sha256": "ac6fc4d8a2d6419ba19b8bcfcff5ff4d5facfae3b8cc6ffff144afb09824f772",
+    "count": 8542
+   },
+   "2030": {
+    "file": "2030_20261204T034609Z_200_6d6bd8fc71f0.json",
+    "status": 200,
+    "sha256": "6d6bd8fc71f06d13d42b50b95fc07cdec2bf6efaa5aa6c82a26dd579a66e6e6c",
+    "count": 0
+   }
+  },
+  "checked_at": "2026-12-04T03:46:09+00:00"
+ },
+ "sample_run_at": "2026-12-03T15:32:56+00:00",
+ "areas": {
+  "北海道": 300,
+  "東北": 300,
+  "北陸": 300,
+  "中部": 300,
+  "近畿": 300,
+  "中国": 300,
+  "四国": 300,
+  "九州": 300,
+  "沖縄": 63
+ },
+ "forecasts": {
+  "new_element": 306486,
+  "worse": 208090
+ },
+ "xroad_elements": 525195,
+ "kanto_training": {
+  "elements": 244779,
+  "clean_elements_with_outcome": 148692,
+  "keys": 1013226
+ },
+ "with_climate": {
+  "kanto_elements": 244779,
+  "xroad_elements": 525195,
+  "kanto_keys": 1013226,
+  "xroad_keys": 363176
+ },
+ "agreement": {},
+ "models": {
+  "new_element": [
+   "record",
+   "record_climate",
+   "record_climate_national",
+   "record_climate_recal",
+   "record_climate_recal_national",
+   "record_national",
+   "record_recal",
+   "record_recal_national",
+   "table",
+   "table_national"
+  ],
+  "worse": [
+   "record",
+   "record_climate",
+   "record_climate_national",
+   "record_national",
+   "table",
+   "table_national"
+  ]
+ },
+ "national_training": {
+  "bridges": 1092,
+  "scored_new_element": 151042,
+  "scored_worse": 101086,
+  "elements_with_outcome": 151042,
+  "keys_with_outcome": 101086,
+  "with_climate": {
+   "elements": 318132,
+   "keys": 217414
+  },
+  "near_trained": 44,
+  "scored_sha256": "e3c89f7195c43f63c996d33f59fc0d5798a3888828c123d88f4688991f1b7961"
+ },
+ "overlap_with": {
+  "../data/xroad/confirm2025/selection.json": 2
+ },
+ "kanto_reference": {
+  "manifest": "../data/derived/inspection_vlm/v1/registry/v0.1b/manifest.json",
+  "sha256": "5cda577bb2177b29a66e34e2c0e5c14b80ad349bfcce359da856e7a71bbf3ee4"
+ },
+ "fetch_stopped": null,
+ "listed": {
+  "2025": 211
+ },
+ "versions": {
+  "scikit_learn": "1.9.1",
+  "ml_uv_lock_sha256": "423919d312d0b494f4e7bac78346c0ffaa92733bf4d8121280cda2001fd50631"
+ },
+ "sha256": {
+  "registry": "861d9d9e092576cc8c077daf5bff1b7042bac121de0b0890e16d52a8183b0881",
+  "panel": "1ccf6ee9a98a693200cca0bbec3d4529c036242b3b2b54e57496b429531afbb5",
+  "no_damage": "7fe84db469154d2aa594b1ed4c8a010aaf2a834189cbd1ad3e7c563393e73e69",
+  "element_bridges": "1590fd5cca872ef3a321d478193e5f7f7d3203e8ed1dc542baa1b30768c5661b",
+  "module": "7e70d313ae8e57043d9cb5a83e5c2c5b788c491df2d6a64c43ad34d6ed11ce62",
+  "registry_module": "5a23c53263f46a009a5234496020c57facb57430c4ddd0c99706c0359bb608c3",
+  "scoring_module": "3acae5775c3abad05462d9af86d78d63484b8f76a52af0b378e252edade1fafd",
+  "sample": "1d879ae2cb61c0f8a496583cd9c2e381f9f1e437512316ad36e1d9726aeae664",
+  "climate_kanto": "575a3115649acbb725ec48a99db7c20a87c8641442dfd7662fce31c7e39da4ad",
+  "climate_zips": "5bfc8dc19f452368a22bd5eb34a6dcbff558ec0629811c60c93c94e38b6eed43",
+  "fetch_script": "c3cdd47cd5d7807d759c5213a13c986846e10847220a1284bccf35858d310982",
+  "list_check": "c69f94314976c2e11e6d42d8cec50bdd55908706209d41b00dfbfc431a961f2e",
+  "xroad_client": "039ffc95b4ca8609da1fea15307a9975c4b82991eac8cbee2d24cfa612ccef75",
+  "preregistration": "e3ce6ebb9ac73ef86b8f2adfbc43de9327cd6438b9cccf057437d18fc19ae3a3"
+ }
+}

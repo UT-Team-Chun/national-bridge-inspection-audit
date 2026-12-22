@@ -1,0 +1,23 @@
+"Source Data, Supplementary Fig. 6e"
+Panel,"As c, in the FY2025 cohort of new bridges (pre-specified description)"
+Units,mean placement (0 to 1; 0.5 = no difference)
+n,12 offices; 209 recorded worsenings placed
+Generating script,docs/paper/paper_national/scripts/fig_bulk.py
+Input files,docs/research/measurements/national_s1_confirm/bulk.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names. Offices are letters assigned in the order of their means (not names or codes), and their damage counts are binned, as in the figure, so that no office can be recognised from its count."
+Note,"4 of 12 offices above 0.5; one-sided t-test across offices: t = -0.5562, p = 0.7054."
+Note,AUROC within region-and-type strata: 0.4147 (office-bootstrap 95% interval 0.3546 to 0.5344).
+
+"Office (letter, in the order of its mean)",Mean placement among other worsenings,"Damages (binned, as the symbol size)"
+A,0.167,fewer than 10
+B,0.2447,50 or more
+C,0.3722,fewer than 10
+D,0.3991,10 to 49
+E,0.3994,fewer than 10
+F,0.4337,10 to 49
+G,0.474,10 to 49
+H,0.4878,10 to 49
+I,0.5912,10 to 49
+J,0.6468,fewer than 10
+K,0.6869,fewer than 10
+L,0.7585,fewer than 10

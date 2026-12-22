@@ -1,0 +1,18 @@
+# The multi-view model's evaluation (plan P1, S4; cgm_ml.eval.multiview), registered in
+# docs/research/2026-10-25_p1_s4_preregistration.md before any of these outputs existed. MV is
+# Qwen3.5-9B fine-tuned on E7's SFT rows plus the fit damages' two-photograph rows (inspection_pairs
+# train --kind multiview); Q35 is the same base fine-tuned on E7's rows alone. Outputs come from
+# Miyabi (BF16, greedy), fetched to eval/p1-*.
+#   cd ml && PYTHONPATH=src:../alg uv run --group analysis python -m cgm_ml.eval.multiview \
+#       --config configs/multiview.yaml --out ../docs/research/measurements/p1_multiview
+root: ../../data/derived/inspection_vlm/v1
+rows:
+  PMV: export/pairs_multiview/rows.jsonl
+  PM: export/pairs_multiview/rows_pm.jsonl
+systems:
+  MV:
+    PMV: eval/p1-mv-pmv/outputs.jsonl
+    PM: eval/p1-mv-pm/outputs.jsonl
+  Q35:
+    PMV: eval/p1-q35-pmv/outputs.jsonl
+    PM: eval/p1-q35-mvpm/outputs.jsonl

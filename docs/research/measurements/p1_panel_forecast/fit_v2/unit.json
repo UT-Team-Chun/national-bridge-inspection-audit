@@ -1,0 +1,1088 @@
+{
+ "roles": [
+  "fit"
+ ],
+ "min_coverage": 0.8,
+ "bridges": 215,
+ "models": [
+  "table",
+  "table_recal",
+  "context",
+  "context_no_office",
+  "physical",
+  "physical_recal"
+ ],
+ "group_by": "unit",
+ "outcomes": {
+  "new": {
+   "n": 451984,
+   "events": 11132,
+   "groups": 128,
+   "group": "unit",
+   "rate": 0.02463,
+   "models": {
+    "table": {
+     "auroc": {
+      "estimate": 0.90325,
+      "low": 0.87767,
+      "high": 0.92274
+     },
+     "log_loss": {
+      "estimate": 0.07743,
+      "low": 0.06681,
+      "high": 0.09113
+     },
+     "brier": {
+      "estimate": 0.01898,
+      "low": 0.01577,
+      "high": 0.0225
+     },
+     "calibration_slope": {
+      "estimate": 0.90995,
+      "low": 0.78588,
+      "high": 1.04354
+     },
+     "calibration_intercept": {
+      "estimate": 0.00961,
+      "low": -0.19721,
+      "high": 0.23785
+     }
+    },
+    "table_recal": {
+     "auroc": {
+      "estimate": 0.90296,
+      "low": 0.87744,
+      "high": 0.9225
+     },
+     "log_loss": {
+      "estimate": 0.07762,
+      "low": 0.0672,
+      "high": 0.0912
+     },
+     "brier": {
+      "estimate": 0.01916,
+      "low": 0.01596,
+      "high": 0.02299
+     },
+     "calibration_slope": {
+      "estimate": 1.06771,
+      "low": 0.92408,
+      "high": 1.23662
+     },
+     "calibration_intercept": {
+      "estimate": -0.01198,
+      "low": -0.19861,
+      "high": 0.21236
+     }
+    },
+    "context": {
+     "auroc": {
+      "estimate": 0.93138,
+      "low": 0.91721,
+      "high": 0.94309
+     },
+     "log_loss": {
+      "estimate": 0.06926,
+      "low": 0.05798,
+      "high": 0.08353
+     },
+     "brier": {
+      "estimate": 0.0173,
+      "low": 0.01393,
+      "high": 0.02145
+     },
+     "calibration_slope": {
+      "estimate": 0.84951,
+      "low": 0.75691,
+      "high": 0.95352
+     },
+     "calibration_intercept": {
+      "estimate": 0.19381,
+      "low": -0.11675,
+      "high": 0.44214
+     }
+    },
+    "context_no_office": {
+     "auroc": {
+      "estimate": 0.90979,
+      "low": 0.88877,
+      "high": 0.93028
+     },
+     "log_loss": {
+      "estimate": 0.0773,
+      "low": 0.06111,
+      "high": 0.10023
+     },
+     "brier": {
+      "estimate": 0.01826,
+      "low": 0.01439,
+      "high": 0.02372
+     },
+     "calibration_slope": {
+      "estimate": 0.75116,
+      "low": 0.6385,
+      "high": 0.87659
+     },
+     "calibration_intercept": {
+      "estimate": 0.19969,
+      "low": -0.14402,
+      "high": 0.53722
+     }
+    },
+    "physical": {
+     "auroc": {
+      "estimate": 0.92245,
+      "low": 0.90607,
+      "high": 0.93903
+     },
+     "log_loss": {
+      "estimate": 0.07418,
+      "low": 0.05947,
+      "high": 0.09456
+     },
+     "brier": {
+      "estimate": 0.01788,
+      "low": 0.01414,
+      "high": 0.02317
+     },
+     "calibration_slope": {
+      "estimate": 0.77426,
+      "low": 0.64103,
+      "high": 0.9133
+     },
+     "calibration_intercept": {
+      "estimate": 0.21701,
+      "low": -0.16174,
+      "high": 0.55679
+     }
+    },
+    "physical_recal": {
+     "auroc": {
+      "estimate": 0.92069,
+      "low": 0.90276,
+      "high": 0.93836
+     },
+     "log_loss": {
+      "estimate": 0.07279,
+      "low": 0.05944,
+      "high": 0.08955
+     },
+     "brier": {
+      "estimate": 0.01794,
+      "low": 0.01424,
+      "high": 0.02299
+     },
+     "calibration_slope": {
+      "estimate": 0.97601,
+      "low": 0.79185,
+      "high": 1.17849
+     },
+     "calibration_intercept": {
+      "estimate": -0.06854,
+      "low": -0.3601,
+      "high": 0.21704
+     }
+    }
+   },
+   "differences": {
+    "context_minus_table": {
+     "auroc": {
+      "estimate": 0.02813,
+      "low": 0.01592,
+      "high": 0.04465
+     },
+     "log_loss": {
+      "estimate": -0.00817,
+      "low": -0.01357,
+      "high": -0.00323
+     },
+     "brier": {
+      "estimate": -0.00168,
+      "low": -0.00309,
+      "high": -0.00012
+     }
+    },
+    "physical_minus_table": {
+     "auroc": {
+      "estimate": 0.0192,
+      "low": -0.00113,
+      "high": 0.04386
+     },
+     "log_loss": {
+      "estimate": -0.00325,
+      "low": -0.01375,
+      "high": 0.00855
+     },
+     "brier": {
+      "estimate": -0.0011,
+      "low": -0.00333,
+      "high": 0.00155
+     }
+    },
+    "physical_recal_minus_table": {
+     "auroc": {
+      "estimate": 0.01744,
+      "low": -0.00468,
+      "high": 0.04379
+     },
+     "log_loss": {
+      "estimate": -0.00463,
+      "low": -0.01329,
+      "high": 0.00487
+     },
+     "brier": {
+      "estimate": -0.00104,
+      "low": -0.003,
+      "high": 0.00143
+     }
+    },
+    "physical_recal_minus_table_recal": {
+     "auroc": {
+      "estimate": 0.01773,
+      "low": -0.00387,
+      "high": 0.04357
+     },
+     "log_loss": {
+      "estimate": -0.00483,
+      "low": -0.01269,
+      "high": 0.00435
+     },
+     "brier": {
+      "estimate": -0.00122,
+      "low": -0.00309,
+      "high": 0.001
+     }
+    },
+    "context_no_office_minus_context": {
+     "auroc": {
+      "estimate": -0.02159,
+      "low": -0.04203,
+      "high": -0.00517
+     },
+     "log_loss": {
+      "estimate": 0.00804,
+      "low": 0.00173,
+      "high": 0.01928
+     },
+     "brier": {
+      "estimate": 0.00096,
+      "low": 5e-05,
+      "high": 0.00234
+     }
+    },
+    "physical_minus_context_no_office": {
+     "auroc": {
+      "estimate": 0.01266,
+      "low": 0.00427,
+      "high": 0.02257
+     },
+     "log_loss": {
+      "estimate": -0.00312,
+      "low": -0.00648,
+      "high": -0.00078
+     },
+     "brier": {
+      "estimate": -0.00038,
+      "low": -0.00072,
+      "high": -7e-05
+     }
+    }
+   },
+   "pass_marks": {
+    "context_minus_table": {
+     "auroc_gain": 0.02813,
+     "auroc_gain_met": false,
+     "log_loss_reduction": 0.1055,
+     "log_loss_reduction_met": true,
+     "slope": 0.8495,
+     "slope_in_range": false
+    },
+    "physical_minus_table": {
+     "auroc_gain": 0.0192,
+     "auroc_gain_met": false,
+     "log_loss_reduction": 0.042,
+     "log_loss_reduction_met": false,
+     "slope": 0.7743,
+     "slope_in_range": false
+    },
+    "physical_recal_minus_table": {
+     "auroc_gain": 0.01744,
+     "auroc_gain_met": false,
+     "log_loss_reduction": 0.0599,
+     "log_loss_reduction_met": true,
+     "slope": 0.976,
+     "slope_in_range": true
+    },
+    "physical_recal_minus_table_recal": {
+     "auroc_gain": 0.01773,
+     "auroc_gain_met": false,
+     "log_loss_reduction": 0.0623,
+     "log_loss_reduction_met": true,
+     "slope": 0.976,
+     "slope_in_range": true
+    },
+    "context_no_office_minus_context": {
+     "auroc_gain": -0.02159,
+     "auroc_gain_met": false,
+     "log_loss_reduction": -0.1161,
+     "log_loss_reduction_met": false,
+     "slope": 0.7512,
+     "slope_in_range": false
+    },
+    "physical_minus_context_no_office": {
+     "auroc_gain": 0.01266,
+     "auroc_gain_met": false,
+     "log_loss_reduction": 0.0404,
+     "log_loss_reduction_met": false,
+     "slope": 0.7743,
+     "slope_in_range": false
+    }
+   },
+   "units": 128,
+   "by_type": {
+    "防食機能の劣化": {
+     "n": 7585,
+     "events": 3634,
+     "table": 0.6251,
+     "table_recal": 0.6044,
+     "context": 0.8322,
+     "context_no_office": 0.6953,
+     "physical": 0.7064,
+     "physical_recal": 0.6967
+    },
+    "腐食": {
+     "n": 19767,
+     "events": 1629,
+     "table": 0.6027,
+     "table_recal": 0.6026,
+     "context": 0.7781,
+     "context_no_office": 0.7607,
+     "physical": 0.7739,
+     "physical_recal": 0.7739
+    },
+    "その他": {
+     "n": 44956,
+     "events": 1250,
+     "table": 0.642,
+     "table_recal": 0.6396,
+     "context": 0.7789,
+     "context_no_office": 0.7483,
+     "physical": 0.7796,
+     "physical_recal": 0.7797
+    },
+    "うき": {
+     "n": 18512,
+     "events": 628,
+     "table": 0.6275,
+     "table_recal": 0.6286,
+     "context": 0.7804,
+     "context_no_office": 0.7626,
+     "physical": 0.7864,
+     "physical_recal": 0.7819
+    },
+    "変形・欠損": {
+     "n": 45234,
+     "events": 589,
+     "table": 0.8323,
+     "table_recal": 0.8317,
+     "context": 0.8723,
+     "context_no_office": 0.8747,
+     "physical": 0.888,
+     "physical_recal": 0.8846
+    },
+    "剥離・鉄筋露出": {
+     "n": 17943,
+     "events": 516,
+     "table": 0.6622,
+     "table_recal": 0.6629,
+     "context": 0.742,
+     "context_no_office": 0.7368,
+     "physical": 0.7871,
+     "physical_recal": 0.7888
+    },
+    "土砂詰まり": {
+     "n": 5486,
+     "events": 468,
+     "table": 0.8758,
+     "table_recal": 0.8754,
+     "context": 0.8958,
+     "context_no_office": 0.8839,
+     "physical": 0.8861,
+     "physical_recal": 0.8862
+    },
+    "漏水・滞水": {
+     "n": 39547,
+     "events": 402,
+     "table": 0.8361,
+     "table_recal": 0.8354,
+     "context": 0.8917,
+     "context_no_office": 0.8895,
+     "physical": 0.9049,
+     "physical_recal": 0.9058
+    },
+    "漏水・遊離石灰": {
+     "n": 13039,
+     "events": 393,
+     "table": 0.6299,
+     "table_recal": 0.6266,
+     "context": 0.8317,
+     "context_no_office": 0.8188,
+     "physical": 0.8503,
+     "physical_recal": 0.849
+    },
+    "補修・補強材の損傷": {
+     "n": 13438,
+     "events": 377,
+     "table": 0.448,
+     "table_recal": 0.4492,
+     "context": 0.8828,
+     "context_no_office": 0.7668,
+     "physical": 0.7771,
+     "physical_recal": 0.7666
+    },
+    "ひびわれ": {
+     "n": 8016,
+     "events": 341,
+     "table": 0.7692,
+     "table_recal": 0.7693,
+     "context": 0.9292,
+     "context_no_office": 0.9279,
+     "physical": 0.9416,
+     "physical_recal": 0.9389
+    },
+    "舗装の異常": {
+     "n": 390,
+     "events": 171,
+     "table": 0.4152,
+     "table_recal": 0.4428,
+     "context": 0.6947,
+     "context_no_office": 0.6781,
+     "physical": 0.6945,
+     "physical_recal": 0.6906
+    },
+    "床版ひびわれ": {
+     "n": 2259,
+     "events": 148,
+     "table": 0.6705,
+     "table_recal": 0.6677,
+     "context": 0.9144,
+     "context_no_office": 0.905,
+     "physical": 0.9198,
+     "physical_recal": 0.919
+    },
+    "亀裂": {
+     "n": 22965,
+     "events": 135,
+     "table": 0.7572,
+     "table_recal": 0.7575,
+     "context": 0.8602,
+     "context_no_office": 0.8331,
+     "physical": 0.8718,
+     "physical_recal": 0.8812
+    },
+    "支承部の機能障害": {
+     "n": 5454,
+     "events": 101,
+     "table": 0.661,
+     "table_recal": 0.663,
+     "context": 0.7089,
+     "context_no_office": 0.7334,
+     "physical": 0.7033,
+     "physical_recal": 0.7156
+    },
+    "ゆるみ・脱落": {
+     "n": 21734,
+     "events": 88,
+     "table": 0.8155,
+     "table_recal": 0.815,
+     "context": 0.8473,
+     "context_no_office": 0.8286,
+     "physical": 0.8263,
+     "physical_recal": 0.8399
+    },
+    "定着部の異常": {
+     "n": 8233,
+     "events": 82,
+     "table": 0.9011,
+     "table_recal": 0.9038,
+     "context": 0.9399,
+     "context_no_office": 0.9299,
+     "physical": 0.9272,
+     "physical_recal": 0.9175
+    },
+    "路面の凹凸": {
+     "n": 1455,
+     "events": 80,
+     "table": 0.6003,
+     "table_recal": 0.6011,
+     "context": 0.6565,
+     "context_no_office": 0.6118,
+     "physical": 0.5759,
+     "physical_recal": 0.5745
+    }
+   },
+   "heterogeneity": {
+    "table": {
+     "random_intercept_unit": {
+      "groups": 128,
+      "tau": 0.9577,
+      "low": 0.8407,
+      "high": 1.1004,
+      "odds_ratio_95_range": 42.698
+     },
+     "random_intercept_office": {
+      "groups": 10,
+      "tau": 0.5739,
+      "low": 0.3899,
+      "high": 0.9603,
+      "odds_ratio_95_range": 9.483
+     },
+     "random_intercept_unit_within_office": {
+      "groups": 128,
+      "tau": 0.821,
+      "low": 0.7172,
+      "high": 0.9479,
+      "odds_ratio_95_range": 24.984
+     },
+     "within_unit_auroc": {
+      "groups": 90,
+      "mean": 0.8907,
+      "median": 0.8816
+     },
+     "oracle_unit_intercepts": {
+      "auroc": 0.92497,
+      "log_loss": 0.07044,
+      "brier": 0.0173,
+      "calibration_slope": 0.94053,
+      "calibration_intercept": -0.00086
+     }
+    },
+    "physical_recal": {
+     "random_intercept_unit": {
+      "groups": 128,
+      "tau": 0.8043,
+      "low": 0.7056,
+      "high": 0.9253,
+      "odds_ratio_95_range": 23.399
+     },
+     "random_intercept_office": {
+      "groups": 10,
+      "tau": 0.5755,
+      "low": 0.3906,
+      "high": 0.9641,
+      "odds_ratio_95_range": 9.545
+     },
+     "random_intercept_unit_within_office": {
+      "groups": 128,
+      "tau": 0.7666,
+      "low": 0.6707,
+      "high": 0.8837,
+      "odds_ratio_95_range": 20.189
+     },
+     "within_unit_auroc": {
+      "groups": 90,
+      "mean": 0.9211,
+      "median": 0.9184
+     },
+     "oracle_unit_intercepts": {
+      "auroc": 0.93896,
+      "log_loss": 0.06403,
+      "brier": 0.01597,
+      "calibration_slope": 1.1166,
+      "calibration_intercept": -0.0014
+     }
+    }
+   }
+  },
+  "worse": {
+   "n": 42341,
+   "events": 2722,
+   "groups": 128,
+   "group": "unit",
+   "rate": 0.06429,
+   "models": {
+    "table": {
+     "auroc": {
+      "estimate": 0.74477,
+      "low": 0.69141,
+      "high": 0.78508
+     },
+     "log_loss": {
+      "estimate": 0.22063,
+      "low": 0.17464,
+      "high": 0.2848
+     },
+     "brier": {
+      "estimate": 0.05937,
+      "low": 0.04399,
+      "high": 0.08292
+     },
+     "calibration_slope": {
+      "estimate": 0.65284,
+      "low": 0.46846,
+      "high": 0.86091
+     },
+     "calibration_intercept": {
+      "estimate": 0.08408,
+      "low": -0.3678,
+      "high": 0.52824
+     }
+    },
+    "table_recal": {
+     "auroc": {
+      "estimate": 0.74203,
+      "low": 0.69487,
+      "high": 0.78116
+     },
+     "log_loss": {
+      "estimate": 0.21731,
+      "low": 0.17146,
+      "high": 0.28443
+     },
+     "brier": {
+      "estimate": 0.05809,
+      "low": 0.04221,
+      "high": 0.08133
+     },
+     "calibration_slope": {
+      "estimate": 1.16118,
+      "low": 0.87334,
+      "high": 1.48044
+     },
+     "calibration_intercept": {
+      "estimate": 0.00124,
+      "low": -0.42057,
+      "high": 0.40799
+     }
+    },
+    "context": {
+     "auroc": {
+      "estimate": 0.79967,
+      "low": 0.74015,
+      "high": 0.8391
+     },
+     "log_loss": {
+      "estimate": 0.21899,
+      "low": 0.17299,
+      "high": 0.2859
+     },
+     "brier": {
+      "estimate": 0.05873,
+      "low": 0.04318,
+      "high": 0.08034
+     },
+     "calibration_slope": {
+      "estimate": 0.63247,
+      "low": 0.47373,
+      "high": 0.80372
+     },
+     "calibration_intercept": {
+      "estimate": 0.51862,
+      "low": -0.0094,
+      "high": 1.00211
+     }
+    },
+    "context_no_office": {
+     "auroc": {
+      "estimate": 0.7321,
+      "low": 0.69352,
+      "high": 0.76256
+     },
+     "log_loss": {
+      "estimate": 0.24697,
+      "low": 0.18189,
+      "high": 0.34959
+     },
+     "brier": {
+      "estimate": 0.0616,
+      "low": 0.0443,
+      "high": 0.08833
+     },
+     "calibration_slope": {
+      "estimate": 0.49592,
+      "low": 0.40196,
+      "high": 0.59693
+     },
+     "calibration_intercept": {
+      "estimate": 0.75694,
+      "low": 0.14431,
+      "high": 1.31607
+     }
+    },
+    "physical": {
+     "auroc": {
+      "estimate": 0.70298,
+      "low": 0.65321,
+      "high": 0.75752
+     },
+     "log_loss": {
+      "estimate": 0.25596,
+      "low": 0.17903,
+      "high": 0.37738
+     },
+     "brier": {
+      "estimate": 0.06147,
+      "low": 0.04299,
+      "high": 0.08949
+     },
+     "calibration_slope": {
+      "estimate": 0.45531,
+      "low": 0.35473,
+      "high": 0.5811
+     },
+     "calibration_intercept": {
+      "estimate": 0.84172,
+      "low": 0.24931,
+      "high": 1.43933
+     }
+    },
+    "physical_recal": {
+     "auroc": {
+      "estimate": 0.6792,
+      "low": 0.60712,
+      "high": 0.75997
+     },
+     "log_loss": {
+      "estimate": 0.22709,
+      "low": 0.17458,
+      "high": 0.30957
+     },
+     "brier": {
+      "estimate": 0.05888,
+      "low": 0.04176,
+      "high": 0.08509
+     },
+     "calibration_slope": {
+      "estimate": 1.1853,
+      "low": 0.74321,
+      "high": 1.74552
+     },
+     "calibration_intercept": {
+      "estimate": -0.0415,
+      "low": -0.51796,
+      "high": 0.43072
+     }
+    }
+   },
+   "differences": {
+    "context_minus_table": {
+     "auroc": {
+      "estimate": 0.05491,
+      "low": 0.01422,
+      "high": 0.09164
+     },
+     "log_loss": {
+      "estimate": -0.00164,
+      "low": -0.01353,
+      "high": 0.01036
+     },
+     "brier": {
+      "estimate": -0.00064,
+      "low": -0.00317,
+      "high": 0.00157
+     }
+    },
+    "physical_minus_table": {
+     "auroc": {
+      "estimate": -0.04179,
+      "low": -0.10647,
+      "high": 0.03191
+     },
+     "log_loss": {
+      "estimate": 0.03533,
+      "low": 0.00076,
+      "high": 0.09256
+     },
+     "brier": {
+      "estimate": 0.00209,
+      "low": -0.00184,
+      "high": 0.00756
+     }
+    },
+    "physical_recal_minus_table": {
+     "auroc": {
+      "estimate": -0.06556,
+      "low": -0.15618,
+      "high": 0.03801
+     },
+     "log_loss": {
+      "estimate": 0.00646,
+      "low": -0.00756,
+      "high": 0.02645
+     },
+     "brier": {
+      "estimate": -0.00049,
+      "low": -0.00319,
+      "high": 0.00297
+     }
+    },
+    "physical_recal_minus_table_recal": {
+     "auroc": {
+      "estimate": -0.06283,
+      "low": -0.14831,
+      "high": 0.03456
+     },
+     "log_loss": {
+      "estimate": 0.00978,
+      "low": -0.00089,
+      "high": 0.02516
+     },
+     "brier": {
+      "estimate": 0.00079,
+      "low": -0.00072,
+      "high": 0.00283
+     }
+    },
+    "context_no_office_minus_context": {
+     "auroc": {
+      "estimate": -0.06757,
+      "low": -0.12039,
+      "high": -0.01823
+     },
+     "log_loss": {
+      "estimate": 0.02798,
+      "low": 0.00297,
+      "high": 0.06578
+     },
+     "brier": {
+      "estimate": 0.00287,
+      "low": -0.00025,
+      "high": 0.00753
+     }
+    },
+    "physical_minus_context_no_office": {
+     "auroc": {
+      "estimate": -0.02912,
+      "low": -0.05569,
+      "high": 0.00952
+     },
+     "log_loss": {
+      "estimate": 0.00899,
+      "low": -0.00506,
+      "high": 0.02674
+     },
+     "brier": {
+      "estimate": -0.00013,
+      "low": -0.00158,
+      "high": 0.00133
+     }
+    }
+   },
+   "pass_marks": {
+    "context_minus_table": {
+     "auroc_gain": 0.05491,
+     "auroc_gain_met": true,
+     "log_loss_reduction": 0.0074,
+     "log_loss_reduction_met": false,
+     "slope": 0.6325,
+     "slope_in_range": false
+    },
+    "physical_minus_table": {
+     "auroc_gain": -0.04179,
+     "auroc_gain_met": false,
+     "log_loss_reduction": -0.1601,
+     "log_loss_reduction_met": false,
+     "slope": 0.4553,
+     "slope_in_range": false
+    },
+    "physical_recal_minus_table": {
+     "auroc_gain": -0.06556,
+     "auroc_gain_met": false,
+     "log_loss_reduction": -0.0293,
+     "log_loss_reduction_met": false,
+     "slope": 1.1853,
+     "slope_in_range": false
+    },
+    "physical_recal_minus_table_recal": {
+     "auroc_gain": -0.06283,
+     "auroc_gain_met": false,
+     "log_loss_reduction": -0.045,
+     "log_loss_reduction_met": false,
+     "slope": 1.1853,
+     "slope_in_range": false
+    },
+    "context_no_office_minus_context": {
+     "auroc_gain": -0.06757,
+     "auroc_gain_met": false,
+     "log_loss_reduction": -0.1278,
+     "log_loss_reduction_met": false,
+     "slope": 0.4959,
+     "slope_in_range": false
+    },
+    "physical_minus_context_no_office": {
+     "auroc_gain": -0.02912,
+     "auroc_gain_met": false,
+     "log_loss_reduction": -0.0364,
+     "log_loss_reduction_met": false,
+     "slope": 0.4553,
+     "slope_in_range": false
+    }
+   },
+   "units": 128,
+   "by_type": {
+    "防食機能の劣化": {
+     "n": 10127,
+     "events": 1405,
+     "table": 0.5415,
+     "table_recal": 0.538,
+     "context": 0.717,
+     "context_no_office": 0.595,
+     "physical": 0.5136,
+     "physical_recal": 0.4714
+    },
+    "腐食": {
+     "n": 6462,
+     "events": 400,
+     "table": 0.5943,
+     "table_recal": 0.6206,
+     "context": 0.6379,
+     "context_no_office": 0.5593,
+     "physical": 0.5919,
+     "physical_recal": 0.621
+    },
+    "床版ひびわれ": {
+     "n": 8754,
+     "events": 323,
+     "table": 0.6862,
+     "table_recal": 0.6916,
+     "context": 0.8498,
+     "context_no_office": 0.8158,
+     "physical": 0.7823,
+     "physical_recal": 0.7907
+    },
+    "ひびわれ": {
+     "n": 5191,
+     "events": 198,
+     "table": 0.6982,
+     "table_recal": 0.7045,
+     "context": 0.7243,
+     "context_no_office": 0.7274,
+     "physical": 0.7248,
+     "physical_recal": 0.7268
+    },
+    "変形・欠損": {
+     "n": 1523,
+     "events": 91,
+     "table": 0.653,
+     "table_recal": 0.6396,
+     "context": 0.7565,
+     "context_no_office": 0.6796,
+     "physical": 0.676,
+     "physical_recal": 0.6617
+    },
+    "舗装の異常": {
+     "n": 266,
+     "events": 82,
+     "table": 0.3854,
+     "table_recal": 0.4504,
+     "context": 0.5686,
+     "context_no_office": 0.548,
+     "physical": 0.5608,
+     "physical_recal": 0.551
+    },
+    "亀裂": {
+     "n": 1085,
+     "events": 80,
+     "table": 0.6028,
+     "table_recal": 0.5773,
+     "context": 0.5745,
+     "context_no_office": 0.5534,
+     "physical": 0.7323,
+     "physical_recal": 0.7316
+    },
+    "剥離・鉄筋露出": {
+     "n": 2094,
+     "events": 59,
+     "table": 0.745,
+     "table_recal": 0.7365,
+     "context": 0.753,
+     "context_no_office": 0.751,
+     "physical": 0.7566,
+     "physical_recal": 0.7479
+    },
+    "漏水・遊離石灰": {
+     "n": 5297,
+     "events": 58,
+     "table": 0.6645,
+     "table_recal": 0.6591,
+     "context": 0.8364,
+     "context_no_office": 0.8397,
+     "physical": 0.7739,
+     "physical_recal": 0.7815
+    }
+   },
+   "heterogeneity": {
+    "table": {
+     "random_intercept_unit": {
+      "groups": 128,
+      "tau": 1.2636,
+      "low": 1.0815,
+      "high": 1.4926,
+      "odds_ratio_95_range": 141.621
+     },
+     "random_intercept_office": {
+      "groups": 10,
+      "tau": 0.7446,
+      "low": 0.5048,
+      "high": 1.2473,
+      "odds_ratio_95_range": 18.518
+     },
+     "random_intercept_unit_within_office": {
+      "groups": 128,
+      "tau": 1.1867,
+      "low": 1.0104,
+      "high": 1.4081,
+      "odds_ratio_95_range": 104.781
+     },
+     "within_unit_auroc": {
+      "groups": 42,
+      "mean": 0.7353,
+      "median": 0.7333
+     },
+     "oracle_unit_intercepts": {
+      "auroc": 0.85495,
+      "log_loss": 0.18057,
+      "brier": 0.05003,
+      "calibration_slope": 0.93359,
+      "calibration_intercept": -0.00386
+     }
+    },
+    "physical_recal": {
+     "random_intercept_unit": {
+      "groups": 128,
+      "tau": 1.075,
+      "low": 0.9148,
+      "high": 1.2766,
+      "odds_ratio_95_range": 67.621
+     },
+     "random_intercept_office": {
+      "groups": 10,
+      "tau": 0.8052,
+      "low": 0.5425,
+      "high": 1.3547,
+      "odds_ratio_95_range": 23.481
+     },
+     "random_intercept_unit_within_office": {
+      "groups": 128,
+      "tau": 0.9702,
+      "low": 0.8181,
+      "high": 1.1613,
+      "odds_ratio_95_range": 44.837
+     },
+     "within_unit_auroc": {
+      "groups": 42,
+      "mean": 0.7329,
+      "median": 0.7119
+     },
+     "oracle_unit_intercepts": {
+      "auroc": 0.84009,
+      "log_loss": 0.18791,
+      "brier": 0.0518,
+      "calibration_slope": 1.14845,
+      "calibration_intercept": -0.00817
+     }
+    }
+   }
+  }
+ }
+}

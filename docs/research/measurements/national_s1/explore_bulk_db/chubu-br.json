@@ -1,0 +1,341 @@
+{
+ "region": "中部",
+ "unit": "bridge",
+ "pairs": "/mnt/nas/civil-graph-model/national/repo/data/derived/inspection_vlm/chubu_v1/pairs",
+ "n_boot": 2000,
+ "rule": "bulk_contrast.bulk_units (5+ pairs, 80%+ worse)",
+ "cohorts": {
+  "confirm": {
+   "E7": {
+    "units": 607,
+    "pairs": 7720,
+    "worse": 597,
+    "bulk_units": 0,
+    "bulk_pairs": 0,
+    "bulk_bridges": 0,
+    "bulk_offices": 0,
+    "bulk_worse": 0,
+    "bulk_worse_by_type": {},
+    "unit_sizes": {
+     "pairs_per_unit": [
+      2.0,
+      5.0,
+      14.0,
+      27.399999999999977
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 607,
+      "pairs": 7720,
+      "worse": 597,
+      "bulk_units": 4,
+      "bulk_pairs": 35,
+      "bulk_bridges": 4,
+      "bulk_offices": 3,
+      "bulk_worse": 27,
+      "bulk_worse_by_type": {
+       "腐食": 21,
+       "防食機能の劣化": 3,
+       "路面の凹凸": 1,
+       "舗装の異常": 1,
+       "うき": 1
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 607,
+      "pairs": 7720,
+      "worse": 597,
+      "bulk_units": 0,
+      "bulk_pairs": 0,
+      "bulk_bridges": 0,
+      "bulk_offices": 0,
+      "bulk_worse": 0,
+      "bulk_worse_by_type": {}
+     }
+    },
+    "damages_readable": 7720,
+    "bulk_worse_vs_same": {
+     "estimate": NaN,
+     "low": NaN,
+     "high": NaN,
+     "p_above": NaN
+    },
+    "other_worse_vs_same": {
+     "estimate": 0.6179755603768007,
+     "low": 0.5795210427109108,
+     "high": 0.6574044580032575,
+     "p_above": 0.0
+    },
+    "corrosion": {
+     "bulk_worse_vs_same": {
+      "estimate": NaN,
+      "low": NaN,
+      "high": NaN,
+      "p_above": NaN
+     },
+     "other_worse_vs_same": {
+      "estimate": 0.565736815255251,
+      "low": 0.4952900999306637,
+      "high": 0.6277863804527385,
+      "p_above": 0.0315
+     }
+    }
+   },
+   "E14": {
+    "units": 607,
+    "pairs": 7720,
+    "worse": 597,
+    "bulk_units": 0,
+    "bulk_pairs": 0,
+    "bulk_bridges": 0,
+    "bulk_offices": 0,
+    "bulk_worse": 0,
+    "bulk_worse_by_type": {},
+    "unit_sizes": {
+     "pairs_per_unit": [
+      2.0,
+      5.0,
+      14.0,
+      27.399999999999977
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 607,
+      "pairs": 7720,
+      "worse": 597,
+      "bulk_units": 4,
+      "bulk_pairs": 35,
+      "bulk_bridges": 4,
+      "bulk_offices": 3,
+      "bulk_worse": 27,
+      "bulk_worse_by_type": {
+       "腐食": 21,
+       "防食機能の劣化": 3,
+       "路面の凹凸": 1,
+       "舗装の異常": 1,
+       "うき": 1
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 607,
+      "pairs": 7720,
+      "worse": 597,
+      "bulk_units": 0,
+      "bulk_pairs": 0,
+      "bulk_bridges": 0,
+      "bulk_offices": 0,
+      "bulk_worse": 0,
+      "bulk_worse_by_type": {}
+     }
+    },
+    "damages_readable": 7720,
+    "bulk_worse_vs_same": {
+     "estimate": NaN,
+     "low": NaN,
+     "high": NaN,
+     "p_above": NaN
+    },
+    "other_worse_vs_same": {
+     "estimate": 0.6229216745956939,
+     "low": 0.5855229530550613,
+     "high": 0.6611710496873716,
+     "p_above": 0.0
+    },
+    "corrosion": {
+     "bulk_worse_vs_same": {
+      "estimate": NaN,
+      "low": NaN,
+      "high": NaN,
+      "p_above": NaN
+     },
+     "other_worse_vs_same": {
+      "estimate": 0.5717750589311473,
+      "low": 0.5047106228266516,
+      "high": 0.6346033223621804,
+      "p_above": 0.017
+     }
+    }
+   }
+  },
+  "all": {
+   "E7": {
+    "units": 607,
+    "pairs": 7720,
+    "worse": 597,
+    "bulk_units": 0,
+    "bulk_pairs": 0,
+    "bulk_bridges": 0,
+    "bulk_offices": 0,
+    "bulk_worse": 0,
+    "bulk_worse_by_type": {},
+    "unit_sizes": {
+     "pairs_per_unit": [
+      2.0,
+      5.0,
+      14.0,
+      27.399999999999977
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 607,
+      "pairs": 7720,
+      "worse": 597,
+      "bulk_units": 4,
+      "bulk_pairs": 35,
+      "bulk_bridges": 4,
+      "bulk_offices": 3,
+      "bulk_worse": 27,
+      "bulk_worse_by_type": {
+       "腐食": 21,
+       "防食機能の劣化": 3,
+       "路面の凹凸": 1,
+       "舗装の異常": 1,
+       "うき": 1
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 607,
+      "pairs": 7720,
+      "worse": 597,
+      "bulk_units": 0,
+      "bulk_pairs": 0,
+      "bulk_bridges": 0,
+      "bulk_offices": 0,
+      "bulk_worse": 0,
+      "bulk_worse_by_type": {}
+     }
+    },
+    "damages_readable": 7720,
+    "bulk_worse_vs_same": {
+     "estimate": NaN,
+     "low": NaN,
+     "high": NaN,
+     "p_above": NaN
+    },
+    "other_worse_vs_same": {
+     "estimate": 0.6179755603768007,
+     "low": 0.5795210427109108,
+     "high": 0.6574044580032575,
+     "p_above": 0.0
+    },
+    "corrosion": {
+     "bulk_worse_vs_same": {
+      "estimate": NaN,
+      "low": NaN,
+      "high": NaN,
+      "p_above": NaN
+     },
+     "other_worse_vs_same": {
+      "estimate": 0.565736815255251,
+      "low": 0.4952900999306637,
+      "high": 0.6277863804527385,
+      "p_above": 0.0315
+     }
+    }
+   },
+   "E14": {
+    "units": 607,
+    "pairs": 7720,
+    "worse": 597,
+    "bulk_units": 0,
+    "bulk_pairs": 0,
+    "bulk_bridges": 0,
+    "bulk_offices": 0,
+    "bulk_worse": 0,
+    "bulk_worse_by_type": {},
+    "unit_sizes": {
+     "pairs_per_unit": [
+      2.0,
+      5.0,
+      14.0,
+      27.399999999999977
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 607,
+      "pairs": 7720,
+      "worse": 597,
+      "bulk_units": 4,
+      "bulk_pairs": 35,
+      "bulk_bridges": 4,
+      "bulk_offices": 3,
+      "bulk_worse": 27,
+      "bulk_worse_by_type": {
+       "腐食": 21,
+       "防食機能の劣化": 3,
+       "路面の凹凸": 1,
+       "舗装の異常": 1,
+       "うき": 1
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 607,
+      "pairs": 7720,
+      "worse": 597,
+      "bulk_units": 0,
+      "bulk_pairs": 0,
+      "bulk_bridges": 0,
+      "bulk_offices": 0,
+      "bulk_worse": 0,
+      "bulk_worse_by_type": {}
+     }
+    },
+    "damages_readable": 7720,
+    "bulk_worse_vs_same": {
+     "estimate": NaN,
+     "low": NaN,
+     "high": NaN,
+     "p_above": NaN
+    },
+    "other_worse_vs_same": {
+     "estimate": 0.6229216745956939,
+     "low": 0.5855229530550613,
+     "high": 0.6611710496873716,
+     "p_above": 0.0
+    },
+    "corrosion": {
+     "bulk_worse_vs_same": {
+      "estimate": NaN,
+      "low": NaN,
+      "high": NaN,
+      "p_above": NaN
+     },
+     "other_worse_vs_same": {
+      "estimate": 0.5717750589311473,
+      "low": 0.5047106228266516,
+      "high": 0.6346033223621804,
+      "p_above": 0.017
+     }
+    }
+   }
+  }
+ }
+}

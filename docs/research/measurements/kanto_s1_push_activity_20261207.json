@@ -1,0 +1,23 @@
+{
+ "note": "GitHub repository activity API (push events on main), retrieved 2026-12-07 together with plan_push_activity_20261207.json. The Kanto photograph audit (S1): the push that first carried the plan's freezing commit (363d6de) and the push that first carried the results commit (26d5e8f, 'S1's pre-registered tests (363d6de) on half B ...').",
+ "events": [
+  {
+   "id": 47665680454,
+   "before": "cc56da5cb80456a0ca1521a98e9ce309868628fb",
+   "after": "363d6de8a670b9df09e0f58e21c958ef39bfd4f4",
+   "ref": "refs/heads/main",
+   "timestamp": "2026-10-24T22:25:09Z",
+   "activity_type": "push",
+   "actor": "<AUTHOR_GITHUB>"
+  },
+  {
+   "id": 47665939060,
+   "before": "363d6de8a670b9df09e0f58e21c958ef39bfd4f4",
+   "after": "26d5e8f4ff9c693d1200286e983d9e3368e542cb",
+   "ref": "refs/heads/main",
+   "timestamp": "2026-10-24T22:29:32Z",
+   "activity_type": "push",
+   "actor": "<AUTHOR_GITHUB>"
+  }
+ ]
+}

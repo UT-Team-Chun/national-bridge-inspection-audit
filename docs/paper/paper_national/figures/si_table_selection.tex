@@ -1,0 +1,29 @@
+% written by scripts/table_si_selection.py from the pair_selection outputs
+\begin{sidewaystable}[p]
+\singlespacing
+\centering
+\caption{\textbf{Which damages get a printed previous photograph.} Records only. Among the damages whose current photograph blocks agree on the current grade and on the previous grade printed beside them, the percentage whose report also prints a previous photograph, with the number of damages in parentheses, by region and recorded change (W, worse, counting only damages present at the previous inspection, grades b to d; U, unchanged; B, better). Damages recorded as new (previous grade a; in FY2024 and FY2025, 70\% and 76\% of the corrosion recorded worse and 65\% and 63\% of the cracking) have no previous photograph of the damage to print and are left out of W. Those with a usable photograph on both sides are the audit's damage pairs. Reports print a previous photograph about twice as often for a recorded change as for an unchanged damage, so the pairs over-represent recorded change. Weighting by such shares within region, recorded change and previous grade would leave each stratum's AUROC unchanged and change only how strata are combined, and a selection that depends on how visible a change is cannot be seen in the records.}
+\label{tab:si_selection}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+& \multicolumn{6}{c}{Corrosion} & \multicolumn{6}{c}{Concrete cracking} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}& \multicolumn{3}{c}{FY2024} & \multicolumn{3}{c}{FY2025} & \multicolumn{3}{c}{FY2024} & \multicolumn{3}{c}{FY2025} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Region & W & U & B & W & U & B & W & U & B & W & U & B \\
+\midrule
+Hokkaido & 62.3 (239) & 34.8 (8,601) & 33.6 (107) & 39.2 (1,220) & 14.6 (27,894) & 33.2 (365) & 45.6 (79) & 33.1 (859) & 51.6 (31) & 33.2 (337) & 27.0 (4,479) & 42.1 (107) \\
+Tohoku & 3.5 (172) & 3.7 (1,287) & 19.1 (94) & 13.9 (115) & 3.1 (1,089) & 57.6 (66) & 5.3 (188) & 2.8 (1,112) & 18.5 (27) & 5.1 (59) & 3.3 (661) & 7.1 (14) \\
+Hokuriku & 58.4 (77) & 17.3 (826) & 12.5 (8) & 35.0 (20) & 19.0 (496) & 100.0 (1) & 63.0 (27) & 10.0 (979) & 0.0 (6) & 42.9 (14) & 13.9 (866) & 44.4 (9) \\
+Chubu & 36.8 (117) & 5.9 (1,751) & 41.2 (165) & 42.1 (76) & 11.2 (1,773) & 69.5 (131) & 17.6 (34) & 5.5 (1,274) & 19.6 (46) & 37.5 (48) & 7.4 (1,279) & 52.5 (40) \\
+Kinki & 66.7 (63) & 2.7 (2,375) & 54.5 (55) & 62.5 (80) & 4.0 (1,487) & 37.3 (51) & 38.1 (42) & 2.4 (2,347) & 30.0 (10) & 55.3 (47) & 2.8 (1,856) & 52.9 (17) \\
+Chugoku & 56.1 (139) & 2.5 (1,061) & 76.2 (130) & 27.6 (87) & 0.7 (734) & 60.0 (70) & 37.4 (115) & 6.3 (855) & 31.1 (45) & 32.0 (97) & 4.6 (1,041) & 20.6 (34) \\
+Shikoku & 55.0 (242) & 13.7 (1,375) & 1.6 (61) & 54.4 (287) & 19.9 (3,199) & 22.4 (49) & 15.9 (107) & 3.7 (1,177) & 2.4 (42) & 14.1 (262) & 8.5 (4,780) & 2.3 (129) \\
+Kyushu & 63.3 (30) & 44.1 (903) & 64.3 (28) & 52.2 (67) & 30.3 (491) & 65.6 (64) & 43.2 (37) & 25.6 (843) & 43.8 (32) & 37.3 (83) & 25.7 (822) & 63.0 (46) \\
+Okinawa & 43.5 (131) & 32.8 (1,215) & 89.3 (140) & 48.3 (58) & 25.3 (887) & 95.2 (104) & 51.4 (74) & 19.0 (674) & 63.6 (11) & 75.0 (36) & 39.2 (553) & 54.5 (11) \\
+\addlinespace[2pt]
+All regions & 47.3 (1,210) & 22.5 (19,394) & 50.3 (788) & 41.1 (2,010) & 14.4 (38,050) & 51.5 (901) & 28.3 (703) & 9.7 (10,120) & 27.6 (250) & 29.6 (983) & 14.6 (16,337) & 30.7 (407) \\
+\bottomrule
+\end{tabular}
+\end{sidewaystable}

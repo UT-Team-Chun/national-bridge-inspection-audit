@@ -1,0 +1,17 @@
+"Source Data, Supplementary Fig. 4b"
+Panel,"Chubu: shares of damages recorded worse, unchanged and better whose visible change exceeds the same-inspection noise floor upward (looks heavier) or downward (looks milder) (Fine-tuned rater (internal key E7))"
+Units,share of damages (%)
+n,"7,692 damages (column 'Damages' per recorded change)"
+Generating script,docs/paper/paper_national/scripts/fig_floor_shares.py
+Input files,docs/research/measurements/national_s1/explore_visible_shares/chubu_pairs_main.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,Intervals from site-unit bootstraps.
+Note,Noise floor: 90th percentile of the absolute difference in visible severity between two photographs of one damage at the same inspection.
+
+Recorded change,Damages,Direction,Share estimate (%),95% CI low (%),95% CI high (%)
+Recorded worse,596,Looks heavier,7.550335570469799,4.784593682685526,11.267778238055785
+Recorded worse,596,Looks milder,1.174496644295302,0.3802100994942317,2.350437010247137
+Recorded unchanged,4480,Looks heavier,3.616071428571429,2.6290960666821914,4.583471466418013
+Recorded unchanged,4480,Looks milder,3.995535714285714,3.321441976201067,4.793619760643248
+Recorded better,2616,Looks heavier,1.7966360856269112,0.9861032614780888,2.89665842263723
+Recorded better,2616,Looks milder,34.74770642201835,31.103763136114836,38.35417892225136

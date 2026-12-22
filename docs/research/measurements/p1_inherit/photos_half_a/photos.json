@@ -1,0 +1,350 @@
+{
+ "half": "A",
+ "min_coverage": 0.8,
+ "panel_keys": 275894,
+ "cross_damages": 4681,
+ "n_boot": 2000,
+ "keys_with_values_and_photos": 1922,
+ "groups": {
+  "other": 398,
+  "repeat": 793,
+  "larger": 239,
+  "recorded_worse": 111,
+  "smaller": 381
+ },
+ "raters": {
+  "E7": {
+   "damages": 1922,
+   "floor": 0.5,
+   "groups": {
+    "repeat": {
+     "damages": 793,
+     "mean_change": {
+      "estimate": -0.04153,
+      "low": -0.09205,
+      "high": -0.00189
+     },
+     "looks_worse": {
+      "estimate": 0.01765,
+      "low": 0.00716,
+      "high": 0.02694
+     },
+     "looks_milder": {
+      "estimate": 0.04666,
+      "low": 0.01269,
+      "high": 0.09883
+     }
+    },
+    "larger": {
+     "damages": 239,
+     "mean_change": {
+      "estimate": -0.00756,
+      "low": -0.03999,
+      "high": 0.02601
+     },
+     "looks_worse": {
+      "estimate": 0.02929,
+      "low": 0.00457,
+      "high": 0.06047
+     },
+     "looks_milder": {
+      "estimate": 0.0251,
+      "low": 0.00847,
+      "high": 0.04581
+     }
+    },
+    "smaller": {
+     "damages": 381,
+     "mean_change": {
+      "estimate": -0.0262,
+      "low": -0.06799,
+      "high": -0.00443
+     },
+     "looks_worse": {
+      "estimate": 0.00787,
+      "low": 0.0,
+      "high": 0.01923
+     },
+     "looks_milder": {
+      "estimate": 0.021,
+      "low": 0.00741,
+      "high": 0.04948
+     }
+    },
+    "other": {
+     "damages": 398,
+     "mean_change": {
+      "estimate": -0.01686,
+      "low": -0.04997,
+      "high": 0.01921
+     },
+     "looks_worse": {
+      "estimate": 0.00754,
+      "low": 0.0,
+      "high": 0.01842
+     },
+     "looks_milder": {
+      "estimate": 0.02513,
+      "low": 0.00383,
+      "high": 0.05902
+     }
+    },
+    "recorded_worse": {
+     "damages": 111,
+     "mean_change": {
+      "estimate": -0.19503,
+      "low": -0.32135,
+      "high": 0.0825
+     },
+     "looks_worse": {
+      "estimate": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "looks_milder": {
+      "estimate": 0.06306,
+      "low": 0.0,
+      "high": 0.09656
+     }
+    }
+   },
+   "repeat_minus_larger": {
+    "estimate": -0.01163,
+    "low": -0.04495,
+    "high": 0.01526
+   },
+   "auroc_larger_vs_repeat": {
+    "estimate": 0.53853,
+    "low": 0.4778,
+    "high": 0.60486
+   },
+   "auroc_worse_vs_repeat": {
+    "estimate": 0.33674,
+    "low": 0.1868,
+    "high": 0.68445
+   }
+  },
+  "E14": {
+   "damages": 1922,
+   "floor": 0.55556,
+   "groups": {
+    "repeat": {
+     "damages": 793,
+     "mean_change": {
+      "estimate": -0.04476,
+      "low": -0.10483,
+      "high": 0.00273
+     },
+     "looks_worse": {
+      "estimate": 0.01892,
+      "low": 0.0106,
+      "high": 0.03133
+     },
+     "looks_milder": {
+      "estimate": 0.0517,
+      "low": 0.01301,
+      "high": 0.10955
+     }
+    },
+    "larger": {
+     "damages": 239,
+     "mean_change": {
+      "estimate": -0.01147,
+      "low": -0.04683,
+      "high": 0.02733
+     },
+     "looks_worse": {
+      "estimate": 0.0251,
+      "low": 0.00465,
+      "high": 0.05263
+     },
+     "looks_milder": {
+      "estimate": 0.02929,
+      "low": 0.01015,
+      "high": 0.04808
+     }
+    },
+    "smaller": {
+     "damages": 381,
+     "mean_change": {
+      "estimate": -0.02803,
+      "low": -0.06006,
+      "high": -0.01059
+     },
+     "looks_worse": {
+      "estimate": 0.00787,
+      "low": 0.0,
+      "high": 0.01653
+     },
+     "looks_milder": {
+      "estimate": 0.01575,
+      "low": 0.00538,
+      "high": 0.03644
+     }
+    },
+    "other": {
+     "damages": 398,
+     "mean_change": {
+      "estimate": -0.02027,
+      "low": -0.05852,
+      "high": 0.01739
+     },
+     "looks_worse": {
+      "estimate": 0.00503,
+      "low": 0.0,
+      "high": 0.01476
+     },
+     "looks_milder": {
+      "estimate": 0.03015,
+      "low": 0.00964,
+      "high": 0.05661
+     }
+    },
+    "recorded_worse": {
+     "damages": 111,
+     "mean_change": {
+      "estimate": -0.24641,
+      "low": -0.39628,
+      "high": 0.08285
+     },
+     "looks_worse": {
+      "estimate": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "looks_milder": {
+      "estimate": 0.14414,
+      "low": 0.0,
+      "high": 0.20276
+     }
+    }
+   },
+   "repeat_minus_larger": {
+    "estimate": -0.00619,
+    "low": -0.03395,
+    "high": 0.01497
+   },
+   "auroc_larger_vs_repeat": {
+    "estimate": 0.53333,
+    "low": 0.46836,
+    "high": 0.60217
+   },
+   "auroc_worse_vs_repeat": {
+    "estimate": 0.33033,
+    "low": 0.17513,
+    "high": 0.68762
+   }
+  },
+  "mean": {
+   "damages": 1922,
+   "floor": 0.51852,
+   "groups": {
+    "repeat": {
+     "damages": 793,
+     "mean_change": {
+      "estimate": -0.04314,
+      "low": -0.09857,
+      "high": 6e-05
+     },
+     "looks_worse": {
+      "estimate": 0.02018,
+      "low": 0.01099,
+      "high": 0.03438
+     },
+     "looks_milder": {
+      "estimate": 0.04792,
+      "low": 0.00991,
+      "high": 0.10711
+     }
+    },
+    "larger": {
+     "damages": 239,
+     "mean_change": {
+      "estimate": -0.00952,
+      "low": -0.04295,
+      "high": 0.0257
+     },
+     "looks_worse": {
+      "estimate": 0.03347,
+      "low": 0.00671,
+      "high": 0.06775
+     },
+     "looks_milder": {
+      "estimate": 0.03347,
+      "low": 0.01298,
+      "high": 0.0553
+     }
+    },
+    "smaller": {
+     "damages": 381,
+     "mean_change": {
+      "estimate": -0.02711,
+      "low": -0.06309,
+      "high": -0.00802
+     },
+     "looks_worse": {
+      "estimate": 0.0105,
+      "low": 0.0,
+      "high": 0.01974
+     },
+     "looks_milder": {
+      "estimate": 0.01575,
+      "low": 0.00517,
+      "high": 0.04082
+     }
+    },
+    "other": {
+     "damages": 398,
+     "mean_change": {
+      "estimate": -0.01856,
+      "low": -0.05271,
+      "high": 0.0181
+     },
+     "looks_worse": {
+      "estimate": 0.00754,
+      "low": 0.0,
+      "high": 0.01842
+     },
+     "looks_milder": {
+      "estimate": 0.03266,
+      "low": 0.01013,
+      "high": 0.06192
+     }
+    },
+    "recorded_worse": {
+     "damages": 111,
+     "mean_change": {
+      "estimate": -0.22072,
+      "low": -0.35891,
+      "high": 0.08168
+     },
+     "looks_worse": {
+      "estimate": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "looks_milder": {
+      "estimate": 0.13514,
+      "low": 0.0,
+      "high": 0.19817
+     }
+    }
+   },
+   "repeat_minus_larger": {
+    "estimate": -0.0133,
+    "low": -0.04661,
+    "high": 0.01591
+   },
+   "auroc_larger_vs_repeat": {
+    "estimate": 0.5394,
+    "low": 0.47351,
+    "high": 0.60998
+   },
+   "auroc_worse_vs_repeat": {
+    "estimate": 0.33399,
+    "low": 0.17921,
+    "high": 0.6916
+   }
+  }
+ }
+}

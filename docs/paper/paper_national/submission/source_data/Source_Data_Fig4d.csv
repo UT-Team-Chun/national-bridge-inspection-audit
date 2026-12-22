@@ -1,0 +1,23 @@
+"Source Data, Fig. 4d"
+Panel,"AUROC of recorded worsening of corrosion against damages unchanged at the same previous grade in the same region, under three scores (Fine-tuned rater (internal key E7))"
+Units,"AUROC (dimensionless, 0 to 1)"
+n,recorded corrosion worsenings (column 'Recorded worsenings') among the scored damage pairs
+Generating script,docs/paper/paper_national/scripts/fig_scoring.py
+Input files,docs/research/measurements/p1_audit/answer_scoring_half_b.json; docs/research/measurements/chubu/answer_scoring.json; docs/research/measurements/national_s1/answer_scoring.json; docs/research/measurements/national_s1_confirm/answer_scoring.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,"95% intervals from 2,000 bootstraps over site units within regions."
+Note,"Markers: registered score, open circle; coating answers left out, open square; corrosion answers only, filled diamond."
+
+Cohort,Score,Recorded worsenings,Scored damage pairs,AUROC estimate,95% CI low,95% CI high
+Kanto,Merged family score,134,726,0.6266868927756247,0.5698546053052235,0.6816671945922602
+Kanto,Coating answers left out,132,719,0.6434231238442615,0.5715693421785513,0.707608487678197
+Kanto,Corrosion answers only,130,702,0.6351570363255883,0.5544173708784399,0.7081818874643596
+Chubu,Merged family score,344,1749,0.5241832528015066,0.44809522323365875,0.6107486421734191
+Chubu,Coating answers left out,343,1702,0.6328581718238001,0.5613779443474632,0.705516480016393
+Chubu,Corrosion answers only,329,1619,0.6572759046341192,0.5843954125732135,0.7308164509644401
+"Nine regions, FY2024",Merged family score,584,5341,0.5332454956815631,0.4677825925193205,0.605255190762526
+"Nine regions, FY2024",Coating answers left out,568,4994,0.5809625743772796,0.5080108987972074,0.6544480756605077
+"Nine regions, FY2024",Corrosion answers only,563,4842,0.6187108230687701,0.5706004539941412,0.6617511160703531
+FY2025 cohort,Merged family score,836,6781,0.6055587091710717,0.5691135068023994,0.6413190929950252
+FY2025 cohort,Coating answers left out,831,6449,0.612078435673225,0.5821923253186823,0.641932746487682
+FY2025 cohort,Corrosion answers only,815,6283,0.6149396636717674,0.582318301552264,0.6487285842938066

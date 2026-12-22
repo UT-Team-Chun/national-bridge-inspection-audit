@@ -1,0 +1,22 @@
+"Source Data, Fig. 3b"
+Panel,"Longitudinal concrete-cracking worsening AUROCs (Fine-tuned rater (internal key E7)): all pairs, zero width-digit cue pairs and pure optical chalk-width differences"
+Units,"AUROC (dimensionless, 0 to 1)"
+n,concrete-cracking pairs per cohort and stratum (columns)
+Generating script,docs/paper/paper_national/scripts/fig_chalk.py
+Input files,docs/research/measurements/institutional_dynamics.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,"95% site-unit bootstrap intervals (2,000 replicates)."
+
+Cohort,Stratum,Pairs (n),Recorded worsenings (n),AUROC estimate,95% CI low,95% CI high
+Kanto confirmation half,All cracking pairs (VLM),,,0.7461949114039074,0.6209001928236083,0.8820504686147066
+Kanto confirmation half,Zero width-digit cue (w1 = w0 or absent),,,0.7261402027027026,0.5522982753112375,0.903907828722737
+Kanto confirmation half,Pure written chalk-width difference,,,0.5818378009995457,0.525767817735893,0.636858264393482
+Chubu database,All cracking pairs (VLM),,,0.7013246539436345,0.6113812764016896,0.8135678040341778
+Chubu database,Zero width-digit cue (w1 = w0 or absent),,,0.6217948717948717,0.5233269380741807,0.7802906609515068
+Chubu database,Pure written chalk-width difference,,,0.5186458852327621,0.48157082444448646,0.55361869686428
+"Nine regions, FY2024",All cracking pairs (VLM),,,0.6864579156869148,0.6353480760917035,0.7323591197277668
+"Nine regions, FY2024",Zero width-digit cue (w1 = w0 or absent),,,0.5997611004156316,0.523025773242533,0.669674087951094
+"Nine regions, FY2024",Pure written chalk-width difference,,,0.5594154635688471,0.5245579852856359,0.5937490904191999
+FY2025 cohort,All cracking pairs (VLM),,,0.6859128146778305,0.6522570918509643,0.7213000329101886
+FY2025 cohort,Zero width-digit cue (w1 = w0 or absent),,,0.6645340780644649,0.5992541712805637,0.7264809229906836
+FY2025 cohort,Pure written chalk-width difference,,,0.5858000200939385,0.5525001918402654,0.6184681801173489

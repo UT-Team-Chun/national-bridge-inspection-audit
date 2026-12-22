@@ -1,0 +1,30 @@
+"Source Data, Fig. 4c"
+Panel,"Mean score of current photographs by recorded corrosion grade, counting only the answers that name corrosion or no damage (Fine-tuned rater (internal key E7))"
+Units,mean score (0 to 1; one grade step = 0.25)
+n,current photographs per cohort and grade (column 'Current photographs'; answers / 9)
+Generating script,docs/paper/paper_national/scripts/fig_scoring.py
+Input files,docs/research/measurements/p1_audit/answer_scoring_half_b.json; docs/research/measurements/chubu/answer_scoring.json; docs/research/measurements/national_s1/answer_scoring.json; docs/research/measurements/national_s1_confirm/answer_scoring.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,Grade a (no damage) is in the input but not plotted (the axis shows b to e).
+
+Cohort,Recorded corrosion grade,Mean score of current photographs,Current photographs,Plotted
+Kanto,a,0.0817,55,no
+Kanto,b,0.3411,170,yes
+Kanto,c,0.4739,48,yes
+Kanto,d,0.585,414,yes
+Kanto,e,0.6437,39,yes
+Chubu,a,0.0647,704,no
+Chubu,b,0.1977,390,yes
+Chubu,c,0.3814,63,yes
+Chubu,d,0.4872,482,yes
+Chubu,e,0.6297,110,yes
+"Nine regions, FY2024",a,0.125,352,no
+"Nine regions, FY2024",b,0.284,3350,yes
+"Nine regions, FY2024",c,0.4508,138,yes
+"Nine regions, FY2024",d,0.5321,1259,yes
+"Nine regions, FY2024",e,0.6854,242,yes
+FY2025 cohort,a,0.0585,345,no
+FY2025 cohort,b,0.3258,4058,yes
+FY2025 cohort,c,0.5278,318,yes
+FY2025 cohort,d,0.5246,1762,yes
+FY2025 cohort,e,0.6725,298,yes

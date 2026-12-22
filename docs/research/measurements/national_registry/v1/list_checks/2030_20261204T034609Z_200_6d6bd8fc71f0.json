@@ -1,0 +1,1 @@
+{"resultset":{"count":0,"limit":1,"offset":0,"is_error":false,"error_title":null,"error_detail":null},"result":[],"metadata":{"title":"道路橋：点検済施設一覧API","detail":"道路橋：点検調書が存在する施設IDの一覧取得API","parameter":{"nendo":2030,"query":{"querys":[],"sortOrder":[],"limit":1,"offset":0}}}}

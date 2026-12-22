@@ -1,0 +1,136 @@
+{
+ "config": "configs/audit_national.yaml",
+ "half": "all",
+ "raters": {
+  "E7": {
+   "corrosion": {
+    "damages": 4945,
+    "worse": 584,
+    "units": 299,
+    "offices": 67,
+    "visible_change_slope": 0.0655,
+    "records_only": {
+     "groups": 299,
+     "tau": 1.5355,
+     "low": 1.2371,
+     "high": 1.9105,
+     "odds_ratio_95_range": 411.177
+    },
+    "with_visible_change": {
+     "groups": 299,
+     "tau": 1.5344,
+     "low": 1.2364,
+     "high": 1.909,
+     "odds_ratio_95_range": 409.415
+    }
+   },
+   "cracking": {
+    "damages": 1188,
+    "worse": 207,
+    "units": 326,
+    "offices": 66,
+    "visible_change_slope": 2.6278,
+    "records_only": {
+     "groups": 326,
+     "tau": 0.8868,
+     "low": 0.5559,
+     "high": 1.2591,
+     "odds_ratio_95_range": 32.335
+    },
+    "with_visible_change": {
+     "groups": 326,
+     "tau": 0.8735,
+     "low": 0.5361,
+     "high": 1.249,
+     "odds_ratio_95_range": 30.692
+    }
+   },
+   "all": {
+    "damages": 11611,
+    "worse": 1218,
+    "units": 639,
+    "offices": 76,
+    "visible_change_slope": 0.4487,
+    "records_only": {
+     "groups": 639,
+     "tau": 1.1266,
+     "low": 0.9614,
+     "high": 1.314,
+     "odds_ratio_95_range": 82.792
+    },
+    "with_visible_change": {
+     "groups": 639,
+     "tau": 1.1223,
+     "low": 0.9577,
+     "high": 1.309,
+     "odds_ratio_95_range": 81.406
+    }
+   }
+  },
+  "E14": {
+   "corrosion": {
+    "damages": 4945,
+    "worse": 584,
+    "units": 299,
+    "offices": 67,
+    "visible_change_slope": 0.059,
+    "records_only": {
+     "groups": 299,
+     "tau": 1.5355,
+     "low": 1.2371,
+     "high": 1.9105,
+     "odds_ratio_95_range": 411.177
+    },
+    "with_visible_change": {
+     "groups": 299,
+     "tau": 1.534,
+     "low": 1.2361,
+     "high": 1.9086,
+     "odds_ratio_95_range": 408.867
+    }
+   },
+   "cracking": {
+    "damages": 1188,
+    "worse": 207,
+    "units": 326,
+    "offices": 66,
+    "visible_change_slope": 2.5137,
+    "records_only": {
+     "groups": 326,
+     "tau": 0.8868,
+     "low": 0.5559,
+     "high": 1.2591,
+     "odds_ratio_95_range": 32.335
+    },
+    "with_visible_change": {
+     "groups": 326,
+     "tau": 0.8914,
+     "low": 0.557,
+     "high": 1.2642,
+     "odds_ratio_95_range": 32.924
+    }
+   },
+   "all": {
+    "damages": 11611,
+    "worse": 1218,
+    "units": 639,
+    "offices": 76,
+    "visible_change_slope": 0.4682,
+    "records_only": {
+     "groups": 639,
+     "tau": 1.1266,
+     "low": 0.9614,
+     "high": 1.314,
+     "odds_ratio_95_range": 82.792
+    },
+    "with_visible_change": {
+     "groups": 639,
+     "tau": 1.1191,
+     "low": 0.9549,
+     "high": 1.3054,
+     "odds_ratio_95_range": 80.385
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "note": "The Chubu replication's answers (pre-registration docs/research/2026-11-27_chubu_preregistration.md, section 7 step 4), committed before any audit. Each file is data/derived/inspection_vlm/chubu_v1/eval/<run>/outputs.jsonl, fetched from Miyabi runs/<run>/out/outputs.jsonl (sha256 checked on fetch) and copied to the NAS checkout (sha256 identical). Every job: exit=0 phase=completed parity=ok (batch_infer.pbs summary). Every row answered (answers_complete.json); Kanto's 500 reproduction rows pass the 97% rule in every greedy job (check_rows.json). One run per job, none resumed.",
+ "miyabi_node_hours_total": 18.81,
+ "miyabi_token_factor": 1.0,
+ "runs": {
+  "chubu-e7-cur": {
+   "sha256": "3f0e264e13b67ecccdf0d6c0a985c4d7d4b5f5966db0f6b9fbe45db5cd74901e",
+   "lines": 33412,
+   "miyabi_job": 4312188,
+   "parity": "ok",
+   "node_hours": 1.55
+  },
+  "chubu-e7-prev": {
+   "sha256": "0bd4e37c9de9dac914c846436369787a36bd80492b093d8bbad21f4df7b45198",
+   "lines": 9249,
+   "miyabi_job": 4312189,
+   "parity": "ok",
+   "node_hours": 0.46
+  },
+  "chubu-e7-cur-n8": {
+   "sha256": "bb2199ffe3e7d97b5e5f5b12f20e99fe92e581d9500e22362821e2c5b8617708",
+   "lines": 33412,
+   "miyabi_job": 4312190,
+   "parity": "ok",
+   "node_hours": 5.8
+  },
+  "chubu-e7-prev-n8": {
+   "sha256": "1a26b67f438b300124980df452c636f5c5c7e814afdaeaa9b51718a28d228cf4",
+   "lines": 9249,
+   "miyabi_job": 4312191,
+   "parity": "ok",
+   "node_hours": 1.63
+  },
+  "chubu-e14-cur": {
+   "sha256": "3ada63ca30cdf5cf8a9cb728f569c8f943c26ff72a71c51cfeddac09a1717b01",
+   "lines": 33412,
+   "miyabi_job": 4312192,
+   "parity": "ok",
+   "node_hours": 1.54
+  },
+  "chubu-e14-prev": {
+   "sha256": "0588b6b4c00355b0d7f9595271273940b5a54139d90545c278053457438886e7",
+   "lines": 9249,
+   "miyabi_job": 4312193,
+   "parity": "ok",
+   "node_hours": 0.45
+  },
+  "chubu-e14-cur-n8": {
+   "sha256": "80e36b1b8c9ff6e57a3eda4e3fe998de178f5e976cc0f52d2af6f2af32dd1c6c",
+   "lines": 33412,
+   "miyabi_job": 4312194,
+   "parity": "ok",
+   "node_hours": 5.74
+  },
+  "chubu-e14-prev-n8": {
+   "sha256": "fa7f2301a56de448993f6390d8be007a35a45c454ba4c3786a3bb3992c249ee4",
+   "lines": 9249,
+   "miyabi_job": 4312195,
+   "parity": "ok",
+   "node_hours": 1.64
+  }
+ }
+}

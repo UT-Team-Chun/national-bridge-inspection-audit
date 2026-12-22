@@ -1,0 +1,79 @@
+{
+ "registry": "national forecast registry v0.1",
+ "earlier_year": 2019,
+ "target_year": 2024,
+ "fy2024_reports_open_at_fetch": false,
+ "sample_run_at": "2026-11-23T01:17:29+00:00",
+ "areas": {
+  "東北": 150,
+  "近畿": 150,
+  "九州": 150,
+  "中国": 150,
+  "四国": 150,
+  "中部": 150,
+  "北陸": 150,
+  "北海道": 150,
+  "沖縄": 73
+ },
+ "forecasts": {
+  "new_element": 195092,
+  "worse": 134277
+ },
+ "xroad_elements": 338243,
+ "kanto_training": {
+  "elements": 244779,
+  "clean_elements_with_outcome": 148692,
+  "keys": 1152277
+ },
+ "with_climate": {
+  "kanto_elements": 244779,
+  "xroad_elements": 338072,
+  "kanto_keys": 1152277,
+  "xroad_keys": 229310
+ },
+ "agreement": {
+  "v0": {
+   "forecasts": 18640,
+   "held_again": 18640,
+   "max_abs_difference": {
+    "table": 0.0,
+    "record": 0.0
+   }
+  },
+  "v0.1": {
+   "forecasts": 102281,
+   "held_again": 102281,
+   "max_abs_difference": {
+    "table": 0.0,
+    "record": 0.0,
+    "record_recal": 0.0,
+    "record_climate": 0.0,
+    "record_climate_recal": 0.0
+   }
+  }
+ },
+ "models": {
+  "new_element": [
+   "record",
+   "record_climate",
+   "record_climate_recal",
+   "record_recal",
+   "table"
+  ],
+  "worse": [
+   "record",
+   "record_climate",
+   "table"
+  ]
+ },
+ "sha256": {
+  "registry": "1d21729880fa8548439ce8329a803f55b45b1382afe60d07f9a1c04e6dc92fb4",
+  "panel": "1ccf6ee9a98a693200cca0bbec3d4529c036242b3b2b54e57496b429531afbb5",
+  "no_damage": "7fe84db469154d2aa594b1ed4c8a010aaf2a834189cbd1ad3e7c563393e73e69",
+  "element_bridges": "1590fd5cca872ef3a321d478193e5f7f7d3203e8ed1dc542baa1b30768c5661b",
+  "module": "bccdc34aab321cc7f3265f2dfa3f630f61af5041faf0b4fa95e231c0477acda0",
+  "registry_module": "148388be64a6216a4fd9d3903123ce2ad8c4bf0d4bfc13d077c6ae54413c00aa",
+  "scoring_module": "8d9ece297f3197b2eae067b93d36c05a1cef57a7315190e285624f30ff0eda79",
+  "sample": "45a6628e2dbc0eb3583d6fc0e8b26bf9ef98a5449f9fb50457cc6e5f035f7dec"
+ }
+}

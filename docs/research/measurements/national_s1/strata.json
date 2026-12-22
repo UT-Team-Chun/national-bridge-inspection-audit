@@ -1,0 +1,310 @@
+{
+ "config": "configs/audit_national.yaml",
+ "pairs": "/mnt/nas/civil-graph-model/national/repo/data/xroad/photos/registry/pairs",
+ "half": "all",
+ "n_boot": 2000,
+ "raters": {
+  "E7": {
+   "腐食": {
+    "damages": 5341,
+    "noise_pairs": 5423,
+    "mean_visible_severity_by_grade": {
+     "a": 0.1644,
+     "b": 0.4986,
+     "c": 0.4655,
+     "d": 0.4966,
+     "e": 0.5627
+    },
+    "by_previous_grade": {
+     "estimate": 0.5332940805750191,
+     "low": 0.4677467023072302,
+     "high": 0.6053294018643882,
+     "p_above": 0.1575,
+     "worse": 584,
+     "unchanged_in_strata": 4193,
+     "ceiling": 0.5123531057452912
+    },
+    "steps": {
+     "one": {
+      "estimate": 0.4594115595757418,
+      "low": 0.3420533876529199,
+      "high": 0.5952819014138729,
+      "p_above": 0.67,
+      "worse": 166,
+      "unchanged_in_strata": 4132,
+      "ceiling": 0.5365126917598382
+     },
+     "two_or_more": {
+      "estimate": 0.5811916938937159,
+      "low": 0.5322954412123351,
+      "high": 0.6392694697448023,
+      "p_above": 0.0005,
+      "worse": 418,
+      "unchanged_in_strata": 3386,
+      "ceiling": 0.49606154754848203
+     }
+    },
+    "classes": {
+     "extent": {
+      "estimate": 0.44565108335032927,
+      "low": 0.3213351214297787,
+      "high": 0.6047790103520787,
+      "p_above": 0.67,
+      "worse": 121,
+      "unchanged_in_strata": 4044,
+      "ceiling": 0.5348362999779545
+     },
+     "depth": {
+      "estimate": 0.5839431601641856,
+      "low": 0.5340312020874415,
+      "high": 0.6438436586273323,
+      "p_above": 0.0005,
+      "worse": 400,
+      "unchanged_in_strata": 3386,
+      "ceiling": 0.4930529160977282
+     },
+     "both": {
+      "estimate": 0.5098237962294054,
+      "low": 0.32472140168510405,
+      "high": 0.7521851382299733,
+      "p_above": 0.5035175879396985,
+      "worse": 9,
+      "unchanged_in_strata": 2707,
+      "ceiling": 0.5789549999999999
+     }
+    },
+    "focus": {
+     "estimate": 0.46401416284329217,
+     "low": 0.37503389024949135,
+     "high": 0.583795023279264,
+     "p_above": 0.6715,
+     "worse": 284,
+     "unchanged_in_strata": 3127,
+     "ceiling": 0.5193237037383373
+    },
+    "other": {
+     "estimate": 0.6202194526843383,
+     "low": 0.5692658510880388,
+     "high": 0.6710293719513026,
+     "p_above": 0.0,
+     "worse": 300,
+     "unchanged_in_strata": 1066,
+     "ceiling": 0.503607110596794
+    },
+    "difference": {
+     "estimate": 0.15620528984104615,
+     "low": 0.02242736776735403,
+     "high": 0.2556963487264298,
+     "p_above": 0.008
+    },
+    "transitions": {
+     "a>b": 3,
+     "a>c": 1,
+     "a>d": 7,
+     "a>e": 1,
+     "b>b": 3315,
+     "b>c": 46,
+     "b>d": 391,
+     "b>e": 9,
+     "c>c": 88,
+     "c>d": 42,
+     "c>e": 9,
+     "d>d": 810,
+     "d>e": 75,
+     "e>e": 148
+    }
+   },
+   "ひびわれ": {
+    "damages": 1257,
+    "noise_pairs": 4835,
+    "mean_visible_severity_by_grade": {
+     "a": 0.2064,
+     "b": 0.3615,
+     "c": 0.4813,
+     "d": 0.5984,
+     "e": 0.5377
+    },
+    "by_previous_grade": {
+     "estimate": 0.6425401469104235,
+     "low": 0.5790737543844143,
+     "high": 0.7015909134363576,
+     "p_above": 0.0,
+     "worse": 207,
+     "unchanged_in_strata": 894,
+     "ceiling": 0.6340750981506247
+    },
+    "steps": {
+     "one": {
+      "estimate": 0.6314978723351539,
+      "low": 0.5675186003308132,
+      "high": 0.6898881450068898,
+      "p_above": 0.0005,
+      "worse": 161,
+      "unchanged_in_strata": 888,
+      "ceiling": 0.6153690552734032
+     },
+     "two_or_more": {
+      "estimate": 0.7303084826425128,
+      "low": 0.5968032300827268,
+      "high": 0.8400087756881633,
+      "p_above": 0.0015,
+      "worse": 46,
+      "unchanged_in_strata": 302,
+      "ceiling": 0.7682434412254726
+     }
+    }
+   }
+  },
+  "E14": {
+   "腐食": {
+    "damages": 5341,
+    "noise_pairs": 5423,
+    "mean_visible_severity_by_grade": {
+     "a": 0.1162,
+     "b": 0.4619,
+     "c": 0.4808,
+     "d": 0.5292,
+     "e": 0.6177
+    },
+    "by_previous_grade": {
+     "estimate": 0.5481466088771968,
+     "low": 0.4889842352846053,
+     "high": 0.608762550724489,
+     "p_above": 0.058,
+     "worse": 584,
+     "unchanged_in_strata": 4193,
+     "ceiling": 0.577291834328812
+    },
+    "steps": {
+     "one": {
+      "estimate": 0.47179992649234664,
+      "low": 0.3705555757066606,
+      "high": 0.5911265461631008,
+      "p_above": 0.6455,
+      "worse": 166,
+      "unchanged_in_strata": 4132,
+      "ceiling": 0.567012926171985
+     },
+     "two_or_more": {
+      "estimate": 0.5946760540860606,
+      "low": 0.5507433061103338,
+      "high": 0.6465557855131209,
+      "p_above": 0.0,
+      "worse": 418,
+      "unchanged_in_strata": 3386,
+      "ceiling": 0.580935103066927
+     }
+    },
+    "classes": {
+     "extent": {
+      "estimate": 0.45193904363841886,
+      "low": 0.34789738716392565,
+      "high": 0.5898293475876044,
+      "p_above": 0.683,
+      "worse": 121,
+      "unchanged_in_strata": 4044,
+      "ceiling": 0.5701315605288145
+     },
+     "depth": {
+      "estimate": 0.5941956408864775,
+      "low": 0.5487709631393821,
+      "high": 0.6485399104243083,
+      "p_above": 0.0,
+      "worse": 400,
+      "unchanged_in_strata": 3386,
+      "ceiling": 0.5780099381926591
+     },
+     "both": {
+      "estimate": 0.6354028530632002,
+      "low": 0.48814934954705336,
+      "high": 0.8653631519708208,
+      "p_above": 0.03768844221105527,
+      "worse": 9,
+      "unchanged_in_strata": 2707,
+      "ceiling": 0.6616325
+     }
+    },
+    "focus": {
+     "estimate": 0.4926613089801746,
+     "low": 0.422483782593046,
+     "high": 0.5935802344233823,
+     "p_above": 0.48,
+     "worse": 284,
+     "unchanged_in_strata": 3127,
+     "ceiling": 0.5810621883009021
+    },
+    "other": {
+     "estimate": 0.6177639019984482,
+     "low": 0.5462489135825923,
+     "high": 0.678526083250606,
+     "p_above": 0.0005,
+     "worse": 300,
+     "unchanged_in_strata": 1066,
+     "ceiling": 0.5725611788555067
+    },
+    "difference": {
+     "estimate": 0.12510259301827364,
+     "low": -0.006012490134041567,
+     "high": 0.21785346761121427,
+     "p_above": 0.034
+    },
+    "transitions": {
+     "a>b": 3,
+     "a>c": 1,
+     "a>d": 7,
+     "a>e": 1,
+     "b>b": 3315,
+     "b>c": 46,
+     "b>d": 391,
+     "b>e": 9,
+     "c>c": 88,
+     "c>d": 42,
+     "c>e": 9,
+     "d>d": 810,
+     "d>e": 75,
+     "e>e": 148
+    }
+   },
+   "ひびわれ": {
+    "damages": 1257,
+    "noise_pairs": 4835,
+    "mean_visible_severity_by_grade": {
+     "a": 0.1947,
+     "b": 0.3675,
+     "c": 0.4877,
+     "d": 0.6125,
+     "e": 0.5501
+    },
+    "by_previous_grade": {
+     "estimate": 0.6442512748346315,
+     "low": 0.5792490495663314,
+     "high": 0.7091588757304809,
+     "p_above": 0.0,
+     "worse": 207,
+     "unchanged_in_strata": 894,
+     "ceiling": 0.633180952099233
+    },
+    "steps": {
+     "one": {
+      "estimate": 0.6351178596142819,
+      "low": 0.5727362131497797,
+      "high": 0.7006542249576736,
+      "p_above": 0.0,
+      "worse": 161,
+      "unchanged_in_strata": 888,
+      "ceiling": 0.6146424211498449
+     },
+     "two_or_more": {
+      "estimate": 0.722400280349653,
+      "low": 0.5908596657315979,
+      "high": 0.8420177335404092,
+      "p_above": 0.002,
+      "worse": 46,
+      "unchanged_in_strata": 302,
+      "ceiling": 0.768530319118285
+     }
+    }
+   }
+  }
+ }
+}

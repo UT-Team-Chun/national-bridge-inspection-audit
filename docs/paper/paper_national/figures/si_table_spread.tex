@@ -1,0 +1,36 @@
+% written by scripts/table_si_spread.py from docs/research/measurements/flagship_round2_extras.json
+\begin{sidewaystable}[p]
+\singlespacing
+\centering
+\caption{\textbf{Between-site spread in recorded worsening, and what the photographs say about it.} Descriptive, after the pre-registered tests; fine-tuned rater. Damage pairs recorded worse or unchanged, with recorded worsening as the outcome and, as offset, the cohort's rate of recorded worsening for the damage's type and previous grade, with each office's own intercept. \emph{SD}: maximum-likelihood standard deviation (log-odds) of a random intercept of site units, with its profile-likelihood 95\% interval, from the records alone and with the damage's visible change added. \emph{ICC}: the latent intraclass correlation $\tau^2/(\tau^2+\pi^2/3)$ of the records-only model. \emph{Slopes} (log-odds per unit of visible change) come from a between--within contextual logistic model with the same offset and penalized office intercepts (no site random intercept), in which a site's mean visible change gives the between-site slope and each damage's departure from its site's mean the within-site slope (95\% intervals from 2,000 bootstraps over site units within regions). \emph{Reliability}: Spearman--Brown split-half reliability of a site's mean visible change, averaged over 200 random splits, on sites with at least four pairs (their number in parentheses). \emph{r}: correlation over the same sites between the records-only model's empirical-Bayes site intercepts (estimated once on the full cohort) and the sites' mean visible change (no value where the SD is 0). In the Kanto confirmation half, adding each bridge's age, kind and emergency-route class gave an SD of 0.49 (0.21--0.79) for all types and 0.50 (0.00--1.04) for corrosion, and adding them with the visible change 0.51 (0.24--0.81) and 0.54 (0.00--1.11); with 84 site units and 11 offices this check has little power.}
+\label{tab:si_spread}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrlllllll}
+\toprule
+& Damages & Units & \multicolumn{3}{c}{Site intercept} & \multicolumn{2}{c}{Contextual logit slopes} & \multicolumn{2}{c}{Site means (sites $\geq$4 pairs)} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Type & / worse & / offices & SD, records & ICC & SD, with visible change & Within sites & Between sites & Reliability (sites) & $r$ \\
+\midrule
+\multicolumn{10}{l}{\emph{Kanto, confirmation half}} \\
+\quad All types & 3,261 / 290 & 84 / 11 & 0.40 (0.01--0.70) & 0.05 & 0.44 (0.12--0.74) & 1.49 (0.98--2.23) & 1.25 ($-$2.81 to 8.12) & 0.20 (77) & 0.04 ($-$0.19 to 0.27) \\
+\quad Corrosion & 660 / 134 & 54 / 11 & 0.57 (0.00--1.11) & 0.09 & 0.67 (0.18--1.23) & 2.74 (1.76--4.16) & $-$5.63 ($-$12.02 to 1.51) & 0.16 (40) & $-$0.30 ($-$0.54 to $-$0.02) \\
+\quad Concrete cracking & 599 / 31 & 72 / 11 & 0.00 (0.00--0.95) & 0.00 & 0.00 (0.00--1.06) & 4.42 (2.29--7.55) & 1.36 ($-$3.14 to 8.76) & 0.61 (38) & -- \\
+\addlinespace[2pt]
+\multicolumn{10}{l}{\emph{Chubu}} \\
+\quad All types & 5,076 / 596 & 235 / 11 & 0.93 (0.71--1.20) & 0.21 & 0.92 (0.70--1.19) & 1.36 (0.62--2.21) & 3.01 (0.68--5.63) & 0.20 (152) & 0.20 (0.06--0.34) \\
+\quad Corrosion & 1,004 / 344 & 126 / 11 & 1.30 (0.93--1.78) & 0.34 & 1.30 (0.93--1.79) & 0.27 ($-$0.75 to 1.30) & 0.70 ($-$2.73 to 4.09) & 0.47 (62) & 0.22 ($-$0.03 to 0.47) \\
+\quad Concrete cracking & 823 / 134 & 110 / 11 & 0.85 (0.50--1.39) & 0.18 & 0.84 (0.51--1.33) & 4.71 (2.34--8.24) & 5.33 ($-$0.86 to 12.24) & 0.30 (38) & 0.27 (0.06--0.52) \\
+\addlinespace[2pt]
+\multicolumn{10}{l}{\emph{FY2024, nine regions}} \\
+\quad All types & 11,611 / 1,218 & 639 / 76 & 1.13 (0.96--1.31) & 0.28 & 1.12 (0.96--1.31) & 0.63 (0.17--1.20) & $-$0.06 ($-$4.33 to 3.21) & 0.19 (341) & 0.07 ($-$0.02 to 0.18) \\
+\quad Corrosion & 4,945 / 584 & 299 / 67 & 1.54 (1.24--1.91) & 0.42 & 1.53 (1.24--1.91) & 0.66 (0.10--1.41) & $-$1.56 ($-$9.35 to 4.93) & 0.51 (123) & 0.09 ($-$0.16 to 0.34) \\
+\quad Concrete cracking & 1,188 / 207 & 326 / 66 & 0.89 (0.56--1.26) & 0.19 & 0.87 (0.54--1.25) & 1.31 (0.09--2.72) & 4.32 (2.40--7.63) & 0.45 (94) & 0.18 (0.02--0.34) \\
+\addlinespace[2pt]
+\multicolumn{10}{l}{\emph{FY2025 cohort}} \\
+\quad All types & 20,719 / 2,105 & 1,026 / 97 & 1.00 (0.87--1.14) & 0.23 & 1.00 (0.88--1.15) & 1.01 (0.75--1.33) & 3.43 (1.65--5.14) & 0.33 (542) & 0.12 (0.03--0.21) \\
+\quad Corrosion & 6,320 / 836 & 396 / 79 & 1.31 (1.08--1.58) & 0.34 & 1.32 (1.09--1.59) & 1.08 (0.66--1.66) & 3.68 ($-$0.11 to 6.30) & 0.64 (191) & 0.13 ($-$0.01 to 0.26) \\
+\quad Concrete cracking & 2,686 / 306 & 527 / 82 & 0.50 (0.23--0.77) & 0.07 & 0.50 (0.23--0.77) & 2.53 (1.61--3.52) & 3.20 (1.74--4.98) & 0.26 (193) & 0.11 ($-$0.04 to 0.25) \\
+\bottomrule
+\end{tabular}
+\end{sidewaystable}

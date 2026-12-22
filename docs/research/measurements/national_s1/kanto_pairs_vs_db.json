@@ -1,0 +1,19 @@
+{
+ "bridges_matched_to_db": 30,
+ "bridges_with_pairs": 30,
+ "totals": {
+  "pdf": {
+   "same": 522,
+   "better": 72,
+   "worse": 34
+  },
+  "db": {
+   "same": 521,
+   "better": 71,
+   "worse": 34
+  }
+ },
+ "bridges_equal": 28,
+ "bridges_pdf_more": 2,
+ "bridges_db_more": 0
+}

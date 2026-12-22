@@ -1,0 +1,274 @@
+{
+ "kind": "marks",
+ "half": "all",
+ "pairs": 7692,
+ "pairs_without_detection": 0,
+ "photos": {
+  "detected": 42161,
+  "unparsed": 96,
+  "any": 27652,
+  "number": 21131,
+  "answer": 41
+ },
+ "pairs_flagged": {
+  "any": 5931,
+  "number": 4427,
+  "answer": 24
+ },
+ "raters": {
+  "E7": {
+   "damages": 7692,
+   "all": {
+    "pairs": 7692,
+    "corrosion": {
+     "estimate": 0.5657505285412262,
+     "low": 0.4913389734451364,
+     "high": 0.6478834660329819,
+     "p_above": 0.046
+    },
+    "cracking": {
+     "estimate": 0.7013246539436345,
+     "low": 0.6090925473631587,
+     "high": 0.814264359474192,
+     "p_above": 0.0
+    },
+    "repair": {
+     "estimate": 0.7600208367463958,
+     "low": 0.7280310905556023,
+     "high": 0.7877927394236373,
+     "p_above": 0.0
+    }
+   },
+   "without_any": {
+    "pairs": 1761,
+    "corrosion": {
+     "estimate": 0.5269213982462405,
+     "low": 0.4299434510717573,
+     "high": 0.6652889792193195,
+     "p_above": 0.267
+    },
+    "cracking": {
+     "estimate": 0.6444444444444445,
+     "low": 0.45,
+     "high": 1.0,
+     "p_above": 0.08188976377952756
+    },
+    "repair": {
+     "estimate": 0.737121395289138,
+     "low": 0.6749478395254079,
+     "high": 0.784884279157877,
+     "p_above": 0.0
+    }
+   },
+   "without_number": {
+    "pairs": 3265,
+    "corrosion": {
+     "estimate": 0.5292547382726236,
+     "low": 0.4490905813206291,
+     "high": 0.6366633977963095,
+     "p_above": 0.2275
+    },
+    "cracking": {
+     "estimate": 0.650105708245243,
+     "low": 0.4061111111111111,
+     "high": 0.9,
+     "p_above": 0.09984947315604616
+    },
+    "repair": {
+     "estimate": 0.7450613119568236,
+     "low": 0.697976892561433,
+     "high": 0.7818256485654804,
+     "p_above": 0.0
+    }
+   },
+   "without_answer": {
+    "pairs": 7668,
+    "corrosion": {
+     "estimate": 0.5657505285412262,
+     "low": 0.4913389734451364,
+     "high": 0.6478834660329819,
+     "p_above": 0.046
+    },
+    "cracking": {
+     "estimate": 0.7016715116279071,
+     "low": 0.6091075710030441,
+     "high": 0.8146952645973721,
+     "p_above": 0.0
+    },
+    "repair": {
+     "estimate": 0.7611213293696794,
+     "low": 0.7289568627887654,
+     "high": 0.7890410855507072,
+     "p_above": 0.0
+    }
+   },
+   "flagged_share": {
+    "worse": {
+     "pairs": 596,
+     "any": 0.8054,
+     "number": 0.6107,
+     "answer": 0.0
+    },
+    "same": {
+     "pairs": 4480,
+     "any": 0.7984,
+     "number": 0.6217,
+     "answer": 0.004
+    },
+    "better": {
+     "pairs": 2616,
+     "any": 0.7164,
+     "number": 0.4885,
+     "answer": 0.0023
+    }
+   },
+   "flagged_share_by_type": {
+    "corrosion": {
+     "pairs": 1749,
+     "any": 0.6392,
+     "number": 0.3499,
+     "answer": 0.0006
+    },
+    "cracking": {
+     "pairs": 916,
+     "any": 0.9705,
+     "number": 0.9247,
+     "answer": 0.0011
+    },
+    "other": {
+     "pairs": 5027,
+     "any": 0.7806,
+     "number": 0.5904,
+     "answer": 0.0044
+    }
+   }
+  },
+  "E14": {
+   "damages": 7692,
+   "all": {
+    "pairs": 7692,
+    "corrosion": {
+     "estimate": 0.5721392706131079,
+     "low": 0.4975470053505259,
+     "high": 0.6529782564216877,
+     "p_above": 0.0285
+    },
+    "cracking": {
+     "estimate": 0.6897569482052726,
+     "low": 0.6105268692279883,
+     "high": 0.792715197500861,
+     "p_above": 0.0
+    },
+    "repair": {
+     "estimate": 0.774255184441896,
+     "low": 0.7448424184754724,
+     "high": 0.8009212558876913,
+     "p_above": 0.0
+    }
+   },
+   "without_any": {
+    "pairs": 1761,
+    "corrosion": {
+     "estimate": 0.535392611990636,
+     "low": 0.43091151042444154,
+     "high": 0.6816655207295658,
+     "p_above": 0.2415
+    },
+    "cracking": {
+     "estimate": 0.5944444444444444,
+     "low": 0.37679929266136164,
+     "high": 1.0,
+     "p_above": 0.2136482939632546
+    },
+    "repair": {
+     "estimate": 0.7463628277111634,
+     "low": 0.6797691327105708,
+     "high": 0.7985239315553253,
+     "p_above": 0.0
+    }
+   },
+   "without_number": {
+    "pairs": 3265,
+    "corrosion": {
+     "estimate": 0.5363348460213071,
+     "low": 0.4521981696455507,
+     "high": 0.6508668258071081,
+     "p_above": 0.197
+    },
+    "cracking": {
+     "estimate": 0.638477801268499,
+     "low": 0.4874510656807309,
+     "high": 0.9120538720538721,
+     "p_above": 0.042147516307074764
+    },
+    "repair": {
+     "estimate": 0.7609351782037207,
+     "low": 0.7137509213469683,
+     "high": 0.7988811207613906,
+     "p_above": 0.0
+    }
+   },
+   "without_answer": {
+    "pairs": 7668,
+    "corrosion": {
+     "estimate": 0.5721392706131079,
+     "low": 0.4975470053505259,
+     "high": 0.6529782564216877,
+     "p_above": 0.0285
+    },
+    "cracking": {
+     "estimate": 0.6904666348490108,
+     "low": 0.6110385357073274,
+     "high": 0.7935307347481733,
+     "p_above": 0.0
+    },
+    "repair": {
+     "estimate": 0.7751359715331338,
+     "low": 0.7456530142992981,
+     "high": 0.8021666119964233,
+     "p_above": 0.0
+    }
+   },
+   "flagged_share": {
+    "worse": {
+     "pairs": 596,
+     "any": 0.8054,
+     "number": 0.6107,
+     "answer": 0.0
+    },
+    "same": {
+     "pairs": 4480,
+     "any": 0.7984,
+     "number": 0.6217,
+     "answer": 0.004
+    },
+    "better": {
+     "pairs": 2616,
+     "any": 0.7164,
+     "number": 0.4885,
+     "answer": 0.0023
+    }
+   },
+   "flagged_share_by_type": {
+    "corrosion": {
+     "pairs": 1749,
+     "any": 0.6392,
+     "number": 0.3499,
+     "answer": 0.0006
+    },
+    "cracking": {
+     "pairs": 916,
+     "any": 0.9705,
+     "number": 0.9247,
+     "answer": 0.0011
+    },
+    "other": {
+     "pairs": 5027,
+     "any": 0.7806,
+     "number": 0.5904,
+     "answer": 0.0044
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+"Source Data, Supplementary Fig. 4a"
+Panel,"Kanto: shares of damages recorded worse, unchanged and better whose visible change exceeds the same-inspection noise floor upward (looks heavier) or downward (looks milder) (Fine-tuned rater (internal key E7))"
+Units,share of damages (%)
+n,"8,222 damages (column 'Damages' per recorded change)"
+Generating script,docs/paper/paper_national/scripts/fig_floor_shares.py
+Input files,docs/research/measurements/national_s1/explore_visible_shares/kanto.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,Intervals from site-unit bootstraps.
+Note,Noise floor: 90th percentile of the absolute difference in visible severity between two photographs of one damage at the same inspection.
+
+Recorded change,Damages,Direction,Share estimate (%),95% CI low (%),95% CI high (%)
+Recorded worse,548,Looks heavier,4.37956204379562,2.2647919268950103,6.614951147166269
+Recorded worse,548,Looks milder,2.737226277372263,0.0,6.7092913204666305
+Recorded unchanged,7099,Looks heavier,2.338357515142978,1.95691251214064,2.782534275803226
+Recorded unchanged,7099,Looks milder,3.634314692210171,2.9978165603816507,4.2361474304966285
+Recorded better,575,Looks heavier,1.0434782608695654,0.20161290322580644,2.1740040783628274
+Recorded better,575,Looks milder,36.347826086956516,31.32068158549071,41.29692832764505

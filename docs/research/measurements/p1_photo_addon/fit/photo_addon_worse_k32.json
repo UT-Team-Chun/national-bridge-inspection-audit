@@ -1,0 +1,132 @@
+{
+ "roles": [
+  "fit"
+ ],
+ "outcome": "worse",
+ "components": 32,
+ "keys_in_outcome": 42341,
+ "keys_with_photo": 13020,
+ "units": 128,
+ "n": 13020,
+ "events": 667,
+ "groups": 128,
+ "group": "unit",
+ "rate": 0.05123,
+ "models": {
+  "record": {
+   "auroc": {
+    "estimate": 0.75361,
+    "low": 0.72476,
+    "high": 0.7781
+   },
+   "log_loss": {
+    "estimate": 0.20441,
+    "low": 0.17318,
+    "high": 0.24525
+   },
+   "brier": {
+    "estimate": 0.04899,
+    "low": 0.04137,
+    "high": 0.05825
+   },
+   "calibration_slope": {
+    "estimate": 0.46658,
+    "low": 0.40784,
+    "high": 0.52726
+   },
+   "calibration_intercept": {
+    "estimate": 0.46299,
+    "low": 0.19097,
+    "high": 0.78285
+   }
+  },
+  "record_photo": {
+   "auroc": {
+    "estimate": 0.76692,
+    "low": 0.743,
+    "high": 0.79019
+   },
+   "log_loss": {
+    "estimate": 0.20815,
+    "low": 0.1737,
+    "high": 0.2518
+   },
+   "brier": {
+    "estimate": 0.04826,
+    "low": 0.04029,
+    "high": 0.05803
+   },
+   "calibration_slope": {
+    "estimate": 0.52471,
+    "low": 0.46338,
+    "high": 0.59979
+   },
+   "calibration_intercept": {
+    "estimate": 0.94838,
+    "low": 0.72886,
+    "high": 1.19137
+   }
+  }
+ },
+ "differences": {
+  "record_photo_minus_record": {
+   "auroc": {
+    "estimate": 0.01331,
+    "low": -0.00504,
+    "high": 0.03303
+   },
+   "log_loss": {
+    "estimate": 0.00374,
+    "low": -0.00459,
+    "high": 0.01216
+   },
+   "brier": {
+    "estimate": -0.00073,
+    "low": -0.00208,
+    "high": 0.00077
+   }
+  }
+ },
+ "pass_marks": {
+  "record_photo_minus_record": {
+   "auroc_gain": 0.01331,
+   "auroc_gain_met": false,
+   "log_loss_reduction": -0.0183,
+   "log_loss_reduction_met": false,
+   "slope": 0.5247,
+   "slope_in_range": false
+  }
+ },
+ "by_type": {
+  "ひびわれ": {
+   "n": 3979,
+   "events": 155,
+   "record": 0.699,
+   "record_photo": 0.7094
+  },
+  "腐食": {
+   "n": 2358,
+   "events": 146,
+   "record": 0.7076,
+   "record_photo": 0.7267
+  },
+  "防食機能の劣化": {
+   "n": 807,
+   "events": 95,
+   "record": 0.5356,
+   "record_photo": 0.5658
+  },
+  "舗装の異常": {
+   "n": 222,
+   "events": 66,
+   "record": 0.5508,
+   "record_photo": 0.533
+  },
+  "剥離・鉄筋露出": {
+   "n": 1508,
+   "events": 50,
+   "record": 0.794,
+   "record_photo": 0.783
+  }
+ }
+}

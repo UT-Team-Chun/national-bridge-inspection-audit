@@ -1,0 +1,28 @@
+"Source Data, Supplementary Fig. 2a"
+Panel,AUROC for recorded corrosion worsening by region (Fine-tuned rater (internal key E7)): FY2024 reports (exploratory) and FY2025 cohort of new bridges (confirmatory)
+Units,"AUROC (dimensionless, 0 to 1)"
+n,recorded corrosion worsenings per region and cohort (column 'n'); cells with n < 15 have no symbol
+Generating script,docs/paper/paper_national/scripts/fig_corrosion.py
+Input files,docs/research/measurements/national_s1/explore_regions/regions.json; docs/research/measurements/national_s1/explore_regions/0/audit.json; docs/research/measurements/national_s1/explore_regions/1/audit.json; docs/research/measurements/national_s1/explore_regions/2/audit.json; docs/research/measurements/national_s1/explore_regions/3/audit.json; docs/research/measurements/national_s1/explore_regions/4/audit.json; docs/research/measurements/national_s1/explore_regions/5/audit.json; docs/research/measurements/national_s1/explore_regions/6/audit.json; docs/research/measurements/national_s1/explore_regions/7/audit.json; docs/research/measurements/national_s1/explore_regions/8/audit.json; docs/research/measurements/national_s1_confirm/contrast.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,Within-region site-unit bootstrap intervals.
+
+Region,Focus region (Hokkaido or Shikoku),Cohort,n (recorded worsenings),AUROC estimate,95% CI low,95% CI high,Plotted
+Hokkaido,yes,FY2024 reports (exploration),149,0.4582656659369056,0.3255775126763776,0.5999296592271572,yes
+Hokkaido,yes,FY2025 cohort (confirmation),478,0.6200641090673956,0.572712913575115,0.6641776472630398,yes
+Tohoku,no,FY2024 reports (exploration),,,,,no (n < 15)
+Tohoku,no,FY2025 cohort (confirmation),17,0.564878892733564,0.38218749999999996,0.75,yes
+Hokuriku,no,FY2024 reports (exploration),48,0.655448717948718,0.5602762213659502,0.7357033577803893,yes
+Hokuriku,no,FY2025 cohort (confirmation),,,,,no (n < 15)
+Chubu,no,FY2024 reports (exploration),43,0.6371641454052834,0.5779726834952942,0.8856845238095238,yes
+Chubu,no,FY2025 cohort (confirmation),32,0.6440183080808081,0.5252013207237087,0.7694266631370176,yes
+Kinki,no,FY2024 reports (exploration),43,0.5895712209302326,0.4321305418719212,0.7169114843193155,yes
+Kinki,no,FY2025 cohort (confirmation),55,0.5565151515151515,0.3990363943488944,0.6860115921785274,yes
+Chugoku,no,FY2024 reports (exploration),79,0.6336146272855133,0.48250996403308155,0.7755347471424772,yes
+Chugoku,no,FY2025 cohort (confirmation),24,0.6083333333333333,0.1111111111111111,0.9609640522875814,yes
+Shikoku,yes,FY2024 reports (exploration),135,0.4385145784081954,0.3435349843424892,0.631770407099563,yes
+Shikoku,yes,FY2025 cohort (confirmation),160,0.49292582417582415,0.40567676768591804,0.5733086515403424,yes
+Kyushu,no,FY2024 reports (exploration),19,0.6937979370536894,0.5407202236276784,0.7982389419286521,yes
+Kyushu,no,FY2025 cohort (confirmation),35,0.6004793863854266,0.45540430052249437,0.7839935581062708,yes
+Okinawa,no,FY2024 reports (exploration),62,0.5576673691035825,0.48160424061379503,0.6107005966749219,yes
+Okinawa,no,FY2025 cohort (confirmation),28,0.6495535714285715,0.5568466962790142,0.7244793239202303,yes

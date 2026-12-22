@@ -1,0 +1,865 @@
+{
+  "photographs": 900,
+  "raters": {
+    "E7": {
+      "dechalk_minus_orig": {
+        "overall": {
+          "n": 900,
+          "mean": -0.006296296296296296,
+          "low": -0.023524615375502832,
+          "high": 0.010496515224054686
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": -0.01625,
+            "low": -0.03528674991825983,
+            "high": 0.0025354305236779152
+          },
+          "腐食": {
+            "n": 300,
+            "mean": 0.013611111111111114,
+            "low": -0.020088601504407784,
+            "high": 0.04633237283309664
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.2577777777777778
+      },
+      "margin_crop_minus_orig": {
+        "overall": {
+          "n": 900,
+          "mean": 0.0006481481481481476,
+          "low": -0.013626600160151891,
+          "high": 0.015117690103702293
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": -0.0033333333333333335,
+            "low": -0.018853467400386067,
+            "high": 0.012520742131636108
+          },
+          "腐食": {
+            "n": 300,
+            "mean": 0.00861111111111111,
+            "low": -0.02159516309707316,
+            "high": 0.039092981417899964
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.20222222222222222
+      },
+      "anchoring_w05_minus_w01": {
+        "overall": {
+          "n": 900,
+          "mean": 0.13916666666666666,
+          "low": 0.11860723682875522,
+          "high": 0.15932098381070983
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": 0.18708333333333332,
+            "low": 0.1665095750095432,
+            "high": 0.20819008096635575
+          },
+          "腐食": {
+            "n": 300,
+            "mean": 0.043333333333333335,
+            "low": 0.017925344948039476,
+            "high": 0.06939295521757498
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.39
+      },
+      "w05_minus_orig": {
+        "overall": {
+          "n": 900,
+          "mean": 0.08537037037037036,
+          "low": 0.062360180687325004,
+          "high": 0.10758337357766008
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": 0.14375,
+            "low": 0.12185831309187818,
+            "high": 0.16593266013292607
+          },
+          "腐食": {
+            "n": 300,
+            "mean": -0.03138888888888889,
+            "low": -0.06534405277718126,
+            "high": 0.002857918018505144
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.3466666666666667
+      },
+      "w01_minus_orig": {
+        "overall": {
+          "n": 900,
+          "mean": -0.05379629629629629,
+          "low": -0.06983439954867691,
+          "high": -0.03966600116838613
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": -0.043333333333333335,
+            "low": -0.05977404825454801,
+            "high": -0.0260227538263816
+          },
+          "腐食": {
+            "n": 300,
+            "mean": -0.07472222222222222,
+            "low": -0.10372499170474941,
+            "high": -0.04651620179347528
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.31555555555555553
+      },
+      "grade_discrimination_by_version": {
+        "orig": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.5204,
+            "auroc_severe_de": 0.7641,
+            "auroc_c_or_worse": 0.7622
+          },
+          "腐食": {
+            "n": 300,
+            "n_severe_de": 102,
+            "n_c_or_worse": 113,
+            "spearman_with_grade": 0.3038,
+            "auroc_severe_de": 0.6252,
+            "auroc_c_or_worse": 0.62
+          }
+        },
+        "dechalk": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.3138,
+            "auroc_severe_de": 0.6642,
+            "auroc_c_or_worse": 0.6526
+          },
+          "腐食": {
+            "n": 300,
+            "n_severe_de": 102,
+            "n_c_or_worse": 113,
+            "spearman_with_grade": 0.2667,
+            "auroc_severe_de": 0.6121,
+            "auroc_c_or_worse": 0.6022
+          }
+        },
+        "chalk_w01": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.4269,
+            "auroc_severe_de": 0.6889,
+            "auroc_c_or_worse": 0.7503
+          },
+          "腐食": {
+            "n": 300,
+            "n_severe_de": 102,
+            "n_c_or_worse": 113,
+            "spearman_with_grade": 0.2734,
+            "auroc_severe_de": 0.6124,
+            "auroc_c_or_worse": 0.6015
+          }
+        },
+        "chalk_w05": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.4086,
+            "auroc_severe_de": 0.6772,
+            "auroc_c_or_worse": 0.6743
+          },
+          "腐食": {
+            "n": 300,
+            "n_severe_de": 102,
+            "n_c_or_worse": 113,
+            "spearman_with_grade": 0.2762,
+            "auroc_severe_de": 0.6151,
+            "auroc_c_or_worse": 0.6155
+          }
+        },
+        "margin_crop": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.5102,
+            "auroc_severe_de": 0.7526,
+            "auroc_c_or_worse": 0.7613
+          },
+          "腐食": {
+            "n": 300,
+            "n_severe_de": 102,
+            "n_c_or_worse": 113,
+            "spearman_with_grade": 0.2956,
+            "auroc_severe_de": 0.6353,
+            "auroc_c_or_worse": 0.6248
+          }
+        }
+      }
+    },
+    "E14": {
+      "dechalk_minus_orig": {
+        "overall": {
+          "n": 900,
+          "mean": -0.027129629629629632,
+          "low": -0.0463555537277293,
+          "high": -0.0072551325077204925
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": -0.028333333333333332,
+            "low": -0.048414023372287146,
+            "high": -0.007992753335338415
+          },
+          "腐食": {
+            "n": 300,
+            "mean": -0.024722222222222222,
+            "low": -0.06225482430875576,
+            "high": 0.013392261739372031
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.25666666666666665
+      },
+      "margin_crop_minus_orig": {
+        "overall": {
+          "n": 900,
+          "mean": -0.0044444444444444444,
+          "low": -0.017304943419607883,
+          "high": 0.009626530589595823
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": 0.0004166666666666667,
+            "low": -0.014798757894421026,
+            "high": 0.015340325929408075
+          },
+          "腐食": {
+            "n": 300,
+            "mean": -0.014166666666666666,
+            "low": -0.040316671176046176,
+            "high": 0.012638297077072553
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.20555555555555555
+      },
+      "anchoring_w05_minus_w01": {
+        "overall": {
+          "n": 900,
+          "mean": 0.14712962962962964,
+          "low": 0.12759748803420548,
+          "high": 0.16744441900691898
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": 0.18958333333333333,
+            "low": 0.16875860821565422,
+            "high": 0.21118423456339055
+          },
+          "腐食": {
+            "n": 300,
+            "mean": 0.06222222222222223,
+            "low": 0.03940583136742775,
+            "high": 0.08816452280548023
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.40444444444444444
+      },
+      "w05_minus_orig": {
+        "overall": {
+          "n": 900,
+          "mean": 0.09046296296296297,
+          "low": 0.06945691023759683,
+          "high": 0.11139433546869285
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": 0.14666666666666667,
+            "low": 0.12374156577395408,
+            "high": 0.170197648904526
+          },
+          "腐食": {
+            "n": 300,
+            "mean": -0.021944444444444447,
+            "low": -0.04594675731992867,
+            "high": 0.0016897676786375385
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.33444444444444443
+      },
+      "w01_minus_orig": {
+        "overall": {
+          "n": 900,
+          "mean": -0.056666666666666664,
+          "low": -0.07537775991108903,
+          "high": -0.03919395803553196
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": -0.042916666666666665,
+            "low": -0.0611901695196942,
+            "high": -0.023877693226826115
+          },
+          "腐食": {
+            "n": 300,
+            "mean": -0.08416666666666668,
+            "low": -0.11601066022182255,
+            "high": -0.05395506074932648
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.32666666666666666
+      },
+      "grade_discrimination_by_version": {
+        "orig": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.4926,
+            "auroc_severe_de": 0.7535,
+            "auroc_c_or_worse": 0.7474
+          },
+          "腐食": {
+            "n": 300,
+            "n_severe_de": 102,
+            "n_c_or_worse": 113,
+            "spearman_with_grade": 0.34,
+            "auroc_severe_de": 0.6492,
+            "auroc_c_or_worse": 0.6433
+          }
+        },
+        "dechalk": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.2848,
+            "auroc_severe_de": 0.643,
+            "auroc_c_or_worse": 0.6496
+          },
+          "腐食": {
+            "n": 300,
+            "n_severe_de": 102,
+            "n_c_or_worse": 113,
+            "spearman_with_grade": 0.2702,
+            "auroc_severe_de": 0.6077,
+            "auroc_c_or_worse": 0.6105
+          }
+        },
+        "chalk_w01": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.4223,
+            "auroc_severe_de": 0.6884,
+            "auroc_c_or_worse": 0.7477
+          },
+          "腐食": {
+            "n": 300,
+            "n_severe_de": 102,
+            "n_c_or_worse": 113,
+            "spearman_with_grade": 0.2351,
+            "auroc_severe_de": 0.5906,
+            "auroc_c_or_worse": 0.5826
+          }
+        },
+        "chalk_w05": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.3966,
+            "auroc_severe_de": 0.674,
+            "auroc_c_or_worse": 0.6701
+          },
+          "腐食": {
+            "n": 300,
+            "n_severe_de": 102,
+            "n_c_or_worse": 113,
+            "spearman_with_grade": 0.2977,
+            "auroc_severe_de": 0.6295,
+            "auroc_c_or_worse": 0.622
+          }
+        },
+        "margin_crop": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.4995,
+            "auroc_severe_de": 0.7474,
+            "auroc_c_or_worse": 0.7545
+          },
+          "腐食": {
+            "n": 300,
+            "n_severe_de": 102,
+            "n_c_or_worse": 113,
+            "spearman_with_grade": 0.3571,
+            "auroc_severe_de": 0.6681,
+            "auroc_c_or_worse": 0.6665
+          }
+        }
+      }
+    },
+    "G4": {
+      "dechalk_minus_orig": {
+        "overall": {
+          "n": 900,
+          "mean": -0.010833333333333335,
+          "low": -0.02564369658119658,
+          "high": 0.004248927577635936
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": -0.007083333333333333,
+            "low": -0.02436044730392157,
+            "high": 0.010819444366947699
+          },
+          "腐食": {
+            "n": 300,
+            "mean": -0.018333333333333333,
+            "low": -0.04626590943551048,
+            "high": 0.010088033264366107
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.2311111111111111
+      },
+      "margin_crop_minus_orig": {
+        "overall": {
+          "n": 900,
+          "mean": -0.001481481481481482,
+          "low": -0.013799416151666374,
+          "high": 0.011205620512277872
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": -0.00125,
+            "low": -0.013745811855670103,
+            "high": 0.010777783346698733
+          },
+          "腐食": {
+            "n": 300,
+            "mean": -0.001944444444444445,
+            "low": -0.035022865071711436,
+            "high": 0.029000889405841807
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.15333333333333332
+      },
+      "anchoring_w05_minus_w01": {
+        "overall": {
+          "n": 900,
+          "mean": 0.12064814814814814,
+          "low": 0.10469022321211235,
+          "high": 0.13712126750136452
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": 0.16958333333333334,
+            "low": 0.15106602110474857,
+            "high": 0.18976486963006028
+          },
+          "腐食": {
+            "n": 300,
+            "mean": 0.022777777777777775,
+            "low": 0.005079393417808052,
+            "high": 0.0423310148029249
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.3488888888888889
+      },
+      "w05_minus_orig": {
+        "overall": {
+          "n": 900,
+          "mean": 0.0649074074074074,
+          "low": 0.045418649315899805,
+          "high": 0.08413491955892984
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": 0.11958333333333333,
+            "low": 0.09999439461883408,
+            "high": 0.14128856973645246
+          },
+          "腐食": {
+            "n": 300,
+            "mean": -0.044444444444444446,
+            "low": -0.07375153523702725,
+            "high": -0.017268005283448847
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.2633333333333333
+      },
+      "w01_minus_orig": {
+        "overall": {
+          "n": 900,
+          "mean": -0.055740740740740743,
+          "low": -0.07121430230397621,
+          "high": -0.04023064093903059
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": -0.05,
+            "low": -0.07110375431550281,
+            "high": -0.029246008973288818
+          },
+          "腐食": {
+            "n": 300,
+            "mean": -0.06722222222222221,
+            "low": -0.09331676242889941,
+            "high": -0.04091451083638588
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.31333333333333335
+      },
+      "grade_discrimination_by_version": {
+        "orig": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.401,
+            "auroc_severe_de": 0.7265,
+            "auroc_c_or_worse": 0.6776
+          },
+          "腐食": {
+            "n": 300,
+            "n_severe_de": 102,
+            "n_c_or_worse": 113,
+            "spearman_with_grade": 0.2646,
+            "auroc_severe_de": 0.603,
+            "auroc_c_or_worse": 0.6003
+          }
+        },
+        "dechalk": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.2554,
+            "auroc_severe_de": 0.6451,
+            "auroc_c_or_worse": 0.6102
+          },
+          "腐食": {
+            "n": 300,
+            "n_severe_de": 102,
+            "n_c_or_worse": 113,
+            "spearman_with_grade": 0.2439,
+            "auroc_severe_de": 0.5787,
+            "auroc_c_or_worse": 0.5888
+          }
+        },
+        "chalk_w01": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.4017,
+            "auroc_severe_de": 0.6927,
+            "auroc_c_or_worse": 0.7286
+          },
+          "腐食": {
+            "n": 300,
+            "n_severe_de": 102,
+            "n_c_or_worse": 113,
+            "spearman_with_grade": 0.2567,
+            "auroc_severe_de": 0.5889,
+            "auroc_c_or_worse": 0.5869
+          }
+        },
+        "chalk_w05": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.3152,
+            "auroc_severe_de": 0.6518,
+            "auroc_c_or_worse": 0.6333
+          },
+          "腐食": {
+            "n": 300,
+            "n_severe_de": 102,
+            "n_c_or_worse": 113,
+            "spearman_with_grade": 0.2632,
+            "auroc_severe_de": 0.5896,
+            "auroc_c_or_worse": 0.5936
+          }
+        },
+        "margin_crop": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.4006,
+            "auroc_severe_de": 0.7184,
+            "auroc_c_or_worse": 0.6747
+          },
+          "腐食": {
+            "n": 300,
+            "n_severe_de": 102,
+            "n_c_or_worse": 113,
+            "spearman_with_grade": 0.3242,
+            "auroc_severe_de": 0.6342,
+            "auroc_c_or_worse": 0.6344
+          }
+        }
+      }
+    },
+    "Base": {
+      "dechalk_minus_orig": {
+        "overall": {
+          "n": 885,
+          "mean": -0.017325800376647837,
+          "low": -0.0262194896762958,
+          "high": -0.008638211382113821
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": -0.017083333333333332,
+            "low": -0.02803319560885102,
+            "high": -0.0068371212121212145
+          },
+          "腐食": {
+            "n": 285,
+            "mean": -0.01783625730994152,
+            "low": -0.03642272079772079,
+            "high": 0.0009025270758122728
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.44
+      },
+      "margin_crop_minus_orig": {
+        "overall": {
+          "n": 886,
+          "mean": 0.002915726109857035,
+          "low": -0.004914211138242867,
+          "high": 0.011039220139943583
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": 0.00125,
+            "low": -0.009386661233693422,
+            "high": 0.011906185919343806
+          },
+          "腐食": {
+            "n": 286,
+            "mean": 0.006410256410256411,
+            "low": -0.007663901354117462,
+            "high": 0.021169548910536212
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.4222222222222222
+      },
+      "anchoring_w05_minus_w01": {
+        "overall": {
+          "n": 898,
+          "mean": 0.07154788418708241,
+          "low": 0.05919538502984085,
+          "high": 0.08399047174282766
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": 0.10708333333333334,
+            "low": 0.09447152069530262,
+            "high": 0.11946965814433586
+          },
+          "腐食": {
+            "n": 298,
+            "mean": 0.0,
+            "low": -0.014756533030352216,
+            "high": 0.013986177069199456
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.5966666666666667
+      },
+      "w05_minus_orig": {
+        "overall": {
+          "n": 891,
+          "mean": -0.012439206883651327,
+          "low": -0.028203317003782844,
+          "high": 0.003244598765432077
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": 0.04041666666666666,
+            "low": 0.02772804453423892,
+            "high": 0.05258627664323178
+          },
+          "腐食": {
+            "n": 291,
+            "mean": -0.12142038946162656,
+            "low": -0.14667268041237114,
+            "high": -0.09354290557282516
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.6344444444444445
+      },
+      "w01_minus_orig": {
+        "overall": {
+          "n": 890,
+          "mean": -0.0846441947565543,
+          "low": -0.09506499077789007,
+          "high": -0.07401306204760151
+        },
+        "by_type": {
+          "ひびわれ": {
+            "n": 600,
+            "mean": -0.06666666666666667,
+            "low": -0.07765279484029484,
+            "high": -0.056727289021485244
+          },
+          "腐食": {
+            "n": 290,
+            "mean": -0.1218390804597701,
+            "low": -0.1439121379850162,
+            "high": -0.09879618079759328
+          }
+        },
+        "greedy_grade_or_type_flip_rate": 0.71
+      },
+      "grade_discrimination_by_version": {
+        "orig": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.0961,
+            "auroc_severe_de": 0.5376,
+            "auroc_c_or_worse": 0.551
+          },
+          "腐食": {
+            "n": 291,
+            "n_severe_de": 101,
+            "n_c_or_worse": 112,
+            "spearman_with_grade": 0.2941,
+            "auroc_severe_de": 0.6353,
+            "auroc_c_or_worse": 0.627
+          }
+        },
+        "dechalk": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.1631,
+            "auroc_severe_de": 0.5532,
+            "auroc_c_or_worse": 0.5817
+          },
+          "腐食": {
+            "n": 288,
+            "n_severe_de": 101,
+            "n_c_or_worse": 111,
+            "spearman_with_grade": 0.2213,
+            "auroc_severe_de": 0.5896,
+            "auroc_c_or_worse": 0.5883
+          }
+        },
+        "chalk_w01": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.0305,
+            "auroc_severe_de": 0.4915,
+            "auroc_c_or_worse": 0.5309
+          },
+          "腐食": {
+            "n": 298,
+            "n_severe_de": 101,
+            "n_c_or_worse": 112,
+            "spearman_with_grade": 0.2668,
+            "auroc_severe_de": 0.6192,
+            "auroc_c_or_worse": 0.6258
+          }
+        },
+        "chalk_w05": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.0615,
+            "auroc_severe_de": 0.4964,
+            "auroc_c_or_worse": 0.5548
+          },
+          "腐食": {
+            "n": 299,
+            "n_severe_de": 101,
+            "n_c_or_worse": 112,
+            "spearman_with_grade": 0.3141,
+            "auroc_severe_de": 0.6526,
+            "auroc_c_or_worse": 0.6575
+          }
+        },
+        "margin_crop": {
+          "ひびわれ": {
+            "n": 600,
+            "n_severe_de": 243,
+            "n_c_or_worse": 416,
+            "spearman_with_grade": 0.126,
+            "auroc_severe_de": 0.5514,
+            "auroc_c_or_worse": 0.553
+          },
+          "腐食": {
+            "n": 290,
+            "n_severe_de": 101,
+            "n_c_or_worse": 112,
+            "spearman_with_grade": 0.2825,
+            "auroc_severe_de": 0.6405,
+            "auroc_c_or_worse": 0.6246
+          }
+        }
+      }
+    }
+  },
+  "files_read": {
+    "E7": {
+      "greedy": [
+        "eval/chalkcf-e7/outputs.jsonl"
+      ],
+      "samples": []
+    },
+    "E14": {
+      "greedy": [
+        "eval/chalkcf-e14/outputs.jsonl"
+      ],
+      "samples": []
+    },
+    "G4": {
+      "greedy": [
+        "eval/chalkcf-g4/outputs.jsonl"
+      ]
+    },
+    "Base": {
+      "greedy": [
+        "eval/chalkcf-base/outputs.jsonl"
+      ]
+    }
+  }
+}

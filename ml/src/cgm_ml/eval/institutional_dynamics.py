@@ -1,0 +1,2203 @@
+r"""Institutional observation dynamics in national bridge-inspection ledgers.
+
+Quantifies four cross-modal and longitudinal mechanisms across Kanto, Chubu, National FY2024
+(registry) and National FY2025 (confirm2025):
+
+1. ``marks_and_chalk_forensics``: separates previous-cycle (t0) vs current-cycle (t1) physical
+   annotations (blackboards, chalk lines/text, physical crack scales, and OCR-extracted crack widths
+   in mm) across 260,764 photographs; tests whether frozen VLMs (E7, E14, and G4 where available)
+   detect cracking worsening on *digit-constant* pairs (where t0 and t1 chalk widths are equal or
+   absent, so OCR digits carry zero directional signal) versus pure OCR digit differences; and
+   cross-checks Kanto & National tabular measurement carry-over against on-site crack-scale usage
+   and photo chalk discrepancies.
+2. ``hierarchical_batch_decomposition``: decomposes within-office variance of recorded grade
+   worsening and exact measurement repetition into standard operational schedule tiers
+   (sub-office territory, inspection-month lot and site unit) versus individual bridges, including a
+   leave-one-bridge-out peer test controlling for office and bridge attributes.
+3. ``deterioration_curve_distortion``: estimates standard 5-year Markov transition matrices (NILIM
+   Tech Note 985 convention) and fundamental-matrix mean absorption times E[T_{b -> d/e}] (years to
+   severe state) on Kanto (1.29M-row element panel) and National 9-region matched element records,
+   comparing naive statutory matrices against low- vs high-carry-over office regimes, explicit
+   mover-stayer (sticky carry-over) observation-debiased matrices, and unified coating+corrosion
+   steel state spaces.
+4. ``soundness_and_policy_impact``: quantifies bridge-level Soundness III vs visual-severity
+   discordance across 1,909 Kanto and Chubu bridges, and simulates risk-based inspection-interval
+   deferral (5-year -> 10-year on lowest-risk 50% of bridges) on out-of-sample National FY2024
+   bridges.
+
+Outputs aggregate counts, rates, AUROCs, sojourn times and bootstrap intervals only; no bridge,
+office or organization is named.
+"""
+
+import argparse
+import gzip
+import json
+import math
+import re
+import unicodedata
+from collections import Counter, defaultdict
+from collections.abc import Mapping, Sequence
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import yaml
+from numpy.typing import NDArray
+from itertools import permutations
+from scipy.stats import pearsonr, spearmanr
+
+from alg.core.inspection_record.schema import DEGREES
+from alg.core.inspection_record.splits import salted_digest
+from alg.core.inspection_record.taxonomy import is_severe
+from cgm_ml.datasets.inspection_pairs import CONFIRM, FIT, ID_LENGTH, read_jsonl_gz
+from cgm_ml.eval import registry as v0
+from cgm_ml.eval.audit import Rater, first_current, first_previous, half, load_rater
+from cgm_ml.eval.blackboard import classify_marks
+from cgm_ml.eval.flagship_round2_extras import (
+    DEPOSITS,
+    PATHS,
+    WeightedAUROC,
+    interval,
+    registry_key_pairs,
+)
+from cgm_ml.eval.inherit import (
+    MIN_COVERAGE,
+    chance_level,
+    measured_value,
+    read_panel,
+)
+from cgm_ml.eval.region_contrast import stratified_bootstrap, within_region_auroc
+from cgm_ml.eval.registry_score import LATER, office_of
+
+Array = NDArray[np.float64]
+
+CORROSION = "腐食"
+COATING = "防食機能の劣化"
+CRACKING = "ひびわれ"
+SPALLING = "剥離・鉄筋露出"
+
+# Explicit crack-width patterns in chalk/board OCR text: e.g. "W=0.2", "w0.15", "0.2mm", "0.2/0.3"
+EXPLICIT_WIDTH_RE = re.compile(
+    r"(?:[wWｗＷ幅]\s*[=:：]?\s*)(\d+(?:\.\d+)?)|(\d+\.\d+)\s*(?:mm|㎜)",
+    re.UNICODE,
+)
+DECIMAL_TOKEN_RE = re.compile(r"(?<![0-9.])(0\.\d{1,2}|[1-4]\.\d{1,2})(?![0-9.])")
+
+
+def parse_chalk_widths_mm(text: str) -> list[float]:
+    """Extract plausible crack-width readings (0.04 <= w <= 4.0 mm) from MARKS OCR text."""
+    if not text:
+        return []
+    norm = unicodedata.normalize("NFKC", text)
+    found: list[float] = []
+    for m in EXPLICIT_WIDTH_RE.finditer(norm):
+        raw = m.group(1) or m.group(2)
+        if raw:
+            val = float(raw)
+            if 0.04 <= val <= 4.0:
+                found.append(val)
+    if found:
+        return found
+    for m in DECIMAL_TOKEN_RE.finditer(norm):
+        val = float(m.group(1))
+        if 0.04 <= val <= 3.0:
+            found.append(val)
+    return found
+
+
+def load_marks_detections(paths: Sequence[Path]) -> dict[str, dict[str, Any]]:
+    """Photo id ('cur:...' or 'prev:...') -> parsed marks dictionary + extracted chalk widths."""
+    replies: dict[str, str] = {}
+    for path in paths:
+        if not path.exists():
+            continue
+        with path.open(encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    rec = json.loads(line)
+                    key = str(rec["id"])
+                    replies[key if ":" in key else f"cur:{key}"] = (
+                        rec.get("completions") or [""]
+                    )[0]
+    classified = classify_marks(replies)
+    for info in classified.values():
+        widths = parse_chalk_widths_mm(info.get("words", ""))
+        info["widths_mm"] = widths
+        info["max_width_mm"] = max(widths) if widths else None
+    return classified
+
+
+def simple_auroc(scores: Array, pos_mask: NDArray[np.bool_], con_mask: NDArray[np.bool_]) -> float:
+    pos = scores[pos_mask]
+    con = scores[con_mask]
+    if pos.size == 0 or con.size == 0:
+        return math.nan
+    calc = WeightedAUROC(pos, con)
+    auc, _, _ = calc(np.ones(pos.size), np.ones(con.size))
+    return auc
+
+
+# ---------------------------------------------------------------------------
+# 1. Multimodal Forensics of MARKS, Chalk Widths, and Ledger Carry-Over
+# ---------------------------------------------------------------------------
+
+
+def analyse_cohort_marks(
+    name: str,
+    config_path: Path,
+    pairs_dir: Path,
+    marks_paths: Sequence[Path],
+    half_mode: str,
+    n_boot: int,
+    extra_rater_cfg: Path | None = None,
+) -> dict[str, Any]:
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    root = (config_path.parent / config["root"]).resolve()
+    salt = (root / "SALT").read_text(encoding="utf-8").strip() if half_mode != "all" else ""
+    cross = [
+        r
+        for r in read_jsonl_gz(pairs_dir / "cross.jsonl.gz")
+        if r.get("role", CONFIRM) == CONFIRM
+        and (half_mode == "all" or half(r["unit"], salt) == half_mode)
+    ]
+    marks = load_marks_detections(marks_paths)
+    if not marks:
+        return {"skipped": f"no marks detections for {name}"}
+
+    # Side-by-side t0 vs t1 physical annotation rates
+    side_stats: dict[str, Any] = {}
+    for dtype_label, pred in (
+        ("all", lambda _r: True),
+        ("cracking", lambda r: r["damage_type"] == CRACKING),
+        ("corrosion", lambda r: r["damage_type"] == CORROSION),
+    ):
+        sub = [r for r in cross if pred(r)]
+        if not sub:
+            continue
+        by_change: dict[str, Any] = {}
+        for chg_label in ("all", "worse", "same", "better"):
+            rows = sub if chg_label == "all" else [r for r in sub if r["change"] == chg_label]
+            if not rows:
+                continue
+            m0 = [marks.get(first_previous(r), {}) for r in rows]
+            m1 = [marks.get(first_current(r), {}) for r in rows]
+            n = len(rows)
+            w0_list = [x.get("max_width_mm") for x in m0]
+            w1_list = [x.get("max_width_mm") for x in m1]
+            both_w = [
+                (a, b) for a, b in zip(w0_list, w1_list, strict=True) if a is not None and b is not None
+            ]
+            by_change[chg_label] = {
+                "pairs": n,
+                "t0_board": round(sum(bool(x.get("board")) for x in m0) / n, 4),
+                "t1_board": round(sum(bool(x.get("board")) for x in m1) / n, 4),
+                "t0_marks": round(sum(bool(x.get("marks")) for x in m0) / n, 4),
+                "t1_marks": round(sum(bool(x.get("marks")) for x in m1) / n, 4),
+                "t0_scale": round(sum(bool(x.get("scale")) for x in m0) / n, 4),
+                "t1_scale": round(sum(bool(x.get("scale")) for x in m1) / n, 4),
+                "t0_number": round(sum(bool(x.get("number")) for x in m0) / n, 4),
+                "t1_number": round(sum(bool(x.get("number")) for x in m1) / n, 4),
+                "t0_width_mm": round(sum(a is not None for a in w0_list) / n, 4),
+                "t1_width_mm": round(sum(b is not None for b in w1_list) / n, 4),
+                "both_width_mm_pairs": len(both_w),
+                "chalk_width_equal_when_both": (
+                    round(sum(math.isclose(a, b, abs_tol=1e-6) for a, b in both_w) / len(both_w), 4)
+                    if both_w
+                    else None
+                ),
+                "chalk_width_grew_when_both": (
+                    round(sum(b > a + 1e-6 for a, b in both_w) / len(both_w), 4)
+                    if both_w
+                    else None
+                ),
+            }
+        side_stats[dtype_label] = by_change
+
+    # Digit-constant vs OCR-digit causal decomposition on concrete cracking
+    raters_spec = dict(config["raters"])
+    if extra_rater_cfg and extra_rater_cfg.exists():
+        ecfg = yaml.safe_load(extra_rater_cfg.read_text(encoding="utf-8"))
+        for rk, rv in (ecfg.get("raters") or {}).items():
+            if rk not in raters_spec:
+                raters_spec[rk] = rv
+
+    cracking_rows = [r for r in cross if r["damage_type"] == CRACKING]
+    rater_decomp: dict[str, Any] = {}
+    for rname, rspec in raters_spec.items():
+        rater: Rater = load_rater(rspec, root)
+        kept, delta, w0_arr, w1_arr, num0_arr, num1_arr, words0_arr, words1_arr = (
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+        )
+        for r in cracking_rows:
+            p = rater.severity(first_previous(r), CRACKING)
+            c = rater.severity(first_current(r), CRACKING)
+            if np.isnan(p) or np.isnan(c):
+                continue
+            m0 = marks.get(first_previous(r), {})
+            m1 = marks.get(first_current(r), {})
+            kept.append(r)
+            delta.append(c - p)
+            w0_arr.append(m0.get("max_width_mm"))
+            w1_arr.append(m1.get("max_width_mm"))
+            num0_arr.append(bool(m0.get("number")))
+            num1_arr.append(bool(m1.get("number")))
+            words0_arr.append(str(m0.get("words") or "").strip())
+            words1_arr.append(str(m1.get("words") or "").strip())
+
+        if not kept:
+            continue
+        d = np.array(delta, dtype=float)
+        chg = np.array([r["change"] for r in kept])
+        area = np.array([str(r.get("area") or "single") for r in kept])
+        units = [str(r["unit"]) for r in kept]
+
+        has_both_w = np.array(
+            [a is not None and b is not None for a, b in zip(w0_arr, w1_arr, strict=True)],
+            dtype=bool,
+        )
+        no_w_either = np.array(
+            [a is None and b is None for a, b in zip(w0_arr, w1_arr, strict=True)],
+            dtype=bool,
+        )
+        equal_w = np.array(
+            [
+                (a is not None and b is not None and math.isclose(a, b, abs_tol=1e-6))
+                for a, b in zip(w0_arr, w1_arr, strict=True)
+            ],
+            dtype=bool,
+        )
+        grew_w = np.array(
+            [
+                (a is not None and b is not None and b > a + 1e-6)
+                for a, b in zip(w0_arr, w1_arr, strict=True)
+            ],
+            dtype=bool,
+        )
+        # Zero directional width-digit cue: either both photos carry the exact same chalk width
+        # or neither photo carries a legible chalk width.
+        zero_width_cue = equal_w | no_w_either
+
+        # Pure OCR width-delta score (0 when one side lacks a width)
+        ocr_dw = np.array(
+            [
+                (b - a) if (a is not None and b is not None) else 0.0
+                for a, b in zip(w0_arr, w1_arr, strict=True)
+            ],
+            dtype=float,
+        )
+
+        def boot_within(values: Array, mask: NDArray[np.bool_]) -> dict[str, Any]:
+            n_worse = int(((chg == "worse") & mask).sum())
+            n_same = int(((chg == "same") & mask).sum())
+            if n_worse < 3 or n_same < 3:
+                return {"pairs_worse": n_worse, "pairs_same": n_same, "estimate": None}
+            fn = within_region_auroc(chg, values, mask, area)
+            res = stratified_bootstrap(units, list(area), fn, n_boot, null=0.5)
+            res["pairs_worse"] = n_worse
+            res["pairs_same"] = n_same
+            return res
+
+        # Within unchanged recorded grade: do pairs whose chalk width grew look visually worse
+        # than pairs whose chalk width repeated identically?
+        unch = chg == "same"
+        pseudo_chg = np.where(
+            unch & grew_w, "worse", np.where(unch & equal_w, "same", "other")
+        )
+        n_unch_grew = int((unch & grew_w).sum())
+        n_unch_eq = int((unch & equal_w).sum())
+        if n_unch_grew >= 5 and n_unch_eq >= 5:
+            fn_sub = within_region_auroc(pseudo_chg, d, unch & (grew_w | equal_w), area)
+            unch_chalk_growth = stratified_bootstrap(
+                units, list(area), fn_sub, n_boot, null=0.5
+            )
+            unch_chalk_growth["pairs_chalk_grew"] = n_unch_grew
+            unch_chalk_growth["pairs_chalk_equal"] = n_unch_eq
+        else:
+            unch_chalk_growth = {
+                "pairs_chalk_grew": n_unch_grew,
+                "pairs_chalk_equal": n_unch_eq,
+                "estimate": None,
+            }
+
+        rater_decomp[rname] = {
+            "total_cracking_pairs": len(kept),
+            "vlm_all_pairs": boot_within(d, np.ones(len(kept), dtype=bool)),
+            "pure_ocr_width_delta_all_pairs": boot_within(
+                ocr_dw, np.ones(len(kept), dtype=bool)
+            ),
+            "pure_ocr_width_delta_both_legible": boot_within(ocr_dw, has_both_w),
+            "vlm_on_both_legible": boot_within(d, has_both_w),
+            "vlm_on_equal_chalk_width_only": boot_within(d, equal_w),
+            "vlm_on_zero_width_cue_equal_or_absent": boot_within(d, zero_width_cue),
+            "vlm_unchanged_grade_chalk_grew_vs_equal": unch_chalk_growth,
+        }
+
+    return {"side_by_side_marks": side_stats, "cracking_causal_decomposition": rater_decomp}
+
+
+def analyse_kanto_ledger_vs_marks(
+    panel_path: Path,
+    pairs_dir: Path,
+    marks_paths: Sequence[Path],
+) -> dict[str, Any]:
+    """3-way cross-check on Kanto confirmation bridges: Ledger measurement vs Photo chalk OCR vs
+    Physical crack scale."""
+    marks = load_marks_detections(marks_paths)
+    if not marks:
+        return {"skipped": "no Kanto marks"}
+    cross = [r for r in read_jsonl_gz(pairs_dir / "cross.jsonl.gz") if r["role"] == CONFIRM]
+    pair_by_damage = {r["damage"]: r for r in cross if r.get("damage")}
+
+    rows_joined = []
+    with gzip.open(panel_path, "rt", encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            if row["role"] != CONFIRM or (row.get("key_coverage") or 0.0) < MIN_COVERAGE:
+                continue
+            p, c = row.get("previous"), row.get("current")
+            if not (p and c and p.get("source") != "no_damage_row" and c.get("source") != "no_damage_row"):
+                continue
+            mp = measured_value(p.get("measured"), p.get("unit"))
+            mc = measured_value(c.get("measured"), c.get("unit"))
+            if not (mp and mc):
+                continue
+            pr = pair_by_damage.get(row.get("damage"))
+            if pr is None:
+                continue
+            m0 = marks.get(first_previous(pr), {})
+            m1 = marks.get(first_current(pr), {})
+            rows_joined.append(
+                {
+                    "office": str(row["office"]),
+                    "unit": str(row["unit"]),
+                    "bridge": str(row["bridge"]),
+                    "damage_type": str(pr["damage_type"]),
+                    "change": str(pr["change"]),
+                    "ledger_repeat": mp == mc,
+                    "mp": mp,
+                    "mc": mc,
+                    "t1_scale": bool(m1.get("scale")),
+                    "t0_scale": bool(m0.get("scale")),
+                    "t1_marks": bool(m1.get("marks")),
+                    "t1_number": bool(m1.get("number")),
+                    "t0_chalk_w": m0.get("max_width_mm"),
+                    "t1_chalk_w": m1.get("max_width_mm"),
+                }
+            )
+
+    if not rows_joined:
+        return {"skipped": "no joined rows"}
+
+    def summarise_subset(items: list[dict[str, Any]]) -> dict[str, Any]:
+        if not items:
+            return {"n": 0}
+        rep = [x for x in items if x["ledger_repeat"]]
+        upd = [x for x in items if not x["ledger_repeat"]]
+        out_sub: dict[str, Any] = {"n": len(items), "ledger_repeat_share": round(len(rep) / len(items), 4)}
+        for lbl, grp in (("when_ledger_repeated", rep), ("when_ledger_updated", upd)):
+            if not grp:
+                out_sub[lbl] = {"n": 0}
+                continue
+            # Check width concordance when ledger unit is mm and width <= 4.0
+            width_checks = []
+            for x in grp:
+                l0, u0 = x["mp"]
+                l1, u1 = x["mc"]
+                if u1.startswith("mm") and l1[0] <= 4.0 and x["t1_chalk_w"] is not None:
+                    width_checks.append((l0[0], l1[0], x["t0_chalk_w"], x["t1_chalk_w"]))
+            out_sub[lbl] = {
+                "n": len(grp),
+                "t1_crack_scale_share": round(sum(x["t1_scale"] for x in grp) / len(grp), 4),
+                "t1_marks_share": round(sum(x["t1_marks"] for x in grp) / len(grp), 4),
+                "t1_number_share": round(sum(x["t1_number"] for x in grp) / len(grp), 4),
+                "with_t1_chalk_width_mm": len(width_checks),
+                "chalk_t1_matches_ledger_t1": (
+                    round(
+                        sum(math.isclose(cw1, lw1, abs_tol=0.02) for _, lw1, _, cw1 in width_checks)
+                        / len(width_checks),
+                        4,
+                    )
+                    if width_checks
+                    else None
+                ),
+                "chalk_t1_exceeds_ledger_t1": (
+                    round(
+                        sum(cw1 > lw1 + 0.02 for _, lw1, _, cw1 in width_checks)
+                        / len(width_checks),
+                        4,
+                    )
+                    if width_checks
+                    else None
+                ),
+                "chalk_t1_below_ledger_t1": (
+                    round(
+                        sum(cw1 < lw1 - 0.02 for _, lw1, _, cw1 in width_checks)
+                        / len(width_checks),
+                        4,
+                    )
+                    if width_checks
+                    else None
+                ),
+            }
+        return out_sub
+
+    return {
+        "all_measured_paired_damages": summarise_subset(rows_joined),
+        "cracking_only": summarise_subset(
+            [x for x in rows_joined if x["damage_type"] == CRACKING]
+        ),
+        "cracking_grade_unchanged_only": summarise_subset(
+            [x for x in rows_joined if x["damage_type"] == CRACKING and x["change"] == "same"]
+        ),
+    }
+
+
+# ---------------------------------------------------------------------------
+# 2. Hierarchical Batch / Contract-Package Decomposition (120x Variance)
+# ---------------------------------------------------------------------------
+
+
+def _load_kanto_institutional_batches(v1_root: Path) -> dict[str, dict[str, Any]]:
+    """Map salted bridge id -> {sub_office, insp_month (YYYY-MM), bridge_length_m, build_year}."""
+    salt_path = v1_root / "SALT"
+    raw_dir = v1_root / "raw"
+    if not (salt_path.exists() and raw_dir.exists()):
+        return {}
+    salt = salt_path.read_text(encoding="utf-8").strip()
+    meta: dict[str, dict[str, Any]] = {}
+    for off_dir in sorted(p for p in raw_dir.iterdir() if p.is_dir() and p.name.isdigit()):
+        off = off_dir.name
+        sub_by_bid: dict[str, str] = {}
+        len_by_bid: dict[str, float] = {}
+        year_by_bid: dict[str, float] = {}
+        kb = off_dir / "bridge_card.jsonl.gz"
+        if kb.exists():
+            with gzip.open(kb, "rt", encoding="utf-8") as f:
+                for line in f:
+                    r = json.loads(line)
+                    bid = str(r.get("橋梁管理番号") or "").strip()
+                    sub = str(r.get("出張所Ｃ") or r.get("出張所") or "").strip()
+                    if bid:
+                        sub_by_bid[bid] = sub
+                        raw_len = str(r.get("橋長") or r.get("橋長ｍ") or "").strip()
+                        try:
+                            vlen = float(raw_len)
+                            if 1.0 <= vlen <= 20000.0:
+                                len_by_bid[bid] = vlen
+                        except ValueError:
+                            pass
+                        for yr_key in ("架設竣工年", "施設完成年度", "架設年次", "供用年", "完成年", "供用開始日"):
+                            raw_yr = str(r.get(yr_key) or "").strip()
+                            m_yr = re.search(r"(19\d{2}|20[0-2]\d)", raw_yr)
+                            if m_yr:
+                                y_val = float(m_yr.group(1))
+                                if 1900.0 <= y_val <= 2026.0:
+                                    year_by_bid[bid] = y_val
+                                    break
+        ks = off_dir / "bridge_spec.jsonl.gz"
+        if ks.exists():
+            with gzip.open(ks, "rt", encoding="utf-8") as f:
+                for line in f:
+                    r = json.loads(line)
+                    bid = str(r.get("橋梁管理番号") or "").strip()
+                    if bid:
+                        raw_len = str(r.get("橋長") or r.get("橋長ｍ") or "").strip()
+                        try:
+                            vlen = float(raw_len)
+                            if 1.0 <= vlen <= 20000.0:
+                                len_by_bid[bid] = vlen
+                        except ValueError:
+                            pass
+        insp_by_bid: dict[str, str] = {}
+        d11 = off_dir / "insp_dates.jsonl.gz"
+        if d11.exists():
+            with gzip.open(d11, "rt", encoding="utf-8") as f:
+                for line in f:
+                    r = json.loads(line)
+                    bid = str(r.get("橋梁管理番号") or "").strip()
+                    if not bid:
+                        continue
+                    for dt_key in ("定期点検年月日_完了", "点検年月日", "定期点検年月日_開始"):
+                        raw_dt = str(r.get(dt_key) or "").strip()
+                        digits = re.sub(r"\D", "", raw_dt)
+                        if len(digits) >= 6:
+                            yr_i, mo_i = int(digits[:4]), int(digits[4:6])
+                            if 2018 <= yr_i <= 2026 and 1 <= mo_i <= 12:
+                                insp_by_bid[bid] = f"{yr_i:04d}-{mo_i:02d}"
+                                break
+        all_bids = set(sub_by_bid) | set(insp_by_bid)
+        for bid in all_bids:
+            sbid = salted_digest(salt, "bridge", bid)[:ID_LENGTH]
+            meta[sbid] = {
+                "office": off,
+                "sub_office": sub_by_bid.get(bid, ""),
+                "insp_month": insp_by_bid.get(bid, ""),
+                "bridge_length_m": len_by_bid.get(bid),
+                "build_year": year_by_bid.get(bid),
+            }
+    return meta
+
+
+def analyse_batch_decomposition(panel_path: Path, n_perm: int = 2000) -> dict[str, Any]:
+    """Decompose Kanto element worsening & measurement carry-over across standard operational
+    schedule tiers:
+      - Sub-office territory within Regional Office
+      - Inspection-month lot (YYYY-MM within an office)
+      - Multi-bridge site unit (``unit`` within an office)
+    with leave-one-bridge-out (LOBO) within-office peer permutation tests."""
+    rows, counts = read_panel(panel_path, roles=(FIT, CONFIRM), min_coverage=MIN_COVERAGE)
+    v1_root = panel_path.resolve().parents[1]
+    batch_meta = _load_kanto_institutional_batches(v1_root)
+
+    by_bridge: dict[str, dict[str, Any]] = {}
+    for r in rows:
+        b = str(r["bridge"])
+        bm = batch_meta.get(b, {})
+        info = by_bridge.setdefault(
+            b,
+            {
+                "office": str(r["office"]),
+                "sub_office": bm.get("sub_office", ""),
+                "insp_month": bm.get("insp_month", ""),
+                "bridge_length_m": bm.get("bridge_length_m"),
+                "build_year": bm.get("build_year"),
+                "unit": str(r["unit"]),
+                "role": str(r["role"]),
+                "total_rows": 0,
+                "steel_rows": 0,
+                "crack_rows": 0,
+                "init_cde_rows": 0,
+                "worse_n": 0,
+                "worse_elig": 0,
+                "rep_n": 0,
+                "rep_elig": 0,
+            },
+        )
+        info["total_rows"] += 1
+        dt = str(r.get("damage_type") or "")
+        if dt in (CORROSION, COATING):
+            info["steel_rows"] += 1
+        elif "ひびわれ" in dt:
+            info["crack_rows"] += 1
+        g0 = r["previous"].get("grade")
+        g1 = r["current"].get("grade")
+        if g0 in ("c", "d", "e"):
+            info["init_cde_rows"] += 1
+        if g0 in ("b", "c", "d") and g1 in DEGREES:
+            info["worse_elig"] += 1
+            if DEGREES.index(g1) > DEGREES.index(g0):
+                info["worse_n"] += 1
+        mp = measured_value(r["previous"].get("measured"), r["previous"].get("unit"))
+        mc = measured_value(r["current"].get("measured"), r["current"].get("unit"))
+        if mp and mc:
+            info["rep_elig"] += 1
+            if mp == mc:
+                info["rep_n"] += 1
+
+    bridges = sorted(by_bridge)
+    by_off: dict[str, list[str]] = defaultdict(list)
+    for b, inf in by_bridge.items():
+        by_off[inf["office"]].append(b)
+
+    def lobo_peer_test_by_group(
+        group_field: str, num_key: str, den_key: str, min_den: int = 5
+    ) -> dict[str, Any]:
+        """Within-office LOBO test: for bridges sharing (office, group_field), does the OTHER
+        bridges' pooled rate in the same batch predict this bridge's rate beyond the rest of the
+        same office? Permutation p-value permutes bridge batch labels *within each office*."""
+        by_grp: dict[tuple[str, str], list[str]] = defaultdict(list)
+        for b, inf in by_bridge.items():
+            gval = str(inf.get(group_field) or "")
+            if gval:
+                by_grp[(inf["office"], gval)].append(b)
+        multi = {k: v for k, v in by_grp.items() if len(v) >= 2}
+
+        elig_by_off: dict[str, list[str]] = {
+            off: [
+                b
+                for b in b_list
+                if by_bridge[b][den_key] >= min_den and str(by_bridge[b].get(group_field) or "")
+            ]
+            for off, b_list in by_off.items()
+        }
+
+        def compute_within_corr(group_of_bridge: Mapping[str, str]) -> tuple[float, float, int, int, int]:
+            grp_map: dict[tuple[str, str], list[str]] = defaultdict(list)
+            for off, blist in elig_by_off.items():
+                for b in blist:
+                    grp_map[(off, group_of_bridge[b])].append(b)
+            own_ex, peer_ex, raw_own, raw_peer = [], [], [], []
+            used_offs = set()
+            used_grps = 0
+            for (off, gv), blist in grp_map.items():
+                if len(blist) < 2:
+                    continue
+                other_b = [x for x in elig_by_off[off] if group_of_bridge[x] != gv]
+                if not other_b:
+                    continue
+                used_offs.add(off)
+                used_grps += 1
+                off_rest = sum(by_bridge[x][num_key] for x in other_b) / sum(
+                    by_bridge[x][den_key] for x in other_b
+                )
+                tot_num = sum(by_bridge[x][num_key] for x in blist)
+                tot_den = sum(by_bridge[x][den_key] for x in blist)
+                for b in blist:
+                    p_num = tot_num - by_bridge[b][num_key]
+                    p_den = tot_den - by_bridge[b][den_key]
+                    r_b = by_bridge[b][num_key] / by_bridge[b][den_key]
+                    r_p = p_num / p_den
+                    raw_own.append(r_b)
+                    raw_peer.append(r_p)
+                    own_ex.append(r_b - off_rest)
+                    peer_ex.append(r_p - off_rest)
+            if len(own_ex) < 10:
+                return math.nan, math.nan, len(own_ex), len(used_offs), used_grps
+            return (
+                float(spearmanr(raw_own, raw_peer).statistic),
+                float(spearmanr(own_ex, peer_ex).statistic),
+                len(own_ex),
+                len(used_offs),
+                used_grps,
+            )
+
+        true_grp = {b: str(by_bridge[b].get(group_field) or "") for b in bridges}
+        r_raw, r_within, n_tested, n_offs, n_grps = compute_within_corr(true_grp)
+        if math.isnan(r_within):
+            return {"bridges_tested": n_tested, "multi_bridge_groups": len(multi), "spearman_within_office": None}
+
+        rng = np.random.default_rng(0)
+        perm_corrs = []
+        for _ in range(n_perm):
+            perm_map = dict(true_grp)
+            for _off, blist in elig_by_off.items():
+                if len(blist) > 1:
+                    shuffled_labels = [true_grp[x] for x in rng.permutation(blist)]
+                    for b, lbl in zip(blist, shuffled_labels, strict=True):
+                        perm_map[b] = str(lbl)
+            _, r_p, _, _, _ = compute_within_corr(perm_map)
+            if not math.isnan(r_p):
+                perm_corrs.append(r_p)
+        p_val = float(np.mean(np.array(perm_corrs) >= r_within)) if perm_corrs else math.nan
+        return {
+            "group_field": group_field,
+            "bridges_tested": n_tested,
+            "offices_represented": n_offs,
+            "multi_bridge_groups_tested": n_grps,
+            "spearman_raw_with_batch_peers": round(r_raw, 4),
+            "spearman_within_office_excess": round(r_within, 4),
+            "within_office_label_permutation_p": round(p_val, 5),
+        }
+
+    def variance_shares_for(group_field: str, num_key: str, den_key: str, min_den: int = 10) -> dict[str, Any]:
+        elig = [
+            b
+            for b in bridges
+            if by_bridge[b][den_key] >= min_den and str(by_bridge[b].get(group_field) or "")
+        ]
+        if len(elig) < 10:
+            return {"eligible_bridges": len(elig)}
+        logits = {
+            b: math.log(
+                (by_bridge[b][num_key] + 0.5)
+                / (by_bridge[b][den_key] - by_bridge[b][num_key] + 0.5)
+            )
+            for b in elig
+        }
+        vals = np.array([logits[b] for b in elig])
+        off_m, grp_m = defaultdict(list), defaultdict(list)
+        for b in elig:
+            off_m[by_bridge[b]["office"]].append(logits[b])
+            grp_m[(by_bridge[b]["office"], str(by_bridge[b][group_field]))].append(logits[b])
+        mu_off = np.array([np.mean(off_m[by_bridge[b]["office"]]) for b in elig])
+        mu_grp = np.array(
+            [np.mean(grp_m[(by_bridge[b]["office"], str(by_bridge[b][group_field]))]) for b in elig]
+        )
+        ss_tot = float(np.sum((vals - vals.mean()) ** 2))
+        ss_off = float(np.sum((mu_off - vals.mean()) ** 2))
+        ss_grp_in_off = float(np.sum((mu_grp - mu_off) ** 2))
+        ss_res = float(np.sum((vals - mu_grp) ** 2))
+        df_within = len(elig) - len(off_m)
+        df_res = len(elig) - len(grp_m)
+        adj_within = (
+            1.0 - (ss_res / df_res) / ((ss_tot - ss_off) / df_within)
+            if df_res > 0 and df_within > 0 and (ss_tot - ss_off) > 0
+            else None
+        )
+        return {
+            "group_field": group_field,
+            "eligible_bridges": len(elig),
+            "offices": len(off_m),
+            "distinct_office_groups": len(grp_m),
+            "total_logit_sd": round(float(np.std(vals, ddof=1)), 4),
+            "ss_share_office": round(ss_off / ss_tot, 4) if ss_tot else None,
+            "ss_share_group_within_office": round(ss_grp_in_off / ss_tot, 4) if ss_tot else None,
+            "ss_share_residual_within_group": round(ss_res / ss_tot, 4) if ss_tot else None,
+            "df_adjusted_within_office_var_explained": (
+                round(adj_within, 4) if adj_within is not None else None
+            ),
+        }
+
+    group_axes = ("sub_office", "insp_month", "unit")
+
+    def covariate_adjusted_noncolocated_lobo(
+        group_field: str, num_key: str, den_key: str, min_den: int = 5
+    ) -> dict[str, Any]:
+        """Confounding check: residualize bridge outcome logit on office fixed effects + structural
+        covariates (log element count, steel-damage share, concrete-cracking share, prior moderate/
+        severe grade share, plus bridge length and build year when available) AND restrict batch
+        peers strictly to bridges in DIFFERENT 300 m site clusters (unit_j != unit_i)."""
+        elig = [
+            b
+            for b in bridges
+            if by_bridge[b][den_key] >= min_den and str(by_bridge[b].get(group_field) or "")
+        ]
+        if len(elig) < 15:
+            return {"bridges_tested": 0, "spearman_adjusted_noncolocated": None}
+
+        y = np.array(
+            [
+                math.log(
+                    (by_bridge[b][num_key] + 0.5)
+                    / (by_bridge[b][den_key] - by_bridge[b][num_key] + 0.5)
+                )
+                for b in elig
+            ],
+            dtype=np.float64,
+        )
+        offs = sorted({by_bridge[b]["office"] for b in elig})
+        off_idx = {o: idx for idx, o in enumerate(offs)}
+
+        raw_lens = [by_bridge[b].get("bridge_length_m") for b in elig]
+        valid_lens = [float(v) for v in raw_lens if v is not None]
+        med_len = float(np.median(valid_lens)) if valid_lens else 50.0
+
+        raw_yrs = [by_bridge[b].get("build_year") for b in elig]
+        valid_yrs = [float(v) for v in raw_yrs if v is not None]
+        med_yr = float(np.median(valid_yrs)) if valid_yrs else 1980.0
+
+        feats = []
+        for b in elig:
+            inf = by_bridge[b]
+            tot = max(inf["total_rows"], 1)
+            oh = [0.0] * len(offs)
+            oh[off_idx[inf["office"]]] = 1.0
+            blen = float(inf["bridge_length_m"]) if inf.get("bridge_length_m") is not None else med_len
+            byr = float(inf["build_year"]) if inf.get("build_year") is not None else med_yr
+            covs = [
+                math.log1p(tot),
+                inf["steel_rows"] / tot,
+                inf["crack_rows"] / tot,
+                inf["init_cde_rows"] / tot,
+                math.log1p(blen),
+                1.0 if inf.get("bridge_length_m") is not None else 0.0,
+                (byr - 1980.0) / 25.0,
+                1.0 if inf.get("build_year") is not None else 0.0,
+            ]
+            feats.append(oh + covs)
+        X = np.asarray(feats, dtype=np.float64)
+        # Standardize non-office columns slightly and solve ridge-stabilized least squares
+        gram = X.T @ X + 1e-4 * np.eye(X.shape[1])
+        beta = np.linalg.solve(gram, X.T @ y)
+        resid_arr = y - X @ beta
+        resid = {b: float(r) for b, r in zip(elig, resid_arr, strict=True)}
+
+        elig_by_off: dict[str, list[str]] = defaultdict(list)
+        for b in elig:
+            elig_by_off[by_bridge[b]["office"]].append(b)
+
+        def score_noncolocated(group_of_bridge: Mapping[str, str]) -> tuple[float, int, int, int]:
+            grp_map: dict[tuple[str, str], list[str]] = defaultdict(list)
+            for b in elig:
+                grp_map[(by_bridge[b]["office"], group_of_bridge[b])].append(b)
+            own_r, peer_r = [], []
+            used_offs = set()
+            used_grps = 0
+            for (off, gv), blist in grp_map.items():
+                if len(blist) < 2:
+                    continue
+                grp_contributed = False
+                for b in blist:
+                    u_b = by_bridge[b]["unit"]
+                    peers = [x for x in blist if x != b and by_bridge[x]["unit"] != u_b]
+                    if not peers:
+                        continue
+                    grp_contributed = True
+                    own_r.append(resid[b])
+                    peer_r.append(float(np.mean([resid[x] for x in peers])))
+                if grp_contributed:
+                    used_offs.add(off)
+                    used_grps += 1
+            if len(own_r) < 10:
+                return math.nan, len(own_r), len(used_offs), used_grps
+            return float(spearmanr(own_r, peer_r).statistic), len(own_r), len(used_offs), used_grps
+
+        true_grp = {b: str(by_bridge[b].get(group_field) or "") for b in elig}
+        r_adj, n_tested, n_offs, n_grps = score_noncolocated(true_grp)
+        if math.isnan(r_adj):
+            return {"group_field": group_field, "bridges_tested": n_tested, "spearman_adjusted_noncolocated": None}
+
+        rng = np.random.default_rng(0)
+        perm_corrs = []
+        for _ in range(n_perm):
+            perm_map = dict(true_grp)
+            for _off, blist in elig_by_off.items():
+                if len(blist) > 1:
+                    shuffled = [true_grp[x] for x in rng.permutation(blist)]
+                    for b, lbl in zip(blist, shuffled, strict=True):
+                        perm_map[b] = str(lbl)
+            rp, _, _, _ = score_noncolocated(perm_map)
+            if not math.isnan(rp):
+                perm_corrs.append(rp)
+        p_val = float(np.mean(np.array(perm_corrs) >= r_adj)) if perm_corrs else math.nan
+        return {
+            "group_field": group_field,
+            "bridges_tested": n_tested,
+            "offices_represented": n_offs,
+            "noncolocated_groups_tested": n_grps,
+            "bridges_with_length_meta": len(valid_lens),
+            "bridges_with_year_meta": len(valid_yrs),
+            "spearman_adjusted_noncolocated": round(r_adj, 4),
+            "within_office_label_permutation_p": round(p_val, 5),
+        }
+
+    non_unit_axes = ("sub_office", "insp_month")
+    return {
+        "panel_counts": dict(counts),
+        "bridges_with_raw_batch_metadata": sum(1 for b in bridges if b in batch_meta),
+        "worsening_variance_by_grouping": {
+            g: variance_shares_for(g, "worse_n", "worse_elig", min_den=10) for g in group_axes
+        },
+        "measurement_repeat_variance_by_grouping": {
+            g: variance_shares_for(g, "rep_n", "rep_elig", min_den=5) for g in group_axes
+        },
+        "lobo_within_office_peer_tests_worsening": {
+            g: lobo_peer_test_by_group(g, "worse_n", "worse_elig", min_den=10) for g in group_axes
+        },
+        "lobo_within_office_peer_tests_measurement_repeat": {
+            g: lobo_peer_test_by_group(g, "rep_n", "rep_elig", min_den=5) for g in group_axes
+        },
+        "lobo_covariate_adjusted_noncolocated_worsening": {
+            g: covariate_adjusted_noncolocated_lobo(g, "worse_n", "worse_elig", min_den=10)
+            for g in non_unit_axes
+        },
+        "lobo_covariate_adjusted_noncolocated_measurement_repeat": {
+            g: covariate_adjusted_noncolocated_lobo(g, "rep_n", "rep_elig", min_den=5)
+            for g in non_unit_axes
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
+# 3. National & Kanto Markov Deterioration Curve Distortion
+# ---------------------------------------------------------------------------
+
+
+def transition_counts_matrix(
+    transitions: Sequence[tuple[str, str]],
+    transient_states: Sequence[str],
+) -> Array:
+    """Count matrix of shape (k, k+1) for one bridge or cohort (last col = severe absorption)."""
+    idx_map = {s: i for i, s in enumerate(transient_states)}
+    k = len(transient_states)
+    counts = np.zeros((k, k + 1), dtype=float)
+    rank_map = {d: i for i, d in enumerate(DEGREES)}
+    max_trans_rank = rank_map[transient_states[-1]]
+    for g0, g1 in transitions:
+        i = idx_map.get(g0)
+        r1 = rank_map.get(g1)
+        if i is None or r1 is None:
+            continue
+        r0 = rank_map[g0]
+        if r1 < r0:
+            continue
+        if r1 > max_trans_rank:
+            counts[i, k] += 1.0
+        else:
+            j = idx_map.get(g1)
+            if j is not None:
+                counts[i, j] += 1.0
+    return counts
+
+
+def markov_from_counts(
+    counts: Array,
+    transient_states: Sequence[str],
+    cycle_years: float = 5.0,
+    sticky_pi: float = 0.0,
+) -> dict[str, Any]:
+    k = len(transient_states)
+    row_totals = counts.sum(axis=1)
+    if (row_totals < 5).any():
+        return {"valid": False, "row_totals": row_totals.tolist()}
+
+    p_mat = counts / row_totals[:, None]
+    if sticky_pi > 0.0:
+        scale = 1.0 / max(1.0 - sticky_pi, 0.05)
+        p_adj = np.zeros_like(p_mat)
+        for i in range(k):
+            off_diag = p_mat[i, i + 1 :] * scale
+            off_sum = float(off_diag.sum())
+            if off_sum >= 0.995:
+                off_diag = off_diag * (0.995 / off_sum)
+                off_sum = 0.995
+            p_adj[i, i + 1 :] = off_diag
+            p_adj[i, i] = 1.0 - off_sum
+        p_mat = p_adj
+
+    q_mat = p_mat[:, :k]
+    try:
+        fund = np.linalg.inv(np.eye(k) - q_mat)
+    except np.linalg.LinAlgError:
+        return {"valid": False, "row_totals": row_totals.tolist()}
+
+    mean_steps = fund.sum(axis=1)
+    mean_years = mean_steps * cycle_years
+
+    q4 = np.linalg.matrix_power(q_mat, 4)
+    q6 = np.linalg.matrix_power(q_mat, 6)
+    inc_20yr = float(1.0 - q4[0].sum())
+    inc_30yr = float(1.0 - q6[0].sum())
+
+    return {
+        "valid": True,
+        "transient_states": list(transient_states),
+        "row_totals": [int(x) for x in row_totals],
+        "stay_probs": [round(float(p_mat[i, i]), 4) for i in range(k)],
+        "mean_years_to_severe_from_each_state": {
+            transient_states[i]: round(float(mean_years[i]), 2) for i in range(k)
+        },
+        "cumulative_severe_20yr_from_first": round(inc_20yr, 4),
+        "cumulative_severe_30yr_from_first": round(inc_30yr, 4),
+    }
+
+
+def markov_sojourn_years(
+    transitions: Sequence[tuple[str, str]],
+    transient_states: Sequence[str],
+    cycle_years: float = 5.0,
+    sticky_pi: float = 0.0,
+) -> dict[str, Any]:
+    counts = transition_counts_matrix(transitions, transient_states)
+    return markov_from_counts(counts, transient_states, cycle_years, sticky_pi)
+
+
+def bootstrap_markov_distortion(
+    bridge_transitions: Mapping[str, Sequence[tuple[str, str]]],
+    transient_states: Sequence[str],
+    excess_carryover_pi: float,
+    n_boot: int = 1000,
+) -> dict[str, Any]:
+    bridges = sorted(bridge_transitions)
+    if not bridges:
+        return {"bridges": 0}
+    per_bridge = np.stack(
+        [transition_counts_matrix(bridge_transitions[b], transient_states) for b in bridges],
+        axis=0,
+    )
+    tot_counts = per_bridge.sum(axis=0)
+    naive = markov_from_counts(tot_counts, transient_states, sticky_pi=0.0)
+    half_deb = markov_from_counts(
+        tot_counts, transient_states, sticky_pi=0.5 * excess_carryover_pi
+    )
+    full_deb = markov_from_counts(tot_counts, transient_states, sticky_pi=excess_carryover_pi)
+    if not (naive.get("valid") and full_deb.get("valid")):
+        return {"naive": naive, "debiased_full": full_deb}
+
+    s0 = transient_states[0]
+    rng = np.random.default_rng(0)
+    naive_draws, full_draws, ratio_draws = [], [], []
+    for _ in range(n_boot):
+        sampled = rng.integers(0, len(bridges), size=len(bridges))
+        c_b = per_bridge[sampled].sum(axis=0)
+        m_n = markov_from_counts(c_b, transient_states, sticky_pi=0.0)
+        m_d = markov_from_counts(c_b, transient_states, sticky_pi=excess_carryover_pi)
+        if m_n.get("valid") and m_d.get("valid"):
+            yn = m_n["mean_years_to_severe_from_each_state"][s0]
+            yd = m_d["mean_years_to_severe_from_each_state"][s0]
+            naive_draws.append(yn)
+            full_draws.append(yd)
+            if yd > 0:
+                ratio_draws.append(yn / yd)
+
+    return {
+        "bridges": len(bridges),
+        "transitions_count": sum(len(bridge_transitions[b]) for b in bridges),
+        "excess_carryover_pi_used": round(excess_carryover_pi, 4),
+        "naive_statutory": naive,
+        "debiased_50pct_inertia": half_deb,
+        "debiased_100pct_excess_inertia": full_deb,
+        "years_from_initial_to_severe_ci": {
+            "naive": interval(
+                naive["mean_years_to_severe_from_each_state"][s0], np.array(naive_draws)
+            ),
+            "debiased_full": interval(
+                full_deb["mean_years_to_severe_from_each_state"][s0], np.array(full_draws)
+            ),
+            "inflation_factor_naive_over_debiased": interval(
+                naive["mean_years_to_severe_from_each_state"][s0]
+                / full_deb["mean_years_to_severe_from_each_state"][s0],
+                np.array(ratio_draws),
+            ),
+        },
+    }
+
+
+def analyse_deterioration_distortion(
+    panel_path: Path,
+    xroad_cache: Path,
+    pdf_rows: Path,
+    registry_paths: Sequence[Path],
+    offices_json: Path,
+    n_boot: int = 1000,
+) -> dict[str, Any]:
+    """Fit Markov deterioration curves and office carry-over regimes on Kanto (1.29M panel) and
+    National 9-region registry bridges."""
+    rows, _ = read_panel(panel_path, roles=(FIT, CONFIRM), min_coverage=MIN_COVERAGE)
+
+    # 1. Kanto office-level excess measurement carry-over pi_o = (obs - chance) / (1 - chance)
+    kanto_meas_by_off: dict[str, list[tuple[str, Any, Any]]] = defaultdict(list)
+    for r in rows:
+        mp = measured_value(r["previous"].get("measured"), r["previous"].get("unit"))
+        mc = measured_value(r["current"].get("measured"), r["current"].get("unit"))
+        if mp and mc:
+            kanto_meas_by_off[str(r["office"])].append(
+                (f"{r['bridge']}|{r['damage_code']}|{mc[1]}", mp, mc)
+            )
+
+    all_kanto_meas = [it for v in kanto_meas_by_off.values() for it in v]
+    k_obs, k_ch, k_n = chance_level(all_kanto_meas)
+    k_excess_pi = (k_obs - k_ch) / max(1.0 - k_ch, 1e-6) if k_n else 0.0
+
+    kanto_off_pi: dict[str, float] = {}
+    for off, items in kanto_meas_by_off.items():
+        obs, ch, n = chance_level(items)
+        if n >= 100:
+            kanto_off_pi[off] = max(0.0, (obs - ch) / max(1.0 - ch, 1e-6))
+
+    # Split Kanto offices into Low-Inertia (bottom half of pi_o) vs High-Inertia (top half of pi_o)
+    sorted_k_offs = sorted(kanto_off_pi, key=lambda o: kanto_off_pi[o])
+    mid_k = len(sorted_k_offs) // 2
+    low_pi_offs = set(sorted_k_offs[:mid_k])
+    high_pi_offs = set(sorted_k_offs[mid_k:])
+
+    kanto_tr_crack: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    kanto_tr_corr: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    kanto_tr_crack_low: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    kanto_tr_crack_high: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    kanto_tr_corr_low: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    kanto_tr_corr_high: dict[str, list[tuple[str, str]]] = defaultdict(list)
+
+    # Also build element-level Unified Steel state (Coating + Corrosion combined per bridge-span-member-element)
+    steel_elem: dict[tuple[str, str, str, str], list[tuple[str, str, str]]] = defaultdict(list)
+
+    for r in rows:
+        b = str(r["bridge"])
+        off = str(r["office"])
+        dtype = str(r.get("damage_type") or "")
+        g0 = str(r["previous"].get("grade") or "")
+        g1 = str(r["current"].get("grade") or "")
+        if dtype == CRACKING:
+            kanto_tr_crack[b].append((g0, g1))
+            if off in low_pi_offs:
+                kanto_tr_crack_low[b].append((g0, g1))
+            elif off in high_pi_offs:
+                kanto_tr_crack_high[b].append((g0, g1))
+        elif dtype == CORROSION:
+            kanto_tr_corr[b].append((g0, g1))
+            if off in low_pi_offs:
+                kanto_tr_corr_low[b].append((g0, g1))
+            elif off in high_pi_offs:
+                kanto_tr_corr_high[b].append((g0, g1))
+        if dtype in (CORROSION, COATING):
+            ekey = (b, str(r.get("span")), str(r.get("member_code")), str(r.get("element")))
+            steel_elem[ekey].append((dtype, g0, g1))
+
+    # Unified 3-stage progressive steel scale before severe section loss (d/e):
+    #   'b' = early coating (c) or superficial corrosion (b)
+    #   'c' = advanced coating/spot rust (coating d/e) or wide superficial corrosion (c)
+    #   'd'/'e' = section-loss corrosion (corrosion d or e) -> severe absorption
+    def unified_steel_grade(entries: Sequence[tuple[str, str, str]], idx: int) -> str:
+        best = "a"
+        rank = {"a": 0, "b": 1, "c": 2, "d": 3, "e": 4}
+        for dt, g0, g1 in entries:
+            g = g0 if idx == 0 else g1
+            mapped = "a"
+            if dt == CORROSION and g in ("b", "c", "d", "e"):
+                mapped = g
+            elif dt == COATING:
+                if g == "c":
+                    mapped = "b"
+                elif g in ("d", "e"):
+                    mapped = "c"
+            if rank[mapped] > rank[best]:
+                best = mapped
+        return best
+
+    kanto_tr_steel_unified: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for (b, _, _, _), ents in steel_elem.items():
+        ug0, ug1 = unified_steel_grade(ents, 0), unified_steel_grade(ents, 1)
+        if ug0 != "a" or ug1 != "a":
+            kanto_tr_steel_unified[b].append((ug0, ug1))
+
+    # 2. National 9-region matched element records (FY2019 -> FY2024)
+    fids_area: dict[str, str] = {}
+    for rp in registry_paths:
+        if rp.exists():
+            for row in read_jsonl_gz(rp):
+                fids_area.setdefault(str(row["bridge"]), str(row["area"]))
+    off_map = json.loads(offices_json.read_text(encoding="utf-8")) if offices_json.exists() else {}
+
+    nat_meas_all: list[tuple[str, Any, Any]] = []
+    nat_meas_by_off: dict[str, list[tuple[str, Any, Any]]] = defaultdict(list)
+    nat_tr_crack: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    nat_tr_corr: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    nat_tr_steel_unified: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    nat_off_worsening: dict[str, list[int]] = defaultdict(list)
+
+    def _read_nat_bridge(fid: str) -> tuple[str, str, list[tuple[str, Any, Any]], list[int], list[tuple[str, str]], list[tuple[str, str]], list[tuple[str, str]]] | None:
+        pair_res = registry_key_pairs(xroad_cache, fid, pdf_rows)
+        if pair_res is None:
+            return None
+        cov, meas_items = pair_res
+        if cov < MIN_COVERAGE:
+            return None
+        off_label = str((off_map.get(fid) or {}).get("office") or office_of(xroad_cache, fid) or "")
+        area_off = f"{fids_area[fid]}|{off_label}" if off_label else ""
+        m_out = [(stratum, mp, mc) for stratum, mp, mc, _g0, _g1 in meas_items]
+        earlier_rows = v0.fold(v0.xroad_raw_rows(xroad_cache, fid, v0.EARLIER))
+        later_rows = v0.fold(v0.xroad_raw_rows(pdf_rows, fid, LATER, v0.FORMS[:1]))
+        by_k = {
+            (r["span"], r["member_code"], r["element"], r["damage_type"]): r for r in later_rows
+        }
+        nat_steel_el: dict[tuple[str, str, str], list[tuple[str, str, str]]] = defaultdict(list)
+        w_out: list[int] = []
+        c_crack: list[tuple[str, str]] = []
+        c_corr: list[tuple[str, str]] = []
+        for r in earlier_rows:
+            c = by_k.get((r["span"], r["member_code"], r["element"], r["damage_type"]))
+            if c is None:
+                continue
+            g0, g1 = str(r.get("grade") or ""), str(c.get("grade") or "")
+            dt = str(r.get("damage_type") or "")
+            if g0 in ("b", "c", "d") and g1 in DEGREES and area_off:
+                w_out.append(int(DEGREES.index(g1) > DEGREES.index(g0)))
+            if dt == CRACKING:
+                c_crack.append((g0, g1))
+            elif dt == CORROSION:
+                c_corr.append((g0, g1))
+            if dt in (CORROSION, COATING):
+                nat_steel_el[(r["span"], r["member_code"], r["element"])].append((dt, g0, g1))
+        c_steel: list[tuple[str, str]] = []
+        for ents in nat_steel_el.values():
+            ug0, ug1 = unified_steel_grade(ents, 0), unified_steel_grade(ents, 1)
+            if ug0 != "a" or ug1 != "a":
+                c_steel.append((ug0, ug1))
+        return fid, area_off, m_out, w_out, c_crack, c_corr, c_steel
+
+    with ThreadPoolExecutor(max_workers=24) as pool:
+        fetched_nat = list(pool.map(_read_nat_bridge, sorted(fids_area)))
+
+    for item in fetched_nat:
+        if item is None:
+            continue
+        fid, area_off, m_out, w_out, c_crack, c_corr, c_steel = item
+        nat_meas_all.extend(m_out)
+        if area_off:
+            nat_meas_by_off[area_off].extend(m_out)
+            nat_off_worsening[area_off].extend(w_out)
+        if c_crack:
+            nat_tr_crack[fid].extend(c_crack)
+        if c_corr:
+            nat_tr_corr[fid].extend(c_corr)
+        if c_steel:
+            nat_tr_steel_unified[fid].extend(c_steel)
+
+    n_obs, n_ch, n_cnt = chance_level(nat_meas_all)
+    n_excess_pi = (n_obs - n_ch) / max(1.0 - n_ch, 1e-6) if n_cnt else 0.0
+
+    # Office-level relationship in National data: excess carry-over pi_o vs recorded worsening rate
+    nat_off_pi_vals, nat_off_worse_vals = [], []
+    nat_low_offs, nat_high_offs = set(), set()
+    nat_off_pis: dict[str, float] = {}
+    for aoff, m_list in nat_meas_by_off.items():
+        obs_o, ch_o, cnt_o = chance_level(m_list)
+        w_list = nat_off_worsening.get(aoff, [])
+        if cnt_o >= 40 and len(w_list) >= 40:
+            pi_o = max(0.0, (obs_o - ch_o) / max(1.0 - ch_o, 1e-6))
+            nat_off_pis[aoff] = pi_o
+            nat_off_pi_vals.append(pi_o)
+            nat_off_worse_vals.append(float(np.mean(w_list)))
+
+    if nat_off_pis:
+        s_noffs = sorted(nat_off_pis, key=lambda o: nat_off_pis[o])
+        n_tertile = max(len(s_noffs) // 3, 1)
+        nat_low_offs = set(s_noffs[:n_tertile])
+        nat_high_offs = set(s_noffs[-n_tertile:])
+
+    nat_corr_low, nat_corr_high, nat_crack_low, nat_crack_high = (
+        defaultdict(list),
+        defaultdict(list),
+        defaultdict(list),
+        defaultdict(list),
+    )
+    for fid in nat_tr_corr:
+        off_label = str((off_map.get(fid) or {}).get("office") or office_of(xroad_cache, fid) or "")
+        aoff = f"{fids_area[fid]}|{off_label}" if off_label else ""
+        if aoff in nat_low_offs:
+            nat_corr_low[fid].extend(nat_tr_corr[fid])
+        elif aoff in nat_high_offs:
+            nat_corr_high[fid].extend(nat_tr_corr[fid])
+    for fid in nat_tr_crack:
+        off_label = str((off_map.get(fid) or {}).get("office") or office_of(xroad_cache, fid) or "")
+        aoff = f"{fids_area[fid]}|{off_label}" if off_label else ""
+        if aoff in nat_low_offs:
+            nat_crack_low[fid].extend(nat_tr_crack[fid])
+        elif aoff in nat_high_offs:
+            nat_crack_high[fid].extend(nat_tr_crack[fid])
+
+    off_corr_summary = None
+    if len(nat_off_pi_vals) >= 8:
+        res_sp = spearmanr(nat_off_pi_vals, nat_off_worse_vals)
+        off_corr_summary = {
+            "offices": len(nat_off_pi_vals),
+            "excess_carryover_pi_min_median_max": [
+                round(float(np.min(nat_off_pi_vals)), 4),
+                round(float(np.median(nat_off_pi_vals)), 4),
+                round(float(np.max(nat_off_pi_vals)), 4),
+            ],
+            "spearman_office_pi_vs_worsening_rate": round(float(res_sp.statistic), 4),
+            "p_value": round(float(res_sp.pvalue), 4),
+        }
+
+    return {
+        "kanto": {
+            "excess_measurement_carryover_pi": round(k_excess_pi, 4),
+            "observed_repeat": round(k_obs, 4),
+            "chance_repeat": round(k_ch, 4),
+            "cracking_b_c_to_de": bootstrap_markov_distortion(
+                kanto_tr_crack, ("b", "c"), k_excess_pi, n_boot
+            ),
+            "corrosion_b_c_to_de": bootstrap_markov_distortion(
+                kanto_tr_corr, ("b", "c"), k_excess_pi, n_boot
+            ),
+            "steel_unified_coating_corrosion_to_de": bootstrap_markov_distortion(
+                kanto_tr_steel_unified, ("b", "c"), k_excess_pi, n_boot
+            ),
+            "office_regime_comparison": {
+                "low_inertia_offices_mean_pi": (
+                    round(float(np.mean([kanto_off_pi[o] for o in low_pi_offs])), 4)
+                    if low_pi_offs
+                    else None
+                ),
+                "high_inertia_offices_mean_pi": (
+                    round(float(np.mean([kanto_off_pi[o] for o in high_pi_offs])), 4)
+                    if high_pi_offs
+                    else None
+                ),
+                "cracking_low_inertia_offices": markov_sojourn_years(
+                    [t for v in kanto_tr_crack_low.values() for t in v], ("b", "c")
+                ),
+                "cracking_high_inertia_offices": markov_sojourn_years(
+                    [t for v in kanto_tr_crack_high.values() for t in v], ("b", "c")
+                ),
+                "corrosion_low_inertia_offices": markov_sojourn_years(
+                    [t for v in kanto_tr_corr_low.values() for t in v], ("b", "c")
+                ),
+                "corrosion_high_inertia_offices": markov_sojourn_years(
+                    [t for v in kanto_tr_corr_high.values() for t in v], ("b", "c")
+                ),
+            },
+        },
+        "national_9_regions": {
+            "excess_measurement_carryover_pi": round(n_excess_pi, 4),
+            "observed_repeat": round(n_obs, 4),
+            "chance_repeat": round(n_ch, 4),
+            "office_carryover_vs_worsening": off_corr_summary,
+            "cracking_b_c_to_de": bootstrap_markov_distortion(
+                nat_tr_crack, ("b", "c"), n_excess_pi, n_boot
+            ),
+            "corrosion_b_c_to_de": bootstrap_markov_distortion(
+                nat_tr_corr, ("b", "c"), n_excess_pi, n_boot
+            ),
+            "steel_unified_coating_corrosion_to_de": bootstrap_markov_distortion(
+                nat_tr_steel_unified, ("b", "c"), n_excess_pi, n_boot
+            ),
+            "office_regime_comparison_tertiles": {
+                "low_inertia_tertile_offices": len(nat_low_offs),
+                "high_inertia_tertile_offices": len(nat_high_offs),
+                "low_inertia_mean_pi": (
+                    round(float(np.mean([nat_off_pis[o] for o in nat_low_offs])), 4)
+                    if nat_low_offs
+                    else None
+                ),
+                "high_inertia_mean_pi": (
+                    round(float(np.mean([nat_off_pis[o] for o in nat_high_offs])), 4)
+                    if nat_high_offs
+                    else None
+                ),
+                "cracking_low_inertia_tertile": markov_sojourn_years(
+                    [t for v in nat_crack_low.values() for t in v], ("b", "c")
+                ),
+                "cracking_high_inertia_tertile": markov_sojourn_years(
+                    [t for v in nat_crack_high.values() for t in v], ("b", "c")
+                ),
+                "corrosion_low_inertia_tertile": markov_sojourn_years(
+                    [t for v in nat_corr_low.values() for t in v], ("b", "c")
+                ),
+                "corrosion_high_inertia_tertile": markov_sojourn_years(
+                    [t for v in nat_corr_high.values() for t in v], ("b", "c")
+                ),
+            },
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
+# 4. Bridge-Level Soundness (I/II vs III) & National Inspection Triage Impact
+# ---------------------------------------------------------------------------
+
+
+def analyse_bridge_soundness_discordance(
+    label: str,
+    config_path: Path,
+    pairs_dir: Path,
+) -> dict[str, Any]:
+    """Compare bridge-level statutory Soundness (I/II vs III/IV) against frozen VLM (E7) visual
+    severity across audited bridges in Kanto and Chubu."""
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    root = (config_path.parent / config["root"]).resolve()
+    rater = load_rater(config["raters"]["E7"], root)
+    cross = list(read_jsonl_gz(pairs_dir / "cross.jsonl.gz"))
+
+    by_bridge: dict[str, dict[str, Any]] = {}
+    for r in cross:
+        diag = str(r.get("diagnosis") or "").strip()
+        if diag not in ("Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ", "I", "II", "III", "IV"):
+            continue
+        norm_diag = {"Ⅰ": "I", "Ⅱ": "II", "Ⅲ": "III", "Ⅳ": "IV"}.get(diag, diag)
+        sev = rater.severity(first_current(r), r["damage_type"])
+        if np.isnan(sev):
+            continue
+        b = str(r["bridge"])
+        inf = by_bridge.setdefault(
+            b,
+            {
+                "diagnosis": norm_diag,
+                "office": str(r.get("office") or ""),
+                "unit": str(r.get("unit") or ""),
+                "vlm_severities": [],
+                "recorded_severe_count": 0,
+            },
+        )
+        inf["vlm_severities"].append(float(sev))
+        g1 = str(r.get("g1") or "")
+        if g1 and is_severe(r["damage_type"], g1):
+            inf["recorded_severe_count"] += 1
+
+    if not by_bridge:
+        return {"skipped": f"no bridges with diagnosis in {label}"}
+
+    bridges = sorted(by_bridge)
+    diag_counts = Counter(by_bridge[b]["diagnosis"] for b in bridges)
+    top3_vlm = np.array(
+        [
+            float(np.mean(sorted(by_bridge[b]["vlm_severities"], reverse=True)[:3]))
+            for b in bridges
+        ]
+    )
+    high_photo_cnt = np.array(
+        [sum(s >= 0.75 for s in by_bridge[b]["vlm_severities"]) for b in bridges], dtype=float
+    )
+    is_iii = np.array([by_bridge[b]["diagnosis"] in ("III", "IV") for b in bridges], dtype=bool)
+    is_ii = np.array([by_bridge[b]["diagnosis"] == "II" for b in bridges], dtype=bool)
+    is_i_or_ii = ~is_iii
+
+    auc_top3 = simple_auroc(top3_vlm, is_iii, is_i_or_ii)
+    auc_cnt = simple_auroc(high_photo_cnt, is_iii, is_i_or_ii)
+
+    # Discordance: share of Soundness II bridges whose VLM visual severity exceeds the median of
+    # Soundness III bridges ("visually severe yet graded Soundness II")
+    med_iii_top3 = float(np.median(top3_vlm[is_iii])) if is_iii.any() else math.nan
+    ii_exceeding_iii_median = (
+        round(float(np.mean(top3_vlm[is_ii] >= med_iii_top3)), 4)
+        if is_ii.any() and is_iii.any()
+        else None
+    )
+
+    # Office variation in Soundness III assignment at matched high visual severity (top3_vlm >= 0.65)
+    high_vis = top3_vlm >= 0.65
+    off_iii_rates = []
+    by_off: dict[str, list[bool]] = defaultdict(list)
+    for b, hv, iii in zip(bridges, high_vis, is_iii, strict=True):
+        if hv:
+            by_off[by_bridge[b]["office"]].append(bool(iii))
+    for vals in by_off.values():
+        if len(vals) >= 10:
+            off_iii_rates.append(round(float(np.mean(vals)), 4))
+
+    return {
+        "bridges": len(bridges),
+        "diagnosis_distribution": dict(sorted(diag_counts.items())),
+        "auroc_vlm_top3_severity_for_soundness_III": round(auc_top3, 4),
+        "auroc_vlm_severe_photo_count_for_soundness_III": round(auc_cnt, 4),
+        "median_top3_vlm_severity_in_III": round(med_iii_top3, 4) if is_iii.any() else None,
+        "median_top3_vlm_severity_in_II": (
+            round(float(np.median(top3_vlm[is_ii])), 4) if is_ii.any() else None
+        ),
+        "share_of_soundness_II_exceeding_III_median_visual_severity": ii_exceeding_iii_median,
+        "office_soundness_III_rates_among_high_visual_severity_bridges": sorted(off_iii_rates),
+    }
+
+
+def analyse_national_triage_simulation(
+    xroad_cache: Path,
+    pdf_rows: Path,
+    registry_paths: Sequence[Path],
+    offices_json: Path,
+) -> dict[str, Any]:
+    """Simulate a 5-year -> 10-year extended inspection interval policy on the 774+ scored National
+    Registry bridges: rank bridges by predicted bridge-level worsening probability under Naive
+    Stationary Table vs Contextual GBDT vs Inertia-Debiased Score, and check actual FY2024 severe
+    d/e worsening outcomes."""
+    # Collect earliest deposited p_table and p_record per key across v0, v0.1, v0.1b
+    forecasts_by_bridge: dict[str, dict[tuple[str, ...], dict[str, Any]]] = defaultdict(dict)
+    area_of_bridge: dict[str, str] = {}
+    for rp in registry_paths:
+        if not rp.exists():
+            continue
+        for row in read_jsonl_gz(rp):
+            if row.get("outcome") not in (None, "worse"):
+                continue
+            if "p_table" not in row and "table" not in row:
+                continue
+            fid = str(row["bridge"])
+            area_of_bridge[fid] = str(row.get("area") or "")
+            k = (
+                str(row.get("span") or ""),
+                str(row.get("member_code") or ""),
+                str(row.get("element") or ""),
+                str(row.get("damage_type") or ""),
+            )
+            if k not in forecasts_by_bridge[fid]:
+                forecasts_by_bridge[fid][k] = {
+                    "g0": str(
+                        row.get("grade_2019")
+                        or row.get("earlier_grade")
+                        or row.get("grade")
+                        or ""
+                    ),
+                    "p_table": float(
+                        row["p_table"]
+                        if row.get("p_table") is not None
+                        else (row.get("table") or 0.0)
+                    ),
+                    "p_record": float(
+                        row["p_record"]
+                        if row.get("p_record") is not None
+                        else (row.get("record") or row.get("p_table") or 0.0)
+                    ),
+                }
+
+    off_map = json.loads(offices_json.read_text(encoding="utf-8")) if offices_json.exists() else {}
+
+    # Estimate office excess measurement carry-over pi_o to de-bias apparent hazard
+    off_meas: dict[str, list[tuple[str, Any, Any]]] = defaultdict(list)
+    bridge_outcomes: dict[str, dict[str, Any]] = {}
+    def _triage_one(item: tuple[str, dict[tuple[str, ...], dict[str, Any]]]) -> tuple[str, str, list[tuple[str, Any, Any]], dict[str, Any] | None] | None:
+        fid, fmap = item
+        pair_res = registry_key_pairs(xroad_cache, fid, pdf_rows)
+        if pair_res is None or pair_res[0] < MIN_COVERAGE:
+            return None
+        off = str((off_map.get(fid) or {}).get("office") or office_of(xroad_cache, fid) or "")
+        aoff = f"{area_of_bridge.get(fid, '')}|{off}"
+        m_items = [(s, mp, mc) for s, mp, mc, _, _ in pair_res[1]]
+
+        later_rows = v0.fold(v0.xroad_raw_rows(pdf_rows, fid, LATER, v0.FORMS[:1]))
+        by_k = {
+            (r["span"], r["member_code"], r["element"], r["damage_type"]): r for r in later_rows
+        }
+        any_worse = 0
+        any_severe_worse = 0
+        matched_p_table, matched_p_rec = [], []
+        for k, fc in fmap.items():
+            c = by_k.get(k)
+            if c is None:
+                continue
+            g0, g1 = fc["g0"], str(c.get("grade") or "")
+            if g0 not in ("b", "c", "d") or g1 not in DEGREES:
+                continue
+            matched_p_table.append(fc["p_table"])
+            matched_p_rec.append(fc["p_record"])
+            if DEGREES.index(g1) > DEGREES.index(g0):
+                any_worse += 1
+                if g1 in ("d", "e"):
+                    any_severe_worse += 1
+        b_out = None
+        if len(matched_p_table) >= 5:
+            pt = np.clip(np.array(matched_p_table), 1e-4, 0.999)
+            pr = np.clip(np.array(matched_p_rec), 1e-4, 0.999)
+            b_out = {
+                "aoff": aoff,
+                "area": area_of_bridge.get(fid, ""),
+                "n_keys": len(matched_p_table),
+                "mean_p_table": float(pt.mean()),
+                "mean_p_record": float(pr.mean()),
+                "prob_any_table": float(1.0 - np.prod(1.0 - pt)),
+                "prob_any_record": float(1.0 - np.prod(1.0 - pr)),
+                "actual_worsened_count": any_worse,
+                "actual_severe_worsened_count": any_severe_worse,
+                "actual_any_severe_worsened": any_severe_worse > 0,
+            }
+        return fid, aoff, m_items, b_out
+
+    with ThreadPoolExecutor(max_workers=24) as pool:
+        triage_fetched = list(pool.map(_triage_one, sorted(forecasts_by_bridge.items())))
+
+    for res_t in triage_fetched:
+        if res_t is None:
+            continue
+        fid, aoff, m_items, b_out = res_t
+        off_meas[aoff].extend(m_items)
+        if b_out is not None:
+            bridge_outcomes[fid] = b_out
+
+    if len(bridge_outcomes) < 30:
+        return {"skipped": f"only {len(bridge_outcomes)} scored bridges"}
+
+    # Office excess carry-over pi_o
+    off_pi: dict[str, float] = {}
+    all_m = [it for v in off_meas.values() for it in v]
+    g_obs, g_ch, _ = chance_level(all_m)
+    global_pi = max(0.0, (g_obs - g_ch) / max(1.0 - g_ch, 1e-6))
+    for aoff, items in off_meas.items():
+        obs_o, ch_o, n_o = chance_level(items)
+        if n_o >= 30:
+            off_pi[aoff] = min(0.85, max(0.0, (obs_o - ch_o) / max(1.0 - ch_o, 1e-6)))
+
+    fids = sorted(bridge_outcomes)
+    score_table = np.array([bridge_outcomes[f]["mean_p_table"] for f in fids])
+    score_record = np.array([bridge_outcomes[f]["mean_p_record"] for f in fids])
+    # Inertia-adjusted physical hazard score: bridges in high-carry-over offices had suppressed
+    # historical recording, whereas true physical hazard scales by 1 / (1 - pi_o)
+    pi_vec = np.array([off_pi.get(bridge_outcomes[f]["aoff"], global_pi) for f in fids])
+    score_debiased = score_record / np.maximum(1.0 - pi_vec, 0.15)
+
+    sev_worse = np.array([bridge_outcomes[f]["actual_any_severe_worsened"] for f in fids], dtype=bool)
+
+    # Policy simulation: defer lowest-risk 50% of bridges from 5-year to 10-year cycle.
+    # How many bridges change eligibility ("defer" <-> "inspect at 5 yr") between Naive Table,
+    # Contextual Record, and Inertia-Debiased Contextual Record?
+    med_table = float(np.median(score_table))
+    med_rec = float(np.median(score_record))
+    med_deb = float(np.median(score_debiased))
+
+    defer_table = score_table < med_table
+    defer_rec = score_record < med_rec
+    defer_deb = score_debiased < med_deb
+
+    return {
+        "scored_bridges": len(fids),
+        "bridges_with_recorded_severe_de_worsening": int(sev_worse.sum()),
+        "bridge_auroc_for_recorded_severe_worsening": {
+            "naive_table_mean": round(simple_auroc(score_table, sev_worse, ~sev_worse), 4),
+            "contextual_record_mean": round(simple_auroc(score_record, sev_worse, ~sev_worse), 4),
+        },
+        "defer_lowest_50pct_policy_reclassification": {
+            "share_reclassified_table_vs_contextual": round(
+                float(np.mean(defer_table != defer_rec)), 4
+            ),
+            "share_reclassified_contextual_vs_inertia_debiased": round(
+                float(np.mean(defer_rec != defer_deb)), 4
+            ),
+            "share_reclassified_naive_table_vs_inertia_debiased": round(
+                float(np.mean(defer_table != defer_deb)), 4
+            ),
+            "false_deferral_recorded_severe_share_naive_table": round(
+                float(sev_worse[defer_table].sum() / max(sev_worse.sum(), 1)), 4
+            ),
+            "false_deferral_recorded_severe_share_contextual": round(
+                float(sev_worse[defer_rec].sum() / max(sev_worse.sum(), 1)), 4
+            ),
+        },
+    }
+
+
+def _safe_corr(fn: Any, a: Sequence[float], b: Sequence[float]) -> tuple[float | None, float | None]:
+    if len(a) < 3 or np.std(a) == 0.0 or np.std(b) == 0.0:
+        return None, None
+    res = fn(a, b)
+    return round(float(res.statistic), 4), round(float(res.pvalue), 5)
+
+
+def analyse_cross_year_persistence(
+    ps24_shares: Mapping[str, Any], ps25_shares: Mapping[str, Any], field: str = "paired"
+) -> dict[str, Any]:
+    """Evaluate cross-year (FY2024 -> FY2025, zero bridge overlap) persistence of regional
+    previous-photograph pairing conventions across pre-existing defects (prior grades b, c, d),
+    grade-standardized to the FY2024 national baseline composition, including prior-year baselines,
+    exact 9! = 362,880 regional-assignment permutation test, and leave-one-region-out stability."""
+    regions = [
+        ("北海道", "Hokkaido"),
+        ("東北", "Tohoku"),
+        ("北陸", "Hokuriku"),
+        ("中部", "Chubu"),
+        ("近畿", "Kinki"),
+        ("中国", "Chugoku"),
+        ("四国", "Shikoku"),
+        ("九州", "Kyushu"),
+        ("沖縄", "Okinawa"),
+    ]
+    n_reg = len(regions)
+    out: dict[str, Any] = {}
+    for dtype in ("all", "corrosion", "cracking"):
+        s24 = ps24_shares[dtype]
+        s25 = ps25_shares[dtype]
+        w24 = {
+            g: sum(
+                s24.get(f"all|{ch}|by_previous_grade", {}).get(g, {}).get("damages", 0)
+                for ch in ("worse", "same", "better")
+            )
+            for g in ("b", "c", "d")
+        }
+        wtot = sum(w24.values()) or 1
+        w24 = {g: v / wtot for g in ("b", "c", "d") for v in [w24[g]]}
+
+        nat_tw24 = 0.0
+        for g in ("b", "c", "d"):
+            d24_nat_g = {ch: s24.get(f"all|{ch}|by_previous_grade", {}).get(g, {}) for ch in ("worse", "same", "better")}
+            n24_nat_g = sum(d24_nat_g[ch].get("damages", 0) for ch in ("worse", "same", "better"))
+            if n24_nat_g:
+                nat_tw24 += w24[g] * (d24_nat_g["worse"].get("damages", 0) / n24_nat_g)
+
+        reg_d24_list: list[dict[str, dict[str, Any]]] = []
+        reg_m24_list: list[dict[str, float]] = []
+        reg_d25_list: list[dict[str, dict[str, Any]]] = []
+        for r_ja, _r_en in regions:
+            rm: dict[str, float] = {}
+            for ch in ("worse", "same", "better"):
+                c_p = sum(s24.get(f"{r_ja}|{ch}|by_previous_grade", {}).get(g, {}).get(field, 0) for g in ("b", "c", "d"))
+                c_d = sum(s24.get(f"{r_ja}|{ch}|by_previous_grade", {}).get(g, {}).get("damages", 0) for g in ("b", "c", "d"))
+                rm[ch] = (c_p + 0.5) / (c_d + 1.0)
+            reg_m24_list.append(rm)
+            reg_d24_list.append({
+                g: {ch: s24.get(f"{r_ja}|{ch}|by_previous_grade", {}).get(g, {}) for ch in ("worse", "same", "better")}
+                for g in ("b", "c", "d")
+            })
+            reg_d25_list.append({
+                g: {ch: s25.get(f"{r_ja}|{ch}|by_previous_grade", {}).get(g, {}) for ch in ("worse", "same", "better")}
+                for g in ("b", "c", "d")
+            })
+
+        def ipw_from_ref(i25: int, ref_by_g: Mapping[str, Mapping[str, Any]], prior_m: Mapping[str, float] | None) -> float:
+            val = 0.0
+            for g in ("b", "c", "d"):
+                d25_g = reg_d25_list[i25][g]
+                ref_g = ref_by_g[g]
+                ests = {}
+                for ch in ("worse", "same", "better"):
+                    rc = ref_g[ch].get(field, 0)
+                    rd = ref_g[ch].get("damages", 0)
+                    pr = (rc + 10.0 * prior_m[ch]) / (rd + 10.0) if prior_m is not None else (rc + 0.5) / (rd + 1.0)
+                    ests[ch] = d25_g[ch].get(field, 0) / max(pr, 1e-4)
+                s_e = sum(ests.values())
+                val += w24[g] * (ests["worse"] / s_e if s_e > 0 else 0.0)
+            return val
+
+        d24_nat_by_g = {
+            g: {ch: s24.get(f"all|{ch}|by_previous_grade", {}).get(g, {}) for ch in ("worse", "same", "better")}
+            for g in ("b", "c", "d")
+        }
+
+        per_reg: dict[str, Any] = {}
+        ps24_v, ps25_v, pw24_v, pw25_v = [], [], [], []
+        tw24_v, tw25_v, naive25_v, ipw_nat25_v, ipw_reg25_v = [], [], [], [], []
+        tot24_n = tot25_n = tot25_p = 0
+
+        for idx, (_r_ja, r_en) in enumerate(regions):
+            ps_24 = ps_25 = pw_24 = pw_25 = tw_24 = tw_25 = naive_num = 0.0
+            n24_r = n25_r = p25_r = 0
+            for g in ("b", "c", "d"):
+                d24 = reg_d24_list[idx][g]
+                d25 = reg_d25_list[idx][g]
+                n24 = sum(d24[ch].get("damages", 0) for ch in ("worse", "same", "better"))
+                n25 = sum(d25[ch].get("damages", 0) for ch in ("worse", "same", "better"))
+                p25 = sum(d25[ch].get(field, 0) for ch in ("worse", "same", "better"))
+                n24_r += n24
+                n25_r += n25
+                p25_r += p25
+                wg = w24[g]
+                ps_24 += wg * (d24["same"].get(field, 0) / d24["same"]["damages"] if d24["same"].get("damages") else 0.0)
+                ps_25 += wg * (d25["same"].get(field, 0) / d25["same"]["damages"] if d25["same"].get("damages") else 0.0)
+                pw_24 += wg * (d24["worse"].get(field, 0) / d24["worse"]["damages"] if d24["worse"].get("damages") else 0.0)
+                pw_25 += wg * (d25["worse"].get(field, 0) / d25["worse"]["damages"] if d25["worse"].get("damages") else 0.0)
+                tw_24 += wg * (d24["worse"].get("damages", 0) / n24 if n24 else 0.0)
+                tw_25 += wg * (d25["worse"].get("damages", 0) / n25 if n25 else 0.0)
+                naive_num += wg * (d25["worse"].get(field, 0) / p25 if p25 else 0.0)
+
+            ipw_nat_num = ipw_from_ref(idx, d24_nat_by_g, None)
+            ipw_reg_num = ipw_from_ref(idx, reg_d24_list[idx], reg_m24_list[idx])
+
+            tot24_n += n24_r
+            tot25_n += n25_r
+            tot25_p += p25_r
+            per_reg[r_en] = {
+                "fy2024_damages_bcd": n24_r,
+                "fy2025_damages_bcd": n25_r,
+                f"fy2025_{field}_bcd": p25_r,
+                "pair_prob_unchanged_fy2024": round(ps_24, 4),
+                "pair_prob_unchanged_fy2025": round(ps_25, 4),
+                "pair_prob_worsened_fy2024": round(pw_24, 4),
+                "pair_prob_worsened_fy2025": round(pw_25, 4),
+                "standardized_worsening_fy2024": round(tw_24, 4),
+                "standardized_worsening_fy2025": round(tw_25, 4),
+                "naive_photo_worsening_fy2025": round(naive_num, 4),
+                "ipw_fy2024_national_worsening_fy2025": round(ipw_nat_num, 4),
+                "ipw_fy2024_regional_worsening_fy2025": round(ipw_reg_num, 4),
+            }
+            ps24_v.append(ps_24)
+            ps25_v.append(ps_25)
+            pw24_v.append(pw_24)
+            pw25_v.append(pw_25)
+            tw24_v.append(tw_24)
+            tw25_v.append(tw_25)
+            naive25_v.append(naive_num)
+            ipw_nat25_v.append(ipw_nat_num)
+            ipw_reg25_v.append(ipw_reg_num)
+
+        # Cross-pairing matrix M[i, j]: FY2025 region i calibrated with FY2024 region j's pairing habit
+        cross_mat = np.zeros((n_reg, n_reg), dtype=np.float64)
+        for i25 in range(n_reg):
+            for j24 in range(n_reg):
+                cross_mat[i25, j24] = ipw_from_ref(i25, reg_d24_list[j24], reg_m24_list[j24])
+
+        # Exact 9! = 362,880 permutation distribution of Spearman rho
+        tw25_arr = np.asarray(tw25_v, dtype=np.float64)
+        perm_idx = np.asarray(list(permutations(range(n_reg))), dtype=np.int64)  # (362880, 9)
+        perm_vals = cross_mat[np.arange(n_reg)[None, :], perm_idx]  # (362880, 9)
+        # Rank along axis=1 (average ranks via argsort-of-argsort when ties absent; use scipy rankdata if needed)
+        from scipy.stats import rankdata
+        r_true = rankdata(tw25_arr)
+        r_true_c = r_true - r_true.mean()
+        r_true_norm = float(np.sqrt(np.sum(r_true_c ** 2)))
+        r_perm = rankdata(perm_vals, axis=1)
+        r_perm_c = r_perm - r_perm.mean(axis=1, keepdims=True)
+        r_perm_norm = np.sqrt(np.sum(r_perm_c ** 2, axis=1))
+        valid_mask = (r_perm_norm > 0) & (r_true_norm > 0)
+        perm_rhos = np.full(len(perm_idx), np.nan, dtype=np.float64)
+        perm_rhos[valid_mask] = (r_perm_c[valid_mask] @ r_true_c) / (r_perm_norm[valid_mask] * r_true_norm)
+
+        top3_true = set(np.argsort(tw25_v)[-3:])
+        u_rho, u_p = _safe_corr(spearmanr, ps24_v, ps25_v)
+        u_r, _ = _safe_corr(pearsonr, ps24_v, ps25_v)
+        w_rho, w_p = _safe_corr(spearmanr, pw24_v, pw25_v)
+        r_ph, _ = _safe_corr(spearmanr, tw25_v, naive25_v)
+        r_nat, _ = _safe_corr(spearmanr, tw25_v, ipw_nat25_v)
+        r_prior_reg, p_prior_reg = _safe_corr(spearmanr, tw25_v, tw24_v)
+        r_reg, p_reg = _safe_corr(spearmanr, tw25_v, ipw_reg25_v)
+
+        perm_valid = perm_rhos[np.isfinite(perm_rhos)]
+        obs_r_exact = float(perm_rhos[0]) if len(perm_rhos) else math.nan  # identity permutation is index 0
+        perm_ge = int(np.sum(perm_valid >= obs_r_exact - 1e-12)) if len(perm_valid) and math.isfinite(obs_r_exact) else None
+        perm_p = round(perm_ge / len(perm_valid), 5) if perm_ge is not None and len(perm_valid) else None
+        perm_med = round(float(np.median(perm_valid)), 4) if len(perm_valid) else None
+
+        loro_rhos = []
+        for drop_idx in range(n_reg):
+            sub_t = [tw25_v[k] for k in range(n_reg) if k != drop_idx]
+            sub_e = [ipw_reg25_v[k] for k in range(n_reg) if k != drop_idx]
+            sr, _ = _safe_corr(spearmanr, sub_t, sub_e)
+            if sr is not None:
+                loro_rhos.append(sr)
+
+        out[dtype] = {
+            "fy2024_damages_bcd": tot24_n,
+            "fy2025_damages_bcd": tot25_n,
+            f"fy2025_{field}_bcd": tot25_p,
+            "unchanged_pair_persistence_spearman": u_rho,
+            "unchanged_pair_persistence_p": u_p,
+            "unchanged_pair_persistence_pearson": u_r,
+            "worsened_pair_persistence_spearman": w_rho,
+            "worsened_pair_persistence_p": w_p,
+            "fy2025_rank_spearman_photo_only": r_ph,
+            "fy2025_mae_pt_photo_only": round(float(100 * np.mean(np.abs(tw25_arr - np.array(naive25_v)))), 2),
+            "fy2025_top3_match_photo_only": len(top3_true & set(np.argsort(naive25_v)[-3:])),
+            "fy2025_rank_spearman_fy24_national_ipw": r_nat,
+            "fy2025_mae_pt_fy24_national_ipw": round(float(100 * np.mean(np.abs(tw25_arr - np.array(ipw_nat25_v)))), 2),
+            "fy2025_top3_match_fy24_national_ipw": len(top3_true & set(np.argsort(ipw_nat25_v)[-3:])),
+            "fy2025_rank_spearman_fy24_prior_regional_rate": r_prior_reg,
+            "fy2025_rank_p_fy24_prior_regional_rate": p_prior_reg,
+            "fy2025_mae_pt_fy24_prior_regional_rate": round(float(100 * np.mean(np.abs(tw25_arr - np.array(tw24_v)))), 2),
+            "fy2025_top3_match_fy24_prior_regional_rate": len(top3_true & set(np.argsort(tw24_v)[-3:])),
+            "fy2025_mae_pt_fy24_prior_national_mean": round(float(100 * np.mean(np.abs(tw25_arr - nat_tw24))), 2),
+            "fy2025_rank_spearman_fy24_regional_ipw": r_reg,
+            "fy2025_rank_p_fy24_regional_ipw": p_reg,
+            "fy2025_mae_pt_fy24_regional_ipw": round(float(100 * np.mean(np.abs(tw25_arr - np.array(ipw_reg25_v)))), 2),
+            "fy2025_top3_match_fy24_regional_ipw": len(top3_true & set(np.argsort(ipw_reg25_v)[-3:])),
+            "regional_assignment_perm_total": int(len(perm_valid)),
+            "regional_assignment_perm_ge_count": perm_ge,
+            "regional_assignment_perm_exact_p": perm_p,
+            "regional_assignment_perm_median_spearman": perm_med,
+            "leave_one_region_out_spearman_min": min(loro_rhos) if loro_rhos else None,
+            "leave_one_region_out_spearman_max": max(loro_rhos) if loro_rhos else None,
+            "by_region": per_reg,
+        }
+    return out
+
+
+def analyse_national_office_cross_year_persistence(
+    office_doc: Mapping[str, Any],
+    field: str = "paired",
+    min_same: int = 20,
+    min_paired_fy25: int = 10,
+    n_perm: int = 10000,
+    n_boot: int = 5000,
+) -> dict[str, Any]:
+    """Cross-year (FY2024 -> FY2025, zero bridge overlap) persistence of recording conventions
+    across individual national highway offices, with office-cluster bootstrap 95% intervals,
+    within-region office-label permutation tests, leave-one-office-out stability, and breakdowns
+    by damage type and initial grade."""
+    offices = list(office_doc.get("offices") or [])
+
+    def eval_slice(dtype: str, grades: tuple[str, ...], req_same: int, req_p25: int) -> dict[str, Any]:
+        # Global FY2024 marginal pairing probabilities for empirical-Bayes shrinkage
+        nat_m24: dict[str, float] = {}
+        for ch in ("worse", "same", "better"):
+            cp = sum(
+                r.get("fy2024", {}).get(dtype, {}).get(ch, {}).get(g, {}).get(field, 0)
+                for r in offices
+                for g in grades
+            )
+            cd = sum(
+                r.get("fy2024", {}).get(dtype, {}).get(ch, {}).get(g, {}).get("damages", 0)
+                for r in offices
+                for g in grades
+            )
+            nat_m24[ch] = (cp + 0.5) / (cd + 1.0)
+
+        rows_e = []
+        b24_sum = b25_sum = 0
+        for r in offices:
+            d24 = r.get("fy2024", {}).get(dtype, {})
+            d25 = r.get("fy2025", {}).get(dtype, {})
+            s24_d = sum(d24.get("same", {}).get(g, {}).get("damages", 0) for g in grades)
+            s25_d = sum(d25.get("same", {}).get(g, {}).get("damages", 0) for g in grades)
+            p25_tot = sum(
+                d25.get(ch, {}).get(g, {}).get(field, 0)
+                for ch in ("worse", "same", "better")
+                for g in grades
+            )
+            if s24_d < req_same or s25_d < req_same or p25_tot < req_p25:
+                continue
+            b24_sum += int(r.get("fy2024_bridges_bcd", 0))
+            b25_sum += int(r.get("fy2025_bridges_bcd", 0))
+            s24_p = sum(d24.get("same", {}).get(g, {}).get(field, 0) for g in grades)
+            s25_p = sum(d25.get("same", {}).get(g, {}).get(field, 0) for g in grades)
+            t24_d = sum(d24.get(ch, {}).get(g, {}).get("damages", 0) for ch in ("worse", "same", "better") for g in grades)
+            t25_d = sum(d25.get(ch, {}).get(g, {}).get("damages", 0) for ch in ("worse", "same", "better") for g in grades)
+            w24_d = sum(d24.get("worse", {}).get(g, {}).get("damages", 0) for g in grades)
+            w25_d = sum(d25.get("worse", {}).get(g, {}).get("damages", 0) for g in grades)
+            w25_p = sum(d25.get("worse", {}).get(g, {}).get(field, 0) for g in grades)
+
+            probs24 = {}
+            p25_by_ch = {}
+            for ch in ("worse", "same", "better"):
+                rc = sum(d24.get(ch, {}).get(g, {}).get(field, 0) for g in grades)
+                rd = sum(d24.get(ch, {}).get(g, {}).get("damages", 0) for g in grades)
+                probs24[ch] = (rc + 10.0 * nat_m24[ch]) / (rd + 10.0)
+                p25_by_ch[ch] = sum(d25.get(ch, {}).get(g, {}).get(field, 0) for g in grades)
+            ests = {ch: p25_by_ch[ch] / max(probs24[ch], 1e-4) for ch in ("worse", "same", "better")}
+            ipw_w = ests["worse"] / sum(ests.values()) if sum(ests.values()) > 0 else 0.0
+            rows_e.append({
+                "region": str(r["region"]),
+                "u24": s24_p / s24_d,
+                "u25": s25_p / s25_d,
+                "tw24": w24_d / t24_d if t24_d else 0.0,
+                "tw25": w25_d / t25_d if t25_d else 0.0,
+                "nv25": w25_p / p25_tot if p25_tot else 0.0,
+                "ipw25": ipw_w,
+                "probs24": probs24,
+                "p25_by_ch": p25_by_ch,
+            })
+
+        n_off = len(rows_e)
+        if n_off < 6:
+            return {"offices_evaluated": n_off}
+
+        u24 = np.array([x["u24"] for x in rows_e])
+        u25 = np.array([x["u25"] for x in rows_e])
+        tw24 = np.array([x["tw24"] for x in rows_e])
+        tw25 = np.array([x["tw25"] for x in rows_e])
+        nv25 = np.array([x["nv25"] for x in rows_e])
+        ipw25 = np.array([x["ipw25"] for x in rows_e])
+        regs = [x["region"] for x in rows_e]
+
+        u_rho, u_p = _safe_corr(spearmanr, u24, u25)
+        u_r, _ = _safe_corr(pearsonr, u24, u25)
+        tw_rho, tw_p = _safe_corr(spearmanr, tw24, tw25)
+        nv_rho, nv_p = _safe_corr(spearmanr, tw25, nv25)
+        ipw_rho, ipw_p = _safe_corr(spearmanr, tw25, ipw25)
+
+        # Within-region office-demeaned persistence + within-region office-label permutation test
+        reg_idx: dict[str, list[int]] = defaultdict(list)
+        for i, rg in enumerate(regs):
+            reg_idx[rg].append(i)
+        du24 = np.array([u24[i] - float(np.mean(u24[reg_idx[regs[i]]])) for i in range(n_off)])
+        du25 = np.array([u25[i] - float(np.mean(u25[reg_idx[regs[i]]])) for i in range(n_off)])
+        wr_rho, _ = _safe_corr(spearmanr, du24, du25)
+
+        rng = np.random.default_rng(0)
+        perm_u_ge = 0
+        perm_wr_ge = 0
+        perm_ipw_ge = 0
+        for _ in range(n_perm):
+            # Permute FY2024 office profiles across all offices (and separately within each region)
+            p_all = rng.permutation(n_off)
+            r_pa, _ = _safe_corr(spearmanr, u24[p_all], u25)
+            if r_pa is not None and u_rho is not None and r_pa >= u_rho - 1e-12:
+                perm_u_ge += 1
+            # Permute FY2024 pairing models across offices for IPW test
+            ipw_perm = np.zeros(n_off, dtype=np.float64)
+            for i25 in range(n_off):
+                pr24 = rows_e[int(p_all[i25])]["probs24"]
+                p25c = rows_e[i25]["p25_by_ch"]
+                es = {ch: p25c[ch] / max(pr24[ch], 1e-4) for ch in ("worse", "same", "better")}
+                ipw_perm[i25] = es["worse"] / sum(es.values()) if sum(es.values()) > 0 else 0.0
+            r_ip, _ = _safe_corr(spearmanr, tw25, ipw_perm)
+            if r_ip is not None and ipw_rho is not None and r_ip >= ipw_rho - 1e-12:
+                perm_ipw_ge += 1
+            # Within-region permutation
+            p_wr = np.arange(n_off)
+            for idxs in reg_idx.values():
+                if len(idxs) > 1:
+                    p_wr[idxs] = rng.permutation(idxs)
+            r_w, _ = _safe_corr(spearmanr, du24[p_wr], du25)
+            if r_w is not None and wr_rho is not None and r_w >= wr_rho - 1e-12:
+                perm_wr_ge += 1
+
+        # Office-cluster bootstrap 95% intervals
+        boot_u, boot_ipw = [], []
+        for _ in range(n_boot):
+            bi = rng.integers(0, n_off, size=n_off)
+            bu, _ = _safe_corr(spearmanr, u24[bi], u25[bi])
+            bip, _ = _safe_corr(spearmanr, tw25[bi], ipw25[bi])
+            if bu is not None:
+                boot_u.append(bu)
+            if bip is not None:
+                boot_ipw.append(bip)
+
+        # Leave-one-office-out stability
+        looo_u, looo_ipw = [], []
+        for drop_i in range(n_off):
+            keep = [k for k in range(n_off) if k != drop_i]
+            lu, _ = _safe_corr(spearmanr, u24[keep], u25[keep])
+            li, _ = _safe_corr(spearmanr, tw25[keep], ipw25[keep])
+            if lu is not None:
+                looo_u.append(lu)
+            if li is not None:
+                looo_ipw.append(li)
+
+        return {
+            "offices_evaluated": n_off,
+            "fy2024_bridges_bcd": b24_sum,
+            "fy2025_bridges_bcd": b25_sum,
+            "unchanged_pair_persistence_spearman": u_rho,
+            "unchanged_pair_persistence_p": u_p,
+            "unchanged_pair_persistence_perm_p": round(perm_u_ge / n_perm, 5),
+            "unchanged_pair_persistence_boot_95ci": (
+                [round(float(np.quantile(boot_u, 0.025)), 4), round(float(np.quantile(boot_u, 0.975)), 4)]
+                if boot_u else None
+            ),
+            "unchanged_pair_persistence_pearson": u_r,
+            "within_region_office_demeaned_spearman": wr_rho,
+            "within_region_office_permutation_p": round(perm_wr_ge / n_perm, 5),
+            "leave_one_office_out_persistence_range": [min(looo_u), max(looo_u)] if looo_u else None,
+            "tabular_worsening_persistence_spearman": tw_rho,
+            "tabular_worsening_persistence_p": tw_p,
+            "fy2025_office_rank_spearman_photo_only": nv_rho,
+            "fy2025_office_rank_p_photo_only": nv_p,
+            "fy2025_office_rank_spearman_fy24_office_ipw": ipw_rho,
+            "fy2025_office_rank_p_fy24_office_ipw": ipw_p,
+            "fy2025_office_rank_perm_p_fy24_office_ipw": round(perm_ipw_ge / n_perm, 5),
+            "fy2025_office_rank_boot_95ci_fy24_office_ipw": (
+                [round(float(np.quantile(boot_ipw, 0.025)), 4), round(float(np.quantile(boot_ipw, 0.975)), 4)]
+                if boot_ipw else None
+            ),
+            "leave_one_office_out_ipw_rank_range": [min(looo_ipw), max(looo_ipw)] if looo_ipw else None,
+        }
+
+    return {
+        "all_bcd_min20": eval_slice("all", ("b", "c", "d"), min_same, min_paired_fy25),
+        "all_bcd_min50": eval_slice("all", ("b", "c", "d"), 50, min_paired_fy25),
+        "by_damage_type_min10": {
+            dt: eval_slice(dt, ("b", "c", "d"), 10, 5) for dt in ("corrosion", "cracking")
+        },
+        "by_prior_grade_min10": {
+            g: eval_slice("all", (g,), 10, 5) for g in ("b", "c")
+        },
+    }
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--repo-root", type=Path, default=Path(".."))
+    parser.add_argument("--n-boot", type=int, default=1000)
+    parser.add_argument("--only-batch", action="store_true", help="update only section 2 in --out")
+    parser.add_argument("--only-cross-year", action="store_true", help="update only cross-year persistence in --out")
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args(argv)
+    R = args.repo_root.resolve()
+
+    if args.only_cross_year and args.out.exists():
+        report = json.loads(args.out.read_text(encoding="utf-8"))
+        print("[cross-year only] Updating FY2024 -> FY2025 convention persistence...")
+        ps24 = json.loads((R / "docs/research/measurements/national_s1/pair_selection.json").read_text(encoding="utf-8"))
+        ps25 = json.loads((R / "docs/research/measurements/national_s1_confirm/pair_selection.json").read_text(encoding="utf-8"))
+        off_cy_p = R / "docs/research/measurements/national_s1_confirm/office_pair_selection_cross_year.json"
+        cy_out: dict[str, Any] = {
+            "national_9_regions_paired": analyse_cross_year_persistence(ps24["shares"], ps25["shares"], field="paired"),
+            "national_9_regions_printed": analyse_cross_year_persistence(ps24["shares"], ps25["shares"], field="printed"),
+        }
+        if off_cy_p.exists():
+            cy_out["national_offices_paired"] = analyse_national_office_cross_year_persistence(
+                json.loads(off_cy_p.read_text(encoding="utf-8")), field="paired"
+            )
+        report["cross_year_convention_persistence"] = cy_out
+        args.out.write_text(
+            json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        print(f"updated {args.out}")
+        return
+
+    if args.only_batch and args.out.exists():
+        report = json.loads(args.out.read_text(encoding="utf-8"))
+        print("[2/4 only] Updating operational lot decomposition...")
+        report["hierarchical_batch_decomposition"] = analyse_batch_decomposition(
+            R / PATHS["kanto_panel"], n_perm=2000
+        )
+        args.out.write_text(
+            json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        print(f"updated {args.out}")
+        return
+
+    cohorts_marks = {
+        "kanto_half_b": (
+            R / PATHS["kanto_config"],
+            R / "data/derived/inspection_vlm/v1/pairs",
+            [
+                R / "data/derived/inspection_vlm/v1/eval/marks-current/outputs.jsonl",
+                R / "data/derived/inspection_vlm/v1/eval/marks-previous/outputs.jsonl",
+            ],
+            "B",
+            None,
+        ),
+        "chubu": (
+            R / PATHS["chubu_config"],
+            R / PATHS["chubu_pairs"],
+            [
+                R / "data/derived/inspection_vlm/chubu_v1/eval/marks-current/outputs.jsonl",
+                R / "data/derived/inspection_vlm/chubu_v1/eval/marks-previous/outputs.jsonl",
+            ],
+            "all",
+            None,
+        ),
+        "national_fy2024": (
+            R / PATHS["national_s1_config"],
+            R / PATHS["national_s1_pairs"],
+            [
+                R / "data/xroad/photos/registry/eval/marks-current/outputs.jsonl",
+                R / "data/xroad/photos/registry/eval/marks-previous/outputs.jsonl",
+            ],
+            "all",
+            None,
+        ),
+        "national_fy2025": (
+            R / PATHS["national_s1_confirm_config"],
+            R / PATHS["national_s1_confirm_pairs"],
+            [
+                R / "data/xroad/photos/confirm2025/eval/marks-current/outputs.jsonl",
+                R / "data/xroad/photos/confirm2025/eval/marks-previous/outputs.jsonl",
+            ],
+            "all",
+            R / "ml/configs/audit_confirm_g4.yaml",
+        ),
+    }
+
+    report: dict[str, Any] = {"n_boot": args.n_boot}
+
+    print("[1/4] Running multimodal MARKS & chalk-width causal decomposition...")
+    report["marks_and_chalk_forensics"] = {
+        cname: analyse_cohort_marks(cname, cfg, pdir, mpaths, hmode, args.n_boot, ecfg)
+        for cname, (cfg, pdir, mpaths, hmode, ecfg) in cohorts_marks.items()
+    }
+    report["kanto_ledger_vs_photo_marks_3way"] = analyse_kanto_ledger_vs_marks(
+        R / PATHS["kanto_panel"],
+        R / "data/derived/inspection_vlm/v1/pairs",
+        cohorts_marks["kanto_half_b"][2],
+    )
+
+    print("[2/4] Running operational lot variance decomposition...")
+    report["hierarchical_batch_decomposition"] = analyse_batch_decomposition(
+        R / PATHS["kanto_panel"], n_perm=2000
+    )
+
+    print("[3/4] Running national & Kanto Markov deterioration curve distortion...")
+    reg_paths = [R / PATHS[f"registry_{d}"] for d in DEPOSITS]
+    offices_json = R / "data/xroad/registry/offices.json"
+    report["deterioration_curve_distortion"] = analyse_deterioration_distortion(
+        R / PATHS["kanto_panel"],
+        R / PATHS["xroad_cache"],
+        R / PATHS["pdf_rows"],
+        reg_paths,
+        offices_json,
+        n_boot=args.n_boot,
+    )
+
+    print("[4/4] Running bridge-level Soundness III discordance & 10-year triage impact...")
+    report["soundness_and_policy_impact"] = {
+        "kanto_soundness_discordance": analyse_bridge_soundness_discordance(
+            "kanto", R / PATHS["kanto_config"], R / "data/derived/inspection_vlm/v1/pairs"
+        ),
+        "chubu_soundness_discordance": analyse_bridge_soundness_discordance(
+            "chubu", R / PATHS["chubu_config"], R / PATHS["chubu_pairs"]
+        ),
+        "national_10yr_triage_simulation": analyse_national_triage_simulation(
+            R / PATHS["xroad_cache"],
+            R / PATHS["pdf_rows"],
+            reg_paths,
+            offices_json,
+        ),
+    }
+
+    ps24_p = R / "docs/research/measurements/national_s1/pair_selection.json"
+    ps25_p = R / "docs/research/measurements/national_s1_confirm/pair_selection.json"
+    off_cy_p = R / "docs/research/measurements/national_s1_confirm/office_pair_selection_cross_year.json"
+    if ps24_p.exists() and ps25_p.exists():
+        ps24 = json.loads(ps24_p.read_text(encoding="utf-8"))
+        ps25 = json.loads(ps25_p.read_text(encoding="utf-8"))
+        cy_out = {
+            "national_9_regions_paired": analyse_cross_year_persistence(ps24["shares"], ps25["shares"], field="paired"),
+            "national_9_regions_printed": analyse_cross_year_persistence(ps24["shares"], ps25["shares"], field="printed"),
+        }
+        if off_cy_p.exists():
+            cy_out["national_offices_paired"] = analyse_national_office_cross_year_persistence(
+                json.loads(off_cy_p.read_text(encoding="utf-8")), field="paired"
+            )
+        report["cross_year_convention_persistence"] = cy_out
+
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"wrote {args.out}")
+
+
+if __name__ == "__main__":
+    main()

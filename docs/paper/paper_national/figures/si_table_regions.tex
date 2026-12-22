@@ -1,0 +1,42 @@
+% written by scripts/table_si_confirm.py from docs/research/measurements/national_s1_confirm
+\begin{sidewaystable}[p]
+\singlespacing
+\centering
+\caption{\textbf{The FY2025 cohort by region.} Damage pairs with the recorded change, the repair AUROC of the fine-tuned rater, and the AUROC with which visible change separates damages recorded worse from damages recorded unchanged, for corrosion and concrete cracking, with 95\% bootstrap intervals over site units. FT, fine-tuned rater; RL, reinforcement-learned rater; Worse, recorded worsenings of the type. FY2024 values are from the exploration of the nine regions. A type with fewer than 15 recorded worsenings in a region has no value. All values in this table are descriptive.}
+\label{tab:si_regions}
+\scriptsize
+\begin{tabular}{lrrllrllrl}
+\toprule
+& Damage & Worse / unchanged & Repairs & & \multicolumn{3}{c}{FY2025 cohort} & \multicolumn{2}{c}{FY2024 (exploration)} \\
+\cmidrule(lr){6-8}\cmidrule(lr){9-10}
+Region & pairs & / better & (FT) & Type & Worse & FT & RL & Worse & FT \\
+\midrule
+Hokkaido & 13,877 & 1,296 / 11,963 / 618 & 0.664 (0.625--0.700) & Corrosion & 478 & 0.620 (0.573--0.664) & 0.620 (0.572--0.664) & 149 & 0.458 (0.326--0.600) \\
+ & & & & Cracking & 116 & 0.618 (0.559--0.672) & 0.639 (0.580--0.690) & 36 & 0.652 (0.524--0.763) \\
+\addlinespace[1pt]
+Tohoku & 287 & 32 / 152 / 103 & 0.836 (0.771--0.897) & Corrosion & 17 & 0.565 (0.382--0.750) & 0.594 (0.374--0.803) & -- & -- \\
+ & & & & Cracking & -- & -- & -- & -- & -- \\
+\addlinespace[1pt]
+Hokuriku & 396 & 36 / 347 / 13 & 0.603 (0.440--0.817) & Corrosion & -- & -- & -- & 48 & 0.655 (0.560--0.736) \\
+ & & & & Cracking & -- & -- & -- & 19 & 0.716 (0.570--0.881) \\
+\addlinespace[1pt]
+Chubu & 1,318 & 65 / 753 / 500 & 0.841 (0.779--0.869) & Corrosion & 32 & 0.644 (0.525--0.769) & 0.615 (0.508--0.773) & 43 & 0.637 (0.578--0.886) \\
+ & & & & Cracking & 18 & 0.755 (0.553--0.900) & 0.744 (0.555--0.892) & -- & -- \\
+\addlinespace[1pt]
+Kinki & 625 & 121 / 385 / 119 & 0.751 (0.688--0.811) & Corrosion & 55 & 0.557 (0.399--0.686) & 0.556 (0.381--0.687) & 43 & 0.590 (0.432--0.717) \\
+ & & & & Cracking & 26 & 0.865 (0.775--0.943) & 0.909 (0.833--0.973) & 16 & 0.803 (0.684--0.901) \\
+\addlinespace[1pt]
+Chugoku & 400 & 81 / 194 / 125 & 0.743 (0.669--0.805) & Corrosion & 24 & 0.608 (0.111--0.961) & 0.650 (0.292--0.952) & 79 & 0.634 (0.483--0.776) \\
+ & & & & Cracking & 33 & 0.769 (0.643--0.886) & 0.737 (0.575--0.878) & 44 & 0.793 (0.688--0.880) \\
+\addlinespace[1pt]
+Shikoku & 2,741 & 308 / 2,416 / 17 & 0.346 (0.185--0.553) & Corrosion & 160 & 0.493 (0.406--0.573) & 0.540 (0.470--0.606) & 135 & 0.439 (0.344--0.632) \\
+ & & & & Cracking & 38 & 0.766 (0.645--0.844) & 0.748 (0.641--0.847) & 17 & 0.749 (0.564--0.879) \\
+\addlinespace[1pt]
+Kyushu & 1,885 & 99 / 1,538 / 248 & 0.799 (0.690--0.850) & Corrosion & 35 & 0.600 (0.455--0.784) & 0.582 (0.447--0.749) & 19 & 0.694 (0.541--0.798) \\
+ & & & & Cracking & 33 & 0.657 (0.548--0.753) & 0.648 (0.549--0.748) & 19 & 0.674 (0.522--0.819) \\
+\addlinespace[1pt]
+Okinawa & 1,085 & 67 / 866 / 152 & 0.717 (0.675--0.765) & Corrosion & 28 & 0.650 (0.557--0.724) & 0.608 (0.470--0.732) & 62 & 0.558 (0.482--0.611) \\
+ & & & & Cracking & 31 & 0.630 (0.531--0.725) & 0.635 (0.551--0.732) & 38 & 0.592 (0.454--0.753) \\
+\bottomrule
+\end{tabular}
+\end{sidewaystable}

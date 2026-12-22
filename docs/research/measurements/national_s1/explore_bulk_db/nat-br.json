@@ -1,0 +1,681 @@
+{
+ "region": null,
+ "unit": "bridge",
+ "pairs": "/mnt/nas/civil-graph-model/national/repo/data/xroad/photos/registry/pairs",
+ "n_boot": 2000,
+ "rule": "bulk_contrast.bulk_units (5+ pairs, 80%+ worse)",
+ "cohorts": {
+  "confirm": {
+   "E7": {
+    "units": 814,
+    "pairs": 12960,
+    "worse": 1218,
+    "bulk_units": 10,
+    "bulk_pairs": 199,
+    "bulk_bridges": 10,
+    "bulk_offices": 6,
+    "bulk_worse": 182,
+    "bulk_worse_by_type": {
+     "腐食": 128,
+     "防食機能の劣化": 47,
+     "漏水・遊離石灰": 2,
+     "路面の凹凸": 2,
+     "変形・欠損": 1,
+     "舗装の異常": 1,
+     "ひびわれ": 1
+    },
+    "unit_sizes": {
+     "pairs_per_unit": [
+      2.0,
+      4.0,
+      12.0,
+      31.0
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 814,
+      "pairs": 12960,
+      "worse": 1218,
+      "bulk_units": 23,
+      "bulk_pairs": 296,
+      "bulk_bridges": 23,
+      "bulk_offices": 13,
+      "bulk_worse": 262,
+      "bulk_worse_by_type": {
+       "腐食": 158,
+       "防食機能の劣化": 63,
+       "ひびわれ": 23,
+       "漏水・遊離石灰": 8,
+       "変形・欠損": 2,
+       "剥離・鉄筋露出": 2,
+       "舗装の異常": 2,
+       "路面の凹凸": 2,
+       "うき": 1,
+       "床版ひびわれ": 1
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 814,
+      "pairs": 12960,
+      "worse": 1218,
+      "bulk_units": 6,
+      "bulk_pairs": 99,
+      "bulk_bridges": 6,
+      "bulk_offices": 4,
+      "bulk_worse": 93,
+      "bulk_worse_by_type": {
+       "腐食": 90,
+       "防食機能の劣化": 3
+      }
+     }
+    },
+    "damages_readable": 12960,
+    "bulk_units_with_readable_damages": 10,
+    "worse_in_bulk": 182,
+    "worse_elsewhere": 1036,
+    "strata_with_both": [
+     "北海道|ひびわれ",
+     "北海道|漏水・遊離石灰",
+     "北海道|腐食",
+     "北海道|舗装の異常",
+     "北海道|路面の凹凸",
+     "北海道|防食機能の劣化",
+     "北陸|腐食",
+     "四国|腐食",
+     "四国|防食機能の劣化",
+     "近畿|腐食"
+    ],
+    "office_test": {
+     "damages": 181,
+     "units": 10,
+     "offices": 6,
+     "known_offices": 6,
+     "known_offices_with_5_damages": 6,
+     "unit_fallbacks": 0,
+     "office_means": [
+      {
+       "mean": 0.2381,
+       "damages": 7
+      },
+      {
+       "mean": 0.4623,
+       "damages": 6
+      },
+      {
+       "mean": 0.47,
+       "damages": 5
+      },
+      {
+       "mean": 0.544,
+       "damages": 10
+      },
+      {
+       "mean": 0.7021,
+       "damages": 78
+      },
+      {
+       "mean": 0.7848,
+       "damages": 75
+      }
+     ],
+     "above_half": 3,
+     "mean_of_office_means": 0.5335291070034183,
+     "sd_of_office_means": 0.1939208813986854,
+     "zero_spread": false,
+     "t": 0.4235191336651455,
+     "p": 0.34475863972153775
+    },
+    "bulk_auroc": {
+     "estimate": 0.6739172312721945,
+     "low": 0.4561196503320663,
+     "high": 0.7490250089063167,
+     "p_above": 0.047,
+     "no_value_share": 0.0
+    },
+    "bulk_auroc_office_clusters": {
+     "estimate": 0.6739172312721945,
+     "low": 0.40762137296336887,
+     "high": 0.7432376171773434,
+     "p_above": 0.09031610637230306,
+     "no_value_share": 0.0034999999999999476
+    },
+    "bulk_worse_vs_same": {
+     "estimate": 0.3492171605294444,
+     "low": 0.2744944658164078,
+     "high": 0.5608311723618219,
+     "p_above": 0.937
+    },
+    "other_worse_vs_same": {
+     "estimate": 0.5752535374198966,
+     "low": 0.5424678548916381,
+     "high": 0.604973439895386,
+     "p_above": 0.0
+    },
+    "corrosion": {
+     "bulk_worse_vs_same": {
+      "estimate": 0.3637149560492631,
+      "low": 0.2619565487160071,
+      "high": 0.6227345290888795,
+      "p_above": 0.9315
+     },
+     "other_worse_vs_same": {
+      "estimate": 0.5747391124837978,
+      "low": 0.5283975579463336,
+      "high": 0.6169708719388551,
+      "p_above": 0.0005
+     }
+    }
+   },
+   "E14": {
+    "units": 814,
+    "pairs": 12960,
+    "worse": 1218,
+    "bulk_units": 10,
+    "bulk_pairs": 199,
+    "bulk_bridges": 10,
+    "bulk_offices": 6,
+    "bulk_worse": 182,
+    "bulk_worse_by_type": {
+     "腐食": 128,
+     "防食機能の劣化": 47,
+     "漏水・遊離石灰": 2,
+     "路面の凹凸": 2,
+     "変形・欠損": 1,
+     "舗装の異常": 1,
+     "ひびわれ": 1
+    },
+    "unit_sizes": {
+     "pairs_per_unit": [
+      2.0,
+      4.0,
+      12.0,
+      31.0
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 814,
+      "pairs": 12960,
+      "worse": 1218,
+      "bulk_units": 23,
+      "bulk_pairs": 296,
+      "bulk_bridges": 23,
+      "bulk_offices": 13,
+      "bulk_worse": 262,
+      "bulk_worse_by_type": {
+       "腐食": 158,
+       "防食機能の劣化": 63,
+       "ひびわれ": 23,
+       "漏水・遊離石灰": 8,
+       "変形・欠損": 2,
+       "剥離・鉄筋露出": 2,
+       "舗装の異常": 2,
+       "路面の凹凸": 2,
+       "うき": 1,
+       "床版ひびわれ": 1
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 814,
+      "pairs": 12960,
+      "worse": 1218,
+      "bulk_units": 6,
+      "bulk_pairs": 99,
+      "bulk_bridges": 6,
+      "bulk_offices": 4,
+      "bulk_worse": 93,
+      "bulk_worse_by_type": {
+       "腐食": 90,
+       "防食機能の劣化": 3
+      }
+     }
+    },
+    "damages_readable": 12960,
+    "bulk_units_with_readable_damages": 10,
+    "worse_in_bulk": 182,
+    "worse_elsewhere": 1036,
+    "strata_with_both": [
+     "北海道|ひびわれ",
+     "北海道|漏水・遊離石灰",
+     "北海道|腐食",
+     "北海道|舗装の異常",
+     "北海道|路面の凹凸",
+     "北海道|防食機能の劣化",
+     "北陸|腐食",
+     "四国|腐食",
+     "四国|防食機能の劣化",
+     "近畿|腐食"
+    ],
+    "office_test": {
+     "damages": 181,
+     "units": 10,
+     "offices": 6,
+     "known_offices": 6,
+     "known_offices_with_5_damages": 6,
+     "unit_fallbacks": 0,
+     "office_means": [
+      {
+       "mean": 0.2381,
+       "damages": 7
+      },
+      {
+       "mean": 0.2718,
+       "damages": 6
+      },
+      {
+       "mean": 0.5005,
+       "damages": 5
+      },
+      {
+       "mean": 0.574,
+       "damages": 10
+      },
+      {
+       "mean": 0.6767,
+       "damages": 78
+      },
+      {
+       "mean": 0.787,
+       "damages": 75
+      }
+     ],
+     "above_half": 4,
+     "mean_of_office_means": 0.5080149846155059,
+     "sd_of_office_means": 0.21877528965281848,
+     "zero_spread": false,
+     "t": 0.0897387572216325,
+     "p": 0.46598932767309537
+    },
+    "bulk_auroc": {
+     "estimate": 0.6495704074684288,
+     "low": 0.41241952298367235,
+     "high": 0.7374216449971083,
+     "p_above": 0.0845,
+     "no_value_share": 0.0
+    },
+    "bulk_auroc_office_clusters": {
+     "estimate": 0.6495704074684288,
+     "low": 0.36890795561811424,
+     "high": 0.724324764986109,
+     "p_above": 0.10235825388861014,
+     "no_value_share": 0.0034999999999999476
+    },
+    "bulk_worse_vs_same": {
+     "estimate": 0.373825727884108,
+     "low": 0.27295446452751715,
+     "high": 0.6306224419860248,
+     "p_above": 0.8335
+    },
+    "other_worse_vs_same": {
+     "estimate": 0.5815219199402125,
+     "low": 0.5516778398816033,
+     "high": 0.6109473638880477,
+     "p_above": 0.0
+    },
+    "corrosion": {
+     "bulk_worse_vs_same": {
+      "estimate": 0.4281603832868332,
+      "low": 0.3194378101153156,
+      "high": 0.6875744339729007,
+      "p_above": 0.809
+     },
+     "other_worse_vs_same": {
+      "estimate": 0.5778539964431769,
+      "low": 0.5357837044082486,
+      "high": 0.6176397943945455,
+      "p_above": 0.0
+     }
+    }
+   }
+  },
+  "all": {
+   "E7": {
+    "units": 814,
+    "pairs": 12960,
+    "worse": 1218,
+    "bulk_units": 10,
+    "bulk_pairs": 199,
+    "bulk_bridges": 10,
+    "bulk_offices": 6,
+    "bulk_worse": 182,
+    "bulk_worse_by_type": {
+     "腐食": 128,
+     "防食機能の劣化": 47,
+     "漏水・遊離石灰": 2,
+     "路面の凹凸": 2,
+     "変形・欠損": 1,
+     "舗装の異常": 1,
+     "ひびわれ": 1
+    },
+    "unit_sizes": {
+     "pairs_per_unit": [
+      2.0,
+      4.0,
+      12.0,
+      31.0
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 814,
+      "pairs": 12960,
+      "worse": 1218,
+      "bulk_units": 23,
+      "bulk_pairs": 296,
+      "bulk_bridges": 23,
+      "bulk_offices": 13,
+      "bulk_worse": 262,
+      "bulk_worse_by_type": {
+       "腐食": 158,
+       "防食機能の劣化": 63,
+       "ひびわれ": 23,
+       "漏水・遊離石灰": 8,
+       "変形・欠損": 2,
+       "剥離・鉄筋露出": 2,
+       "舗装の異常": 2,
+       "路面の凹凸": 2,
+       "うき": 1,
+       "床版ひびわれ": 1
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 814,
+      "pairs": 12960,
+      "worse": 1218,
+      "bulk_units": 6,
+      "bulk_pairs": 99,
+      "bulk_bridges": 6,
+      "bulk_offices": 4,
+      "bulk_worse": 93,
+      "bulk_worse_by_type": {
+       "腐食": 90,
+       "防食機能の劣化": 3
+      }
+     }
+    },
+    "damages_readable": 12960,
+    "bulk_units_with_readable_damages": 10,
+    "worse_in_bulk": 182,
+    "worse_elsewhere": 1036,
+    "strata_with_both": [
+     "北海道|ひびわれ",
+     "北海道|漏水・遊離石灰",
+     "北海道|腐食",
+     "北海道|舗装の異常",
+     "北海道|路面の凹凸",
+     "北海道|防食機能の劣化",
+     "北陸|腐食",
+     "四国|腐食",
+     "四国|防食機能の劣化",
+     "近畿|腐食"
+    ],
+    "office_test": {
+     "damages": 181,
+     "units": 10,
+     "offices": 6,
+     "known_offices": 6,
+     "known_offices_with_5_damages": 6,
+     "unit_fallbacks": 0,
+     "office_means": [
+      {
+       "mean": 0.2381,
+       "damages": 7
+      },
+      {
+       "mean": 0.4623,
+       "damages": 6
+      },
+      {
+       "mean": 0.47,
+       "damages": 5
+      },
+      {
+       "mean": 0.544,
+       "damages": 10
+      },
+      {
+       "mean": 0.7021,
+       "damages": 78
+      },
+      {
+       "mean": 0.7848,
+       "damages": 75
+      }
+     ],
+     "above_half": 3,
+     "mean_of_office_means": 0.5335291070034183,
+     "sd_of_office_means": 0.1939208813986854,
+     "zero_spread": false,
+     "t": 0.4235191336651455,
+     "p": 0.34475863972153775
+    },
+    "bulk_auroc": {
+     "estimate": 0.6739172312721945,
+     "low": 0.4561196503320663,
+     "high": 0.7490250089063167,
+     "p_above": 0.047,
+     "no_value_share": 0.0
+    },
+    "bulk_auroc_office_clusters": {
+     "estimate": 0.6739172312721945,
+     "low": 0.40762137296336887,
+     "high": 0.7432376171773434,
+     "p_above": 0.09031610637230306,
+     "no_value_share": 0.0034999999999999476
+    },
+    "bulk_worse_vs_same": {
+     "estimate": 0.3492171605294444,
+     "low": 0.2744944658164078,
+     "high": 0.5608311723618219,
+     "p_above": 0.937
+    },
+    "other_worse_vs_same": {
+     "estimate": 0.5752535374198966,
+     "low": 0.5424678548916381,
+     "high": 0.604973439895386,
+     "p_above": 0.0
+    },
+    "corrosion": {
+     "bulk_worse_vs_same": {
+      "estimate": 0.3637149560492631,
+      "low": 0.2619565487160071,
+      "high": 0.6227345290888795,
+      "p_above": 0.9315
+     },
+     "other_worse_vs_same": {
+      "estimate": 0.5747391124837978,
+      "low": 0.5283975579463336,
+      "high": 0.6169708719388551,
+      "p_above": 0.0005
+     }
+    }
+   },
+   "E14": {
+    "units": 814,
+    "pairs": 12960,
+    "worse": 1218,
+    "bulk_units": 10,
+    "bulk_pairs": 199,
+    "bulk_bridges": 10,
+    "bulk_offices": 6,
+    "bulk_worse": 182,
+    "bulk_worse_by_type": {
+     "腐食": 128,
+     "防食機能の劣化": 47,
+     "漏水・遊離石灰": 2,
+     "路面の凹凸": 2,
+     "変形・欠損": 1,
+     "舗装の異常": 1,
+     "ひびわれ": 1
+    },
+    "unit_sizes": {
+     "pairs_per_unit": [
+      2.0,
+      4.0,
+      12.0,
+      31.0
+     ],
+     "bridges_per_unit": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "rules": {
+     "4+ pairs, 75%+ worse": {
+      "units": 814,
+      "pairs": 12960,
+      "worse": 1218,
+      "bulk_units": 23,
+      "bulk_pairs": 296,
+      "bulk_bridges": 23,
+      "bulk_offices": 13,
+      "bulk_worse": 262,
+      "bulk_worse_by_type": {
+       "腐食": 158,
+       "防食機能の劣化": 63,
+       "ひびわれ": 23,
+       "漏水・遊離石灰": 8,
+       "変形・欠損": 2,
+       "剥離・鉄筋露出": 2,
+       "舗装の異常": 2,
+       "路面の凹凸": 2,
+       "うき": 1,
+       "床版ひびわれ": 1
+      }
+     },
+     "6+ pairs, 90%+ worse": {
+      "units": 814,
+      "pairs": 12960,
+      "worse": 1218,
+      "bulk_units": 6,
+      "bulk_pairs": 99,
+      "bulk_bridges": 6,
+      "bulk_offices": 4,
+      "bulk_worse": 93,
+      "bulk_worse_by_type": {
+       "腐食": 90,
+       "防食機能の劣化": 3
+      }
+     }
+    },
+    "damages_readable": 12960,
+    "bulk_units_with_readable_damages": 10,
+    "worse_in_bulk": 182,
+    "worse_elsewhere": 1036,
+    "strata_with_both": [
+     "北海道|ひびわれ",
+     "北海道|漏水・遊離石灰",
+     "北海道|腐食",
+     "北海道|舗装の異常",
+     "北海道|路面の凹凸",
+     "北海道|防食機能の劣化",
+     "北陸|腐食",
+     "四国|腐食",
+     "四国|防食機能の劣化",
+     "近畿|腐食"
+    ],
+    "office_test": {
+     "damages": 181,
+     "units": 10,
+     "offices": 6,
+     "known_offices": 6,
+     "known_offices_with_5_damages": 6,
+     "unit_fallbacks": 0,
+     "office_means": [
+      {
+       "mean": 0.2381,
+       "damages": 7
+      },
+      {
+       "mean": 0.2718,
+       "damages": 6
+      },
+      {
+       "mean": 0.5005,
+       "damages": 5
+      },
+      {
+       "mean": 0.574,
+       "damages": 10
+      },
+      {
+       "mean": 0.6767,
+       "damages": 78
+      },
+      {
+       "mean": 0.787,
+       "damages": 75
+      }
+     ],
+     "above_half": 4,
+     "mean_of_office_means": 0.5080149846155059,
+     "sd_of_office_means": 0.21877528965281848,
+     "zero_spread": false,
+     "t": 0.0897387572216325,
+     "p": 0.46598932767309537
+    },
+    "bulk_auroc": {
+     "estimate": 0.6495704074684288,
+     "low": 0.41241952298367235,
+     "high": 0.7374216449971083,
+     "p_above": 0.0845,
+     "no_value_share": 0.0
+    },
+    "bulk_auroc_office_clusters": {
+     "estimate": 0.6495704074684288,
+     "low": 0.36890795561811424,
+     "high": 0.724324764986109,
+     "p_above": 0.10235825388861014,
+     "no_value_share": 0.0034999999999999476
+    },
+    "bulk_worse_vs_same": {
+     "estimate": 0.373825727884108,
+     "low": 0.27295446452751715,
+     "high": 0.6306224419860248,
+     "p_above": 0.8335
+    },
+    "other_worse_vs_same": {
+     "estimate": 0.5815219199402125,
+     "low": 0.5516778398816033,
+     "high": 0.6109473638880477,
+     "p_above": 0.0
+    },
+    "corrosion": {
+     "bulk_worse_vs_same": {
+      "estimate": 0.4281603832868332,
+      "low": 0.3194378101153156,
+      "high": 0.6875744339729007,
+      "p_above": 0.809
+     },
+     "other_worse_vs_same": {
+      "estimate": 0.5778539964431769,
+      "low": 0.5357837044082486,
+      "high": 0.6176397943945455,
+      "p_above": 0.0
+     }
+    }
+   }
+  }
+ }
+}

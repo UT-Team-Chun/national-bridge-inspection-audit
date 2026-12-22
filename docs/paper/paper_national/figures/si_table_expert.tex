@@ -1,0 +1,41 @@
+\begin{table}[ht]
+\singlespacing
+\centering
+\caption{\textbf{Pre-registered two-photograph blind expert evaluation across Kanto and Chubu.}
+Four bridge-inspection engineers (7--13 years' experience; 32/32 attention checks passed; 83.3\% direction consistency across 30 left--right swapped repeats, $\kappa=0.721$) evaluated 313 five-year pairs (226 Kanto confirmation half, 87 Chubu database) and 35 same-inspection controls (25 Kanto, 10 Chubu), two raters per item, blind to temporal order, recorded grades, cohort and control status (10,000 bootstrap replicates, seed 0).
+\textbf{a}, Pre-registered confirmatory tests and population shares on Kanto confirmation pairs (Holm's correction at one-sided $\alpha=0.05$ over E-H1 and E-H2 after the repair prerequisite), with pre-specified sensitivity intervals; above the single-photograph noise floor ($|\Delta V|>0.481$, 81 decided items), rater and change-seeing engineer majorities agreed on direction for 54/57 items (94.7\%, 3/81 = 3.7\% reversals).
+\textbf{b}, Pre-specified inverse-probability-weighted (IPW) agreement, continuous human-change correlation $r_{\text{IPW}}(\Delta V, S_{\text{human}})$, and population visual-change shares by cohort and damage type (substantive criterion: $\text{AUROC}_{\text{worse}}$ lower bound $>0.60$ or $\kappa_{\text{IPW}}$ lower bound $>0.20$; cells with $<10$ majority items on either side omit binary AUROC as pre-specified).
+\textbf{c}, Single-photograph corrosion yardstick independent of official grades (84 Kanto and 50 Chubu corrosion photographs; Kanto expert adjacent-grade AUROCs: b vs.\ c 0.960, c vs.\ d 0.432) and five-option corrosion-versus-coating boundary check.}
+\label{stab:expert}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.31\linewidth} >{\raggedright\arraybackslash}p{0.22\linewidth} >{\raggedright\arraybackslash}p{0.22\linewidth} >{\raggedright\arraybackslash}p{0.18\linewidth}}
+\toprule
+\multicolumn{4}{l}{\textbf{a. Confirmatory Kanto two-photograph tests and population shares (226 pairs, 25 controls)}} \\
+Quantity & Primary estimate (95\% interval) & Site-cluster / Unsure-as-same & Decision (Holm $p$) \\
+\midrule
+Prerequisite: repairs seen (better minus unchanged) & +80.0\% (70.9 to 88.1) & +80.0\% / +76.8\% & Met ($p<0.0001$) \\
+E-H1: net unrecorded worsening on unchanged records & +16.8\% (6.1 to 28.8) & +16.8\% / +16.2\% & Supported ($p=0.0004$) \\
+E-H2: direction agreement $\kappa$, rater vs.\ experts & 0.327 (0.231 to 0.424) & 0.327 / 0.311 & Supported ($p<0.0001$) \\
+Unchanged records seen worse ($E_1$) / controls false change & 21.0\% (11.2 to 32.6) & Controls: 38.0\% (24.0 to 54.0) & Described (excl.\ 2-place: 18.7\%) \\
+Recorded worse not seen worse ($E_2$) / repairs seen better ($E_3$) & 53.4\% (39.8 to 67.2) & Repairs ($E_3$): 84.2\% (75.9 to 91.5) & Described \\
+\midrule
+\multicolumn{4}{l}{\textbf{b. Agreement and mirror-image visual regimes by cohort and damage type (site-cluster IPW intervals)}} \\
+Cohort and slice ($n$ pairs) & $\kappa_{\text{IPW}}$ / Continuous $r_{\text{IPW}}$ & $\text{AUROC}_{\text{worse}}$ (ties-kept) / $\text{AUROC}_{\text{better}}$ & $E_1$ (unchanged worse) / $E_2$ (worse unseen) \\
+\midrule
+Kanto, all types (226; beyond chance) & 0.262 (0.138 to 0.480) / $r=0.375$ & 0.538 (0.648) / 0.782 & 21.0\% / 53.4\% \\
+Kanto, concrete cracking (30; substantive) & 0.628 (0.292 to 0.801) / $r=0.475$ & n/a (n/a) / n/a & 2.1\% / 86.3\% \\
+Kanto, steel corrosion (42; wide CI) & 0.061 (0.050 to 0.103) / $r=0.434$ & n/a (n/a) / n/a & 50.0\% / 26.4\% \\
+Chubu OOD, all types (87; wide CI) & 0.219 (0.099 to 0.376) / $r=0.533$ & 0.814 (0.752) / 0.773 & 15.0\% / 76.3\% \\
+Chubu OOD, concrete cracking (7; substantive) & 1.000 (1.000 to 1.000) / n/a & n/a (n/a) / n/a & 0.0\% / 94.5\% \\
+Chubu OOD, steel corrosion (25; wide CI) & 0.234 (0.076 to 0.447) / $r=0.622$ & n/a (n/a) / n/a & 49.1\% / 78.1\% \\
+\midrule
+\multicolumn{4}{l}{\textbf{c. Single-photograph corrosion yardstick independent of official records (described)}} \\
+Cohort ($n$ photographs; inter-rater grade $\alpha$) & Rater b-vs-d AUROC: expert grade vs.\ official record & Expert vs.\ official record (exact / QWK) & Coating-only share: experts vs.\ rater \\
+\midrule
+Kanto confirmation (84; $\alpha=0.803$) & 0.879 (expert) vs.\ 0.893 (record) & 64.5\% / 0.699 & 0.3\% vs.\ 2.0\% \\
+Chubu out-of-distribution (50; $\alpha=0.698$) & 0.727 (expert) vs.\ 0.556 (record) & 58.6\% / 0.494 & 0.5\% vs.\ 6.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}

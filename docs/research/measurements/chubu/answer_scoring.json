@@ -1,0 +1,805 @@
+{
+ "config": "configs/audit_chubu.yaml",
+ "half": "all",
+ "pairs": 7692,
+ "raters": {
+  "E7": {
+   "corrosion": {
+    "composition": {
+     "current|a": {
+      "same_type": 588,
+      "same_family": 657,
+      "other_family": 1535,
+      "no_damage": 3543,
+      "unparsed": 13
+     },
+     "current|b": {
+      "same_type": 1207,
+      "same_family": 1225,
+      "other_family": 433,
+      "no_damage": 636,
+      "unparsed": 9
+     },
+     "current|c": {
+      "same_type": 360,
+      "same_family": 69,
+      "other_family": 86,
+      "no_damage": 52,
+      "unparsed": 0
+     },
+     "current|d": {
+      "same_type": 3326,
+      "same_family": 179,
+      "other_family": 590,
+      "no_damage": 218,
+      "unparsed": 25
+     },
+     "current|e": {
+      "same_type": 723,
+      "same_family": 31,
+      "other_family": 183,
+      "no_damage": 51,
+      "unparsed": 2
+     },
+     "previous|a": {
+      "same_type": 68,
+      "same_family": 16,
+      "other_family": 62,
+      "no_damage": 60,
+      "unparsed": 1
+     },
+     "previous|b": {
+      "same_type": 4051,
+      "same_family": 1699,
+      "other_family": 753,
+      "no_damage": 1284,
+      "unparsed": 7
+     },
+     "previous|c": {
+      "same_type": 920,
+      "same_family": 91,
+      "other_family": 292,
+      "no_damage": 81,
+      "unparsed": 2
+     },
+     "previous|d": {
+      "same_type": 4043,
+      "same_family": 152,
+      "other_family": 786,
+      "no_damage": 220,
+      "unparsed": 10
+     },
+     "previous|e": {
+      "same_type": 875,
+      "same_family": 18,
+      "other_family": 199,
+      "no_damage": 48,
+      "unparsed": 3
+     }
+    },
+    "same_family_types": {
+     "防食機能の劣化": 4137
+    },
+    "scores": {
+     "registered": {
+      "pairs": 1749,
+      "mean_current_by_grade": {
+       "a": 0.1072,
+       "b": 0.3902,
+       "c": 0.3976,
+       "d": 0.4496,
+       "e": 0.5373
+      },
+      "worse": {
+       "estimate": 0.5241832528015066,
+       "low": 0.44809522323365875,
+       "high": 0.6107486421734191,
+       "p_above": 0.2645,
+       "positive": 344
+      },
+      "repair": {
+       "estimate": 0.8522055463872834,
+       "low": 0.8141122027747613,
+       "high": 0.8841160953345109,
+       "p_above": 0.0,
+       "positive": 745
+      }
+     },
+     "family_dropped": {
+      "pairs": 1702,
+      "mean_current_by_grade": {
+       "a": 0.0422,
+       "b": 0.1637,
+       "c": 0.322,
+       "d": 0.4246,
+       "e": 0.5168
+      },
+      "worse": {
+       "estimate": 0.6328581718238001,
+       "low": 0.5613779443474632,
+       "high": 0.705516480016393,
+       "p_above": 0.0,
+       "positive": 343
+      },
+      "repair": {
+       "estimate": 0.8777445903765511,
+       "low": 0.8468619678820626,
+       "high": 0.9022290902040022,
+       "p_above": 0.0,
+       "positive": 734
+      }
+     },
+     "same_type_only": {
+      "pairs": 1619,
+      "mean_current_by_grade": {
+       "a": 0.0647,
+       "b": 0.1977,
+       "c": 0.3814,
+       "d": 0.4872,
+       "e": 0.6297
+      },
+      "worse": {
+       "estimate": 0.6572759046341192,
+       "low": 0.5843954125732135,
+       "high": 0.7308164509644401,
+       "p_above": 0.0,
+       "positive": 329
+      },
+      "repair": {
+       "estimate": 0.8918783055851564,
+       "low": 0.8578842408590789,
+       "high": 0.917965487155987,
+       "p_above": 0.0,
+       "positive": 690
+      }
+     },
+     "detected_share": {
+      "pairs": 1749,
+      "mean_current_by_grade": {
+       "a": 0.0931,
+       "b": 0.3451,
+       "c": 0.6349,
+       "d": 0.7717,
+       "e": 0.7318
+      },
+      "worse": {
+       "estimate": 0.558584096518271,
+       "low": 0.5030735788882188,
+       "high": 0.6169141934013957,
+       "p_above": 0.023,
+       "positive": 344
+      },
+      "repair": {
+       "estimate": 0.8668052726822074,
+       "low": 0.837459483241173,
+       "high": 0.8927288624207781,
+       "p_above": 0.0,
+       "positive": 745
+      }
+     },
+     "grade_if_detected": {
+      "pairs": 987,
+      "mean_current_by_grade": {
+       "a": 0.3462,
+       "b": 0.3182,
+       "c": 0.4477,
+       "d": 0.5211,
+       "e": 0.6829
+      },
+      "worse": {
+       "estimate": 0.669286453428911,
+       "low": 0.5993367896964336,
+       "high": 0.7368680599212213,
+       "p_above": 0.0,
+       "positive": 299
+      },
+      "repair": {
+       "estimate": 0.8059610925489237,
+       "low": 0.7602537526954347,
+       "high": 0.8439809615725037,
+       "p_above": 0.0,
+       "positive": 228
+      }
+     }
+    }
+   },
+   "cracking": {
+    "composition": {
+     "current|a": {
+      "same_type": 244,
+      "same_family": 0,
+      "other_family": 258,
+      "no_damage": 315,
+      "unparsed": 2
+     },
+     "current|b": {
+      "same_type": 2316,
+      "same_family": 0,
+      "other_family": 214,
+      "no_damage": 133,
+      "unparsed": 1
+     },
+     "current|c": {
+      "same_type": 1509,
+      "same_family": 0,
+      "other_family": 134,
+      "no_damage": 128,
+      "unparsed": 2
+     },
+     "current|d": {
+      "same_type": 2513,
+      "same_family": 0,
+      "other_family": 227,
+      "no_damage": 73,
+      "unparsed": 4
+     },
+     "current|e": {
+      "same_type": 133,
+      "same_family": 0,
+      "other_family": 37,
+      "no_damage": 0,
+      "unparsed": 1
+     },
+     "previous|a": {
+      "same_type": 10,
+      "same_family": 0,
+      "other_family": 7,
+      "no_damage": 1,
+      "unparsed": 0
+     },
+     "previous|b": {
+      "same_type": 3137,
+      "same_family": 2,
+      "other_family": 232,
+      "no_damage": 164,
+      "unparsed": 2
+     },
+     "previous|c": {
+      "same_type": 1640,
+      "same_family": 0,
+      "other_family": 145,
+      "no_damage": 78,
+      "unparsed": 0
+     },
+     "previous|d": {
+      "same_type": 2370,
+      "same_family": 0,
+      "other_family": 269,
+      "no_damage": 47,
+      "unparsed": 5
+     },
+     "previous|e": {
+      "same_type": 112,
+      "same_family": 0,
+      "other_family": 19,
+      "no_damage": 1,
+      "unparsed": 3
+     }
+    },
+    "same_family_types": {
+     "床版ひびわれ": 2
+    },
+    "scores": {
+     "registered": {
+      "pairs": 916,
+      "mean_current_by_grade": {
+       "a": 0.1884,
+       "b": 0.3375,
+       "c": 0.5186,
+       "d": 0.6631,
+       "e": 0.5755
+      },
+      "worse": {
+       "estimate": 0.6934260326621478,
+       "low": 0.607814714360295,
+       "high": 0.813101678116339,
+       "p_above": 0.0,
+       "positive": 134
+      },
+      "repair": {
+       "estimate": 0.8499823967347846,
+       "low": 0.8000749929073326,
+       "high": 0.892828560152108,
+       "p_above": 0.0,
+       "positive": 93
+      }
+     },
+     "family_dropped": {
+      "pairs": 916,
+      "mean_current_by_grade": {
+       "a": 0.1884,
+       "b": 0.3375,
+       "c": 0.5186,
+       "d": 0.6631,
+       "e": 0.5755
+      },
+      "worse": {
+       "estimate": 0.693283239319041,
+       "low": 0.6077190520267706,
+       "high": 0.8129167108415655,
+       "p_above": 0.0,
+       "positive": 134
+      },
+      "repair": {
+       "estimate": 0.8499823967347846,
+       "low": 0.8000749929073326,
+       "high": 0.892828560152108,
+       "p_above": 0.0,
+       "positive": 93
+      }
+     },
+     "same_type_only": {
+      "pairs": 892,
+      "mean_current_by_grade": {
+       "a": 0.2633,
+       "b": 0.3672,
+       "c": 0.5579,
+       "d": 0.7171,
+       "e": 0.7364
+      },
+      "worse": {
+       "estimate": 0.6755756206482869,
+       "low": 0.5900487432089744,
+       "high": 0.7942456982186873,
+       "p_above": 0.0,
+       "positive": 134
+      },
+      "repair": {
+       "estimate": 0.8569978781583554,
+       "low": 0.813145829020567,
+       "high": 0.9041026366085645,
+       "p_above": 0.0,
+       "positive": 87
+      }
+     },
+     "detected_share": {
+      "pairs": 916,
+      "mean_current_by_grade": {
+       "a": 0.2991,
+       "b": 0.8695,
+       "c": 0.8522,
+       "d": 0.8933,
+       "e": 0.7829
+      },
+      "worse": {
+       "estimate": 0.5367850868916848,
+       "low": 0.4979998819332046,
+       "high": 0.5885521348986108,
+       "p_above": 0.0315,
+       "positive": 134
+      },
+      "repair": {
+       "estimate": 0.8511842745458104,
+       "low": 0.7948931219998099,
+       "high": 0.8985349007086703,
+       "p_above": 0.0,
+       "positive": 93
+      }
+     },
+     "grade_if_detected": {
+      "pairs": 834,
+      "mean_current_by_grade": {
+       "a": 0.6248,
+       "b": 0.3947,
+       "c": 0.6085,
+       "d": 0.7413,
+       "e": 0.7364
+      },
+      "worse": {
+       "estimate": 0.657518195681918,
+       "low": 0.5552151219660936,
+       "high": 0.7939640124463435,
+       "p_above": 0.001,
+       "positive": 133
+      },
+      "repair": {
+       "estimate": 0.6776559536259635,
+       "low": 0.5919311461975635,
+       "high": 0.7899319615251902,
+       "p_above": 0.0,
+       "positive": 55
+      }
+     }
+    }
+   }
+  },
+  "E14": {
+   "corrosion": {
+    "composition": {
+     "current|a": {
+      "same_type": 482,
+      "same_family": 318,
+      "other_family": 937,
+      "no_damage": 4597,
+      "unparsed": 2
+     },
+     "current|b": {
+      "same_type": 1199,
+      "same_family": 941,
+      "other_family": 301,
+      "no_damage": 1065,
+      "unparsed": 4
+     },
+     "current|c": {
+      "same_type": 374,
+      "same_family": 46,
+      "other_family": 54,
+      "no_damage": 93,
+      "unparsed": 0
+     },
+     "current|d": {
+      "same_type": 3465,
+      "same_family": 124,
+      "other_family": 389,
+      "no_damage": 353,
+      "unparsed": 7
+     },
+     "current|e": {
+      "same_type": 742,
+      "same_family": 12,
+      "other_family": 102,
+      "no_damage": 134,
+      "unparsed": 0
+     },
+     "previous|a": {
+      "same_type": 63,
+      "same_family": 18,
+      "other_family": 42,
+      "no_damage": 84,
+      "unparsed": 0
+     },
+     "previous|b": {
+      "same_type": 4037,
+      "same_family": 1261,
+      "other_family": 445,
+      "no_damage": 2047,
+      "unparsed": 4
+     },
+     "previous|c": {
+      "same_type": 921,
+      "same_family": 95,
+      "other_family": 201,
+      "no_damage": 169,
+      "unparsed": 0
+     },
+     "previous|d": {
+      "same_type": 4257,
+      "same_family": 98,
+      "other_family": 486,
+      "no_damage": 365,
+      "unparsed": 5
+     },
+     "previous|e": {
+      "same_type": 937,
+      "same_family": 8,
+      "other_family": 117,
+      "no_damage": 81,
+      "unparsed": 0
+     }
+    },
+    "same_family_types": {
+     "防食機能の劣化": 2921
+    },
+    "scores": {
+     "registered": {
+      "pairs": 1749,
+      "mean_current_by_grade": {
+       "a": 0.0626,
+       "b": 0.3334,
+       "c": 0.4042,
+       "d": 0.4712,
+       "e": 0.5585
+      },
+      "worse": {
+       "estimate": 0.5396281883921362,
+       "low": 0.46293987427385913,
+       "high": 0.6340262489390617,
+       "p_above": 0.158,
+       "positive": 344
+      },
+      "repair": {
+       "estimate": 0.8638290061116487,
+       "low": 0.8260636877997558,
+       "high": 0.893234171842031,
+       "p_above": 0.0,
+       "positive": 745
+      }
+     },
+     "family_dropped": {
+      "pairs": 1698,
+      "mean_current_by_grade": {
+       "a": 0.0312,
+       "b": 0.1544,
+       "c": 0.3438,
+       "d": 0.4552,
+       "e": 0.5489
+      },
+      "worse": {
+       "estimate": 0.636463197176112,
+       "low": 0.5622234822082908,
+       "high": 0.7102788601599733,
+       "p_above": 0.0,
+       "positive": 342
+      },
+      "repair": {
+       "estimate": 0.8661128892406624,
+       "low": 0.8334932172058099,
+       "high": 0.8946774732112699,
+       "p_above": 0.0,
+       "positive": 731
+      }
+     },
+     "same_type_only": {
+      "pairs": 1646,
+      "mean_current_by_grade": {
+       "a": 0.0444,
+       "b": 0.1723,
+       "c": 0.3704,
+       "d": 0.494,
+       "e": 0.6098
+      },
+      "worse": {
+       "estimate": 0.662047427664455,
+       "low": 0.5842283599307644,
+       "high": 0.7380350469164747,
+       "p_above": 0.0,
+       "positive": 333
+      },
+      "repair": {
+       "estimate": 0.8772383348401885,
+       "low": 0.8436179229969136,
+       "high": 0.9064449488136462,
+       "p_above": 0.0,
+       "positive": 703
+      }
+     },
+     "detected_share": {
+      "pairs": 1749,
+      "mean_current_by_grade": {
+       "a": 0.0762,
+       "b": 0.3422,
+       "c": 0.6596,
+       "d": 0.8,
+       "e": 0.7495
+      },
+      "worse": {
+       "estimate": 0.5808084416392821,
+       "low": 0.5254202787991606,
+       "high": 0.6439960154785286,
+       "p_above": 0.0015,
+       "positive": 344
+      },
+      "repair": {
+       "estimate": 0.8460596681153872,
+       "low": 0.8122594531310355,
+       "high": 0.8793504564164595,
+       "p_above": 0.0,
+       "positive": 745
+      }
+     },
+     "grade_if_detected": {
+      "pairs": 878,
+      "mean_current_by_grade": {
+       "a": 0.3334,
+       "b": 0.3308,
+       "c": 0.4896,
+       "d": 0.5476,
+       "e": 0.7118
+      },
+      "worse": {
+       "estimate": 0.6490392514726062,
+       "low": 0.5629648193203892,
+       "high": 0.7256483066902286,
+       "p_above": 0.0,
+       "positive": 288
+      },
+      "repair": {
+       "estimate": 0.847651736003183,
+       "low": 0.80575518035437,
+       "high": 0.8784716771575796,
+       "p_above": 0.0,
+       "positive": 165
+      }
+     }
+    }
+   },
+   "cracking": {
+    "composition": {
+     "current|a": {
+      "same_type": 194,
+      "same_family": 0,
+      "other_family": 176,
+      "no_damage": 448,
+      "unparsed": 1
+     },
+     "current|b": {
+      "same_type": 2328,
+      "same_family": 0,
+      "other_family": 172,
+      "no_damage": 163,
+      "unparsed": 1
+     },
+     "current|c": {
+      "same_type": 1493,
+      "same_family": 0,
+      "other_family": 95,
+      "no_damage": 183,
+      "unparsed": 2
+     },
+     "current|d": {
+      "same_type": 2576,
+      "same_family": 0,
+      "other_family": 155,
+      "no_damage": 86,
+      "unparsed": 0
+     },
+     "current|e": {
+      "same_type": 138,
+      "same_family": 0,
+      "other_family": 33,
+      "no_damage": 0,
+      "unparsed": 0
+     },
+     "previous|a": {
+      "same_type": 12,
+      "same_family": 0,
+      "other_family": 5,
+      "no_damage": 1,
+      "unparsed": 0
+     },
+     "previous|b": {
+      "same_type": 3118,
+      "same_family": 0,
+      "other_family": 172,
+      "no_damage": 247,
+      "unparsed": 0
+     },
+     "previous|c": {
+      "same_type": 1650,
+      "same_family": 0,
+      "other_family": 108,
+      "no_damage": 105,
+      "unparsed": 0
+     },
+     "previous|d": {
+      "same_type": 2429,
+      "same_family": 0,
+      "other_family": 197,
+      "no_damage": 63,
+      "unparsed": 2
+     },
+     "previous|e": {
+      "same_type": 127,
+      "same_family": 0,
+      "other_family": 7,
+      "no_damage": 0,
+      "unparsed": 1
+     }
+    },
+    "same_family_types": {},
+    "scores": {
+     "registered": {
+      "pairs": 916,
+      "mean_current_by_grade": {
+       "a": 0.1607,
+       "b": 0.3344,
+       "c": 0.5162,
+       "d": 0.6778,
+       "e": 0.5965
+      },
+      "worse": {
+       "estimate": 0.6768481983542566,
+       "low": 0.6003718923537193,
+       "high": 0.780761882810844,
+       "p_above": 0.0,
+       "positive": 134
+      },
+      "repair": {
+       "estimate": 0.8378262505001187,
+       "low": 0.7899644884054249,
+       "high": 0.8826189904762628,
+       "p_above": 0.0,
+       "positive": 93
+      }
+     },
+     "family_dropped": {
+      "pairs": 916,
+      "mean_current_by_grade": {
+       "a": 0.1607,
+       "b": 0.3344,
+       "c": 0.5162,
+       "d": 0.6778,
+       "e": 0.5965
+      },
+      "worse": {
+       "estimate": 0.6768481983542566,
+       "low": 0.6003718923537193,
+       "high": 0.780761882810844,
+       "p_above": 0.0,
+       "positive": 134
+      },
+      "repair": {
+       "estimate": 0.8378262505001187,
+       "low": 0.7899644884054249,
+       "high": 0.8826189904762628,
+       "p_above": 0.0,
+       "positive": 93
+      }
+     },
+     "same_type_only": {
+      "pairs": 890,
+      "mean_current_by_grade": {
+       "a": 0.202,
+       "b": 0.3578,
+       "c": 0.5431,
+       "d": 0.7146,
+       "e": 0.7402
+      },
+      "worse": {
+       "estimate": 0.6663263136666898,
+       "low": 0.5906040953761273,
+       "high": 0.7756695616634768,
+       "p_above": 0.0,
+       "positive": 133
+      },
+      "repair": {
+       "estimate": 0.8668172558158413,
+       "low": 0.8198031181924014,
+       "high": 0.9131113419922638,
+       "p_above": 0.0,
+       "positive": 86
+      }
+     },
+     "detected_share": {
+      "pairs": 916,
+      "mean_current_by_grade": {
+       "a": 0.2381,
+       "b": 0.874,
+       "c": 0.8426,
+       "d": 0.9144,
+       "e": 0.807
+      },
+      "worse": {
+       "estimate": 0.5493720639321653,
+       "low": 0.5174340862400607,
+       "high": 0.5919330829095646,
+       "p_above": 0.002,
+       "positive": 134
+      },
+      "repair": {
+       "estimate": 0.8408287237393359,
+       "low": 0.7894834452196702,
+       "high": 0.8836187660231622,
+       "p_above": 0.0,
+       "positive": 93
+      }
+     },
+     "grade_if_detected": {
+      "pairs": 798,
+      "mean_current_by_grade": {
+       "a": 0.6775,
+       "b": 0.3892,
+       "c": 0.6095,
+       "d": 0.7402,
+       "e": 0.7402
+      },
+      "worse": {
+       "estimate": 0.6488898328036741,
+       "low": 0.5424609929080482,
+       "high": 0.7817990266011423,
+       "p_above": 0.0005,
+       "positive": 123
+      },
+      "repair": {
+       "estimate": 0.61577369018743,
+       "low": 0.536611241657001,
+       "high": 0.7020264475350463,
+       "p_above": 0.0075,
+       "positive": 43
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,368 @@
+{
+ "shared_photographs": {
+  "kanto_all": {
+   "cross_like": 14507,
+   "grades_from_another_row": 2,
+   "multi_row_photo": 53,
+   "own_change_differs": 1,
+   "by_type_recorded_change": {
+    "腐食": {
+     "same": 1697,
+     "worse": 315,
+     "better": 212
+    },
+    "ひびわれ": {
+     "same": 2636,
+     "better": 97,
+     "worse": 111
+    },
+    "亀裂": {
+     "same": 319,
+     "better": 82,
+     "worse": 81
+    },
+    "防食機能の劣化": {
+     "same": 194,
+     "better": 39,
+     "worse": 64
+    },
+    "舗装の異常": {
+     "same": 243,
+     "better": 92,
+     "worse": 58
+    },
+    "床版ひびわれ": {
+     "same": 927,
+     "better": 32,
+     "worse": 43
+    },
+    "漏水・遊離石灰": {
+     "same": 1480,
+     "worse": 24,
+     "better": 27
+    },
+    "剥離・鉄筋露出": {
+     "same": 854,
+     "better": 88,
+     "worse": 19
+    },
+    "変形・欠損": {
+     "same": 293,
+     "better": 56,
+     "worse": 19
+    },
+    "その他": {
+     "better": 170,
+     "same": 1089,
+     "worse": 13
+    },
+    "うき": {
+     "same": 893,
+     "better": 55,
+     "worse": 13
+    },
+    "土砂詰まり": {
+     "same": 285,
+     "better": 104,
+     "worse": 12
+    },
+    "路面の凹凸": {
+     "same": 85,
+     "better": 63,
+     "worse": 12
+    },
+    "漏水・滞水": {
+     "same": 866,
+     "better": 24,
+     "worse": 8
+    },
+    "補修・補強材の損傷": {
+     "same": 176,
+     "worse": 6,
+     "better": 1
+    },
+    "ゆるみ・脱落": {
+     "same": 158,
+     "worse": 3,
+     "better": 22
+    },
+    "遊間の異常": {
+     "same": 57,
+     "better": 1,
+     "worse": 2
+    },
+    "定着部の異常": {
+     "same": 32,
+     "worse": 2
+    },
+    "沈下・移動・傾斜": {
+     "same": 35,
+     "worse": 1
+    },
+    "支承部の機能障害": {
+     "better": 10,
+     "same": 26,
+     "worse": 1
+    },
+    "洗掘": {
+     "better": 6,
+     "same": 11
+    },
+    "変色・劣化": {
+     "same": 129,
+     "better": 4
+    },
+    "破断": {
+     "same": 25,
+     "better": 4
+    },
+    "異常なたわみ": {
+     "same": 1
+    }
+   }
+  },
+  "kanto_half_b": {
+   "cross_like": 3541,
+   "grades_from_another_row": 1,
+   "multi_row_photo": 11,
+   "by_type_recorded_change": {
+    "腐食": {
+     "worse": 134,
+     "better": 66,
+     "same": 526
+    },
+    "防食機能の劣化": {
+     "better": 5,
+     "worse": 41,
+     "same": 37
+    },
+    "ひびわれ": {
+     "same": 568,
+     "worse": 31,
+     "better": 32
+    },
+    "床版ひびわれ": {
+     "same": 177,
+     "worse": 18,
+     "better": 5
+    },
+    "舗装の異常": {
+     "same": 54,
+     "worse": 17,
+     "better": 14
+    },
+    "漏水・遊離石灰": {
+     "same": 294,
+     "better": 5,
+     "worse": 11
+    },
+    "変形・欠損": {
+     "same": 80,
+     "better": 9,
+     "worse": 7
+    },
+    "路面の凹凸": {
+     "same": 28,
+     "better": 10,
+     "worse": 5
+    },
+    "剥離・鉄筋露出": {
+     "same": 213,
+     "better": 15,
+     "worse": 5
+    },
+    "亀裂": {
+     "same": 69,
+     "worse": 5,
+     "better": 33
+    },
+    "補修・補強材の損傷": {
+     "same": 39,
+     "worse": 5,
+     "better": 1
+    },
+    "その他": {
+     "same": 240,
+     "better": 51,
+     "worse": 3
+    },
+    "土砂詰まり": {
+     "same": 58,
+     "worse": 3,
+     "better": 15
+    },
+    "定着部の異常": {
+     "same": 3,
+     "worse": 2
+    },
+    "漏水・滞水": {
+     "same": 235,
+     "better": 4,
+     "worse": 1
+    },
+    "うき": {
+     "same": 240,
+     "better": 9,
+     "worse": 1
+    },
+    "ゆるみ・脱落": {
+     "better": 4,
+     "same": 28,
+     "worse": 1
+    },
+    "遊間の異常": {
+     "same": 24
+    },
+    "支承部の機能障害": {
+     "same": 8
+    },
+    "沈下・移動・傾斜": {
+     "same": 8
+    },
+    "変色・劣化": {
+     "same": 32
+    },
+    "洗掘": {
+     "same": 4,
+     "better": 1
+    },
+    "破断": {
+     "same": 5,
+     "better": 1
+    },
+    "異常なたわみ": {
+     "same": 1
+    }
+   }
+  },
+  "chubu": {
+   "cross_like": 7720,
+   "grades_from_another_row": 1,
+   "multi_row_photo": 25,
+   "own_change_differs": 0,
+   "by_type_recorded_change": {
+    "腐食": {
+     "same": 661,
+     "worse": 344,
+     "better": 745
+    },
+    "ひびわれ": {
+     "same": 698,
+     "worse": 135,
+     "better": 93
+    },
+    "床版ひびわれ": {
+     "worse": 29,
+     "same": 318,
+     "better": 56
+    },
+    "舗装の異常": {
+     "worse": 19,
+     "better": 75,
+     "same": 116
+    },
+    "その他": {
+     "worse": 18,
+     "same": 438,
+     "better": 387
+    },
+    "防食機能の劣化": {
+     "better": 78,
+     "same": 347,
+     "worse": 13
+    },
+    "剥離・鉄筋露出": {
+     "better": 327,
+     "same": 329,
+     "worse": 10
+    },
+    "うき": {
+     "better": 179,
+     "same": 470,
+     "worse": 7
+    },
+    "漏水・遊離石灰": {
+     "same": 385,
+     "better": 78,
+     "worse": 7
+    },
+    "変形・欠損": {
+     "same": 151,
+     "better": 100,
+     "worse": 5
+    },
+    "補修・補強材の損傷": {
+     "better": 23,
+     "same": 43,
+     "worse": 4
+    },
+    "亀裂": {
+     "same": 119,
+     "worse": 2,
+     "better": 135
+    },
+    "土砂詰まり": {
+     "worse": 2,
+     "better": 170,
+     "same": 17
+    },
+    "路面の凹凸": {
+     "same": 94,
+     "better": 77,
+     "worse": 2
+    },
+    "破断": {
+     "better": 9,
+     "same": 9
+    },
+    "ゆるみ・脱落": {
+     "better": 24,
+     "same": 63
+    },
+    "漏水・滞水": {
+     "better": 31,
+     "same": 85
+    },
+    "変色・劣化": {
+     "same": 108,
+     "better": 10
+    },
+    "定着部の異常": {
+     "same": 12,
+     "better": 4
+    },
+    "支承部の機能障害": {
+     "same": 23,
+     "better": 9
+    },
+    "沈下・移動・傾斜": {
+     "same": 9,
+     "better": 1
+    },
+    "遊間の異常": {
+     "better": 5,
+     "same": 9
+    },
+    "洗掘": {
+     "better": 2,
+     "same": 1
+    }
+   }
+  }
+ },
+ "registry_overlap": {
+  "registry_chubu_bridges": 150,
+  "chubu_db_bridges_in_registry": 150,
+  "fully_copied_damages_on_them": 1383
+ },
+ "previous_folders": {
+  "kanto": {
+   "offices": 12,
+   "sub_prev": 22897
+  },
+  "chubu": {
+   "offices": 11,
+   "sub_prev": 12698
+  }
+ }
+}

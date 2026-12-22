@@ -1,0 +1,845 @@
+{
+ "rater": "E7",
+ "pairs": "/mnt/nas/civil-graph-model/national/repo/data/derived/inspection_vlm/chubu_v1/pairs_main",
+ "audit": "/mnt/nas/civil-graph-model/national/repo/docs/research/measurements/chubu/audit/audit.json",
+ "audit_sha256": "48905e3f7b84973eb2dbb233e97f71a313a0245c85ef56514aff3f48b20d3c35",
+ "cohort": "chubu",
+ "threshold": 0.4444444444444444,
+ "per_cell": 10,
+ "cross": 7692,
+ "cells": {
+  "better|down": {
+   "size": 909,
+   "sampled": 10
+  },
+  "better|flat": {
+   "size": 1660,
+   "sampled": 10
+  },
+  "better|up": {
+   "size": 47,
+   "sampled": 10
+  },
+  "same|down": {
+   "size": 179,
+   "sampled": 10
+  },
+  "same|flat": {
+   "size": 4139,
+   "sampled": 10
+  },
+  "same|up": {
+   "size": 162,
+   "sampled": 10
+  },
+  "worse|down": {
+   "size": 7,
+   "sampled": 7
+  },
+  "worse|flat": {
+   "size": 544,
+   "sampled": 10
+  },
+  "worse|up": {
+   "size": 45,
+   "sampled": 10
+  }
+ },
+ "damages": [
+  {
+   "damage": "e8a799b487010e62",
+   "cell": "better|down",
+   "delta_v": -0.5833333333333334,
+   "visible_severity": {
+    "previous": 0.5833333333333334,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "7067d493d75819a7",
+   "cell": "better|down",
+   "delta_v": -0.5555555555555556,
+   "visible_severity": {
+    "previous": 1.0,
+    "current": 0.4444444444444444
+   }
+  },
+  {
+   "damage": "5cd8d35f72fc9bd8",
+   "cell": "better|down",
+   "delta_v": -0.6666666666666666,
+   "visible_severity": {
+    "previous": 0.6666666666666666,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "9f2d1d8b6d79f8f0",
+   "cell": "better|down",
+   "delta_v": -0.5277777777777778,
+   "visible_severity": {
+    "previous": 0.5277777777777778,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "32512fca9668c5b2",
+   "cell": "better|down",
+   "delta_v": -0.8888888888888888,
+   "visible_severity": {
+    "previous": 0.8888888888888888,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "005fb76df552ba54",
+   "cell": "better|down",
+   "delta_v": -0.5555555555555556,
+   "visible_severity": {
+    "previous": 0.5555555555555556,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "fe3ceefc2e51dea1",
+   "cell": "better|down",
+   "delta_v": -0.75,
+   "visible_severity": {
+    "previous": 0.75,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "08888c859a7f4e17",
+   "cell": "better|down",
+   "delta_v": -0.4722222222222222,
+   "visible_severity": {
+    "previous": 0.4722222222222222,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "199a4803e70eb253",
+   "cell": "better|down",
+   "delta_v": -0.7407407407407407,
+   "visible_severity": {
+    "previous": 0.7407407407407407,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "b6064c97b2855494",
+   "cell": "better|down",
+   "delta_v": -0.6296296296296297,
+   "visible_severity": {
+    "previous": 0.6296296296296297,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "92e16b68951a8b65",
+   "cell": "better|flat",
+   "delta_v": -0.16666666666666663,
+   "visible_severity": {
+    "previous": 0.4722222222222222,
+    "current": 0.3055555555555556
+   }
+  },
+  {
+   "damage": "ef5e697f3e41222b",
+   "cell": "better|flat",
+   "delta_v": -0.1111111111111111,
+   "visible_severity": {
+    "previous": 0.1111111111111111,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "f28fdbf884ac7620",
+   "cell": "better|flat",
+   "delta_v": 0.0,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "56bf64d6e3f69fd2",
+   "cell": "better|flat",
+   "delta_v": 0.11111111111111116,
+   "visible_severity": {
+    "previous": 0.4629629629629629,
+    "current": 0.5740740740740741
+   }
+  },
+  {
+   "damage": "85587b12bfcc704f",
+   "cell": "better|flat",
+   "delta_v": 0.0,
+   "visible_severity": {
+    "previous": 1.0,
+    "current": 1.0
+   }
+  },
+  {
+   "damage": "b6054ab4cc85dd07",
+   "cell": "better|flat",
+   "delta_v": -0.4074074074074074,
+   "visible_severity": {
+    "previous": 0.5185185185185185,
+    "current": 0.1111111111111111
+   }
+  },
+  {
+   "damage": "cd1110763474bce5",
+   "cell": "better|flat",
+   "delta_v": -0.38888888888888895,
+   "visible_severity": {
+    "previous": 0.8333333333333334,
+    "current": 0.4444444444444444
+   }
+  },
+  {
+   "damage": "eb15419e94a91422",
+   "cell": "better|flat",
+   "delta_v": -0.1111111111111111,
+   "visible_severity": {
+    "previous": 0.1111111111111111,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "6e0060f73482262d",
+   "cell": "better|flat",
+   "delta_v": 0.2222222222222222,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.2222222222222222
+   }
+  },
+  {
+   "damage": "a8f1f1396b3eb535",
+   "cell": "better|flat",
+   "delta_v": -0.3055555555555556,
+   "visible_severity": {
+    "previous": 0.3055555555555556,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "66ee743c87191e6e",
+   "cell": "better|up",
+   "delta_v": 0.6666666666666666,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.6666666666666666
+   }
+  },
+  {
+   "damage": "ddeb1d00b4dd76bf",
+   "cell": "better|up",
+   "delta_v": 1.0,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 1.0
+   }
+  },
+  {
+   "damage": "a178dd1db40a0ab2",
+   "cell": "better|up",
+   "delta_v": 0.5185185185185186,
+   "visible_severity": {
+    "previous": 0.1111111111111111,
+    "current": 0.6296296296296297
+   }
+  },
+  {
+   "damage": "380bb2a7e3ea25c4",
+   "cell": "better|up",
+   "delta_v": 0.48148148148148145,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.48148148148148145
+   }
+  },
+  {
+   "damage": "2b28f09dc624ff34",
+   "cell": "better|up",
+   "delta_v": 0.6666666666666666,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.6666666666666666
+   }
+  },
+  {
+   "damage": "2bf4edf4c38057e4",
+   "cell": "better|up",
+   "delta_v": 0.5555555555555556,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.5555555555555556
+   }
+  },
+  {
+   "damage": "1c4244b2be2f2885",
+   "cell": "better|up",
+   "delta_v": 0.7777777777777778,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.7777777777777778
+   }
+  },
+  {
+   "damage": "9ca9cf0fac98fe5f",
+   "cell": "better|up",
+   "delta_v": 0.5555555555555556,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.5555555555555556
+   }
+  },
+  {
+   "damage": "653a74b206de1ef6",
+   "cell": "better|up",
+   "delta_v": 0.4629629629629629,
+   "visible_severity": {
+    "previous": 0.16666666666666666,
+    "current": 0.6296296296296295
+   }
+  },
+  {
+   "damage": "d4101d715f079348",
+   "cell": "better|up",
+   "delta_v": 0.8888888888888888,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.8888888888888888
+   }
+  },
+  {
+   "damage": "03232af1fea58010",
+   "cell": "same|down",
+   "delta_v": -0.5555555555555556,
+   "visible_severity": {
+    "previous": 1.0,
+    "current": 0.4444444444444444
+   }
+  },
+  {
+   "damage": "212c7886b250c356",
+   "cell": "same|down",
+   "delta_v": -0.44444444444444453,
+   "visible_severity": {
+    "previous": 0.6111111111111112,
+    "current": 0.16666666666666666
+   }
+  },
+  {
+   "damage": "c89a9e573df3ed6d",
+   "cell": "same|down",
+   "delta_v": -0.6296296296296295,
+   "visible_severity": {
+    "previous": 0.6296296296296295,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "a9dc2fc3769ef4c2",
+   "cell": "same|down",
+   "delta_v": -0.6296296296296295,
+   "visible_severity": {
+    "previous": 0.6296296296296295,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "b487f1977d0da068",
+   "cell": "same|down",
+   "delta_v": -0.7777777777777777,
+   "visible_severity": {
+    "previous": 0.9629629629629629,
+    "current": 0.18518518518518517
+   }
+  },
+  {
+   "damage": "73e8480c0355657a",
+   "cell": "same|down",
+   "delta_v": -0.6574074074074073,
+   "visible_severity": {
+    "previous": 0.6574074074074073,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "33772c9ab79ce4ae",
+   "cell": "same|down",
+   "delta_v": -0.6666666666666666,
+   "visible_severity": {
+    "previous": 0.6666666666666666,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "a91bb30a5003c373",
+   "cell": "same|down",
+   "delta_v": -0.4907407407407407,
+   "visible_severity": {
+    "previous": 0.6388888888888888,
+    "current": 0.14814814814814814
+   }
+  },
+  {
+   "damage": "13b95bed784cedde",
+   "cell": "same|down",
+   "delta_v": -0.4444444444444445,
+   "visible_severity": {
+    "previous": 0.5555555555555556,
+    "current": 0.1111111111111111
+   }
+  },
+  {
+   "damage": "1da0dcf96b7f51ce",
+   "cell": "same|down",
+   "delta_v": -0.6018518518518519,
+   "visible_severity": {
+    "previous": 0.8333333333333334,
+    "current": 0.2314814814814815
+   }
+  },
+  {
+   "damage": "68790a9a04605d32",
+   "cell": "same|flat",
+   "delta_v": -0.12037037037037046,
+   "visible_severity": {
+    "previous": 0.7777777777777778,
+    "current": 0.6574074074074073
+   }
+  },
+  {
+   "damage": "51b19e6d3543c57c",
+   "cell": "same|flat",
+   "delta_v": 0.11111111111111105,
+   "visible_severity": {
+    "previous": 0.7777777777777778,
+    "current": 0.8888888888888888
+   }
+  },
+  {
+   "damage": "f253fcb7f35c7bdb",
+   "cell": "same|flat",
+   "delta_v": 0.19444444444444442,
+   "visible_severity": {
+    "previous": 0.5833333333333334,
+    "current": 0.7777777777777778
+   }
+  },
+  {
+   "damage": "be46114b8c721487",
+   "cell": "same|flat",
+   "delta_v": -0.08333333333333337,
+   "visible_severity": {
+    "previous": 0.75,
+    "current": 0.6666666666666666
+   }
+  },
+  {
+   "damage": "a65f16f2787972c5",
+   "cell": "same|flat",
+   "delta_v": 0.22222222222222224,
+   "visible_severity": {
+    "previous": 0.16666666666666666,
+    "current": 0.3888888888888889
+   }
+  },
+  {
+   "damage": "c257043f89323adb",
+   "cell": "same|flat",
+   "delta_v": 0.0,
+   "visible_severity": {
+    "previous": 0.1111111111111111,
+    "current": 0.1111111111111111
+   }
+  },
+  {
+   "damage": "93423e39b00ea8bf",
+   "cell": "same|flat",
+   "delta_v": -0.22222222222222227,
+   "visible_severity": {
+    "previous": 0.5555555555555556,
+    "current": 0.3333333333333333
+   }
+  },
+  {
+   "damage": "b6d2e3ed6e8971b8",
+   "cell": "same|flat",
+   "delta_v": 0.0,
+   "visible_severity": {
+    "previous": 0.1111111111111111,
+    "current": 0.1111111111111111
+   }
+  },
+  {
+   "damage": "681f401d97207dde",
+   "cell": "same|flat",
+   "delta_v": 0.07407407407407407,
+   "visible_severity": {
+    "previous": 0.5925925925925926,
+    "current": 0.6666666666666666
+   }
+  },
+  {
+   "damage": "7dadfb85fe9d655a",
+   "cell": "same|flat",
+   "delta_v": -0.02777777777777779,
+   "visible_severity": {
+    "previous": 0.3888888888888889,
+    "current": 0.3611111111111111
+   }
+  },
+  {
+   "damage": "5f46235a1e53f7f8",
+   "cell": "same|up",
+   "delta_v": 0.7129629629629629,
+   "visible_severity": {
+    "previous": 0.25,
+    "current": 0.9629629629629629
+   }
+  },
+  {
+   "damage": "74cb1c75fd6baa42",
+   "cell": "same|up",
+   "delta_v": 0.7407407407407408,
+   "visible_severity": {
+    "previous": 0.07407407407407407,
+    "current": 0.8148148148148149
+   }
+  },
+  {
+   "damage": "939aed87f147bf47",
+   "cell": "same|up",
+   "delta_v": 0.7777777777777778,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.7777777777777778
+   }
+  },
+  {
+   "damage": "25e6af75d6a9c5e6",
+   "cell": "same|up",
+   "delta_v": 0.6111111111111112,
+   "visible_severity": {
+    "previous": 0.1111111111111111,
+    "current": 0.7222222222222222
+   }
+  },
+  {
+   "damage": "abb01d4cf85fda47",
+   "cell": "same|up",
+   "delta_v": 0.6296296296296295,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.6296296296296295
+   }
+  },
+  {
+   "damage": "c49c42cfad295606",
+   "cell": "same|up",
+   "delta_v": 0.7777777777777777,
+   "visible_severity": {
+    "previous": 0.1111111111111111,
+    "current": 0.8888888888888888
+   }
+  },
+  {
+   "damage": "593c8c8b564ddb8c",
+   "cell": "same|up",
+   "delta_v": 0.5925925925925926,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.5925925925925926
+   }
+  },
+  {
+   "damage": "bcd06b7bd3231f2d",
+   "cell": "same|up",
+   "delta_v": 0.5185185185185186,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.5185185185185186
+   }
+  },
+  {
+   "damage": "68cbe5f5aabc6a88",
+   "cell": "same|up",
+   "delta_v": 0.7037037037037037,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.7037037037037037
+   }
+  },
+  {
+   "damage": "cf328733fde0304e",
+   "cell": "same|up",
+   "delta_v": 0.4722222222222222,
+   "visible_severity": {
+    "previous": 0.2222222222222222,
+    "current": 0.6944444444444444
+   }
+  },
+  {
+   "damage": "681edfba7d3d8a8d",
+   "cell": "worse|down",
+   "delta_v": -0.44444444444444453,
+   "visible_severity": {
+    "previous": 0.6111111111111112,
+    "current": 0.16666666666666666
+   }
+  },
+  {
+   "damage": "42c543f66a6a7cba",
+   "cell": "worse|down",
+   "delta_v": -0.4444444444444445,
+   "visible_severity": {
+    "previous": 0.7777777777777778,
+    "current": 0.3333333333333333
+   }
+  },
+  {
+   "damage": "4e160076f5d504a5",
+   "cell": "worse|down",
+   "delta_v": -0.8888888888888888,
+   "visible_severity": {
+    "previous": 0.8888888888888888,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "a78a9d605c347988",
+   "cell": "worse|down",
+   "delta_v": -0.5555555555555556,
+   "visible_severity": {
+    "previous": 0.7222222222222222,
+    "current": 0.16666666666666666
+   }
+  },
+  {
+   "damage": "6b08a02a112cccd2",
+   "cell": "worse|down",
+   "delta_v": -0.6666666666666666,
+   "visible_severity": {
+    "previous": 0.9444444444444444,
+    "current": 0.2777777777777778
+   }
+  },
+  {
+   "damage": "cd437eb1dd6df2bd",
+   "cell": "worse|down",
+   "delta_v": -0.46296296296296297,
+   "visible_severity": {
+    "previous": 0.7962962962962963,
+    "current": 0.3333333333333333
+   }
+  },
+  {
+   "damage": "3480ca3e14ce688d",
+   "cell": "worse|down",
+   "delta_v": -0.4444444444444445,
+   "visible_severity": {
+    "previous": 0.5555555555555556,
+    "current": 0.1111111111111111
+   }
+  },
+  {
+   "damage": "7786db9be0f2e02b",
+   "cell": "worse|flat",
+   "delta_v": -0.11111111111111105,
+   "visible_severity": {
+    "previous": 0.48148148148148145,
+    "current": 0.3703703703703704
+   }
+  },
+  {
+   "damage": "c8e48060888c539a",
+   "cell": "worse|flat",
+   "delta_v": -0.3888888888888889,
+   "visible_severity": {
+    "previous": 0.75,
+    "current": 0.3611111111111111
+   }
+  },
+  {
+   "damage": "f0ac72f299231b44",
+   "cell": "worse|flat",
+   "delta_v": 0.055555555555555525,
+   "visible_severity": {
+    "previous": 0.4166666666666667,
+    "current": 0.4722222222222222
+   }
+  },
+  {
+   "damage": "9c2bc05fb01f0a50",
+   "cell": "worse|flat",
+   "delta_v": 0.0092592592592593,
+   "visible_severity": {
+    "previous": 0.25,
+    "current": 0.2592592592592593
+   }
+  },
+  {
+   "damage": "4562573db97fcf45",
+   "cell": "worse|flat",
+   "delta_v": -0.05555555555555558,
+   "visible_severity": {
+    "previous": 0.3055555555555556,
+    "current": 0.25
+   }
+  },
+  {
+   "damage": "6c8931e7bc318de1",
+   "cell": "worse|flat",
+   "delta_v": 0.25,
+   "visible_severity": {
+    "previous": 0.4444444444444444,
+    "current": 0.6944444444444444
+   }
+  },
+  {
+   "damage": "0408e8a6391de21b",
+   "cell": "worse|flat",
+   "delta_v": 0.1111111111111111,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.1111111111111111
+   }
+  },
+  {
+   "damage": "86a662ef120de17a",
+   "cell": "worse|flat",
+   "delta_v": -0.16666666666666663,
+   "visible_severity": {
+    "previous": 0.6388888888888888,
+    "current": 0.4722222222222222
+   }
+  },
+  {
+   "damage": "4b14eba886273a9e",
+   "cell": "worse|flat",
+   "delta_v": -0.3611111111111111,
+   "visible_severity": {
+    "previous": 0.3611111111111111,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "d1e79a1e1aa3a0cb",
+   "cell": "worse|flat",
+   "delta_v": -0.05555555555555555,
+   "visible_severity": {
+    "previous": 0.05555555555555555,
+    "current": 0.0
+   }
+  },
+  {
+   "damage": "b1f450ae62e5e435",
+   "cell": "worse|up",
+   "delta_v": 0.6666666666666666,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.6666666666666666
+   }
+  },
+  {
+   "damage": "f29acafba4ad86ca",
+   "cell": "worse|up",
+   "delta_v": 0.5555555555555556,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.5555555555555556
+   }
+  },
+  {
+   "damage": "7f218b60f3dcdf12",
+   "cell": "worse|up",
+   "delta_v": 0.5277777777777778,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.5277777777777778
+   }
+  },
+  {
+   "damage": "fe4f289318b5b18b",
+   "cell": "worse|up",
+   "delta_v": 0.5,
+   "visible_severity": {
+    "previous": 0.25,
+    "current": 0.75
+   }
+  },
+  {
+   "damage": "88ef8a55d9e00278",
+   "cell": "worse|up",
+   "delta_v": 1.0,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 1.0
+   }
+  },
+  {
+   "damage": "72fdca03cef95e96",
+   "cell": "worse|up",
+   "delta_v": 0.5555555555555556,
+   "visible_severity": {
+    "previous": 0.0,
+    "current": 0.5555555555555556
+   }
+  },
+  {
+   "damage": "682734f56a4db8e4",
+   "cell": "worse|up",
+   "delta_v": 0.49999999999999994,
+   "visible_severity": {
+    "previous": 0.1388888888888889,
+    "current": 0.6388888888888888
+   }
+  },
+  {
+   "damage": "f39b313daec80f97",
+   "cell": "worse|up",
+   "delta_v": 0.5,
+   "visible_severity": {
+    "previous": 0.25,
+    "current": 0.75
+   }
+  },
+  {
+   "damage": "5e1047db221b4564",
+   "cell": "worse|up",
+   "delta_v": 0.5,
+   "visible_severity": {
+    "previous": 0.3055555555555556,
+    "current": 0.8055555555555556
+   }
+  },
+  {
+   "damage": "1ae490a0a2981720",
+   "cell": "worse|up",
+   "delta_v": 0.5,
+   "visible_severity": {
+    "previous": 0.25,
+    "current": 0.75
+   }
+  }
+ ],
+ "controls": [
+  "d320f63b46e9c3d3",
+  "0f59f33c2d3df6dd",
+  "9e3cc11fa80423b6",
+  "53947431bdf3ca49",
+  "18d523a14f2db054",
+  "1271c1791856ea66",
+  "602f2d45f68c2b29",
+  "53fc95cf89dde1da",
+  "cd98dbb053b3b629",
+  "73f8ff7a8320ee0f"
+ ]
+}

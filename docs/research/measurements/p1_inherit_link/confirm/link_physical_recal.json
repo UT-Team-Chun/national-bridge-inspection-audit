@@ -1,0 +1,446 @@
+{
+ "role": "confirm",
+ "half": null,
+ "keys": 564701,
+ "expectation": "physical_recal",
+ "eligibility_expectation": "table",
+ "outcome_keys": "earlier",
+ "keep_folded": false,
+ "provenance": {
+  "panel_sha256": "1ccf6ee9a98a693200cca0bbec3d4529c036242b3b2b54e57496b429531afbb5",
+  "salt_sha256": "7f3e1712c8d6c0eaaa8a43d939f74f2666860bb2efa14bc67b54d3a5fa11c21d",
+  "module_sha256": "866afc1598259613b1190a1413e3861969476c3188363ac5c1c93334464d4c06",
+  "new_predictions_sha256": "5058553cead192690deaac0cfc303aa18cc1cdfcca01d441fe880a3c7fa98311",
+  "worse_predictions_sha256": "1c95ac39ece50e0bf0378785ba3bf030d76d47a53ec3d1b7c364c56e46e97e05"
+ },
+ "outcomes": {
+  "new": {
+   "multi_same_grade": {
+    "definition": "multi_same_grade",
+    "expectation": "physical_recal",
+    "eligibility": "table",
+    "outcome_keys": "earlier",
+    "units_eligible": 70,
+    "units": 70,
+    "carry_over_quantiles": [
+     0.0,
+     0.102,
+     0.484,
+     0.731,
+     0.878
+    ],
+    "units_in_model": 68,
+    "offices_in_model": 10,
+    "key_level": {
+     "coef_per_0_1": -0.1797,
+     "converged": true,
+     "odds_ratio_per_0_1": 0.8356,
+     "odds_ratio_per_sd": 0.5574,
+     "low": 0.7497,
+     "high": 1.032,
+     "boot_draws": 200,
+     "boot_failed": 0,
+     "p_permutation": 0.13433,
+     "perm_draws": 200,
+     "perm_failed": 0,
+     "keys": 328762
+    },
+    "unit_level": {
+     "coef_per_0_1": -0.1019,
+     "p_permutation": 0.0597
+    },
+    "sensitivity": {
+     "leave_one_unit_out_odds_ratio": [
+      0.7996,
+      0.9601
+     ],
+     "without_most_events_odds_ratio": 0.9601
+    },
+    "spearman": {
+     "estimate": -0.3167,
+     "low": -0.504,
+     "high": -0.09
+    },
+    "spearman_within_office": {
+     "units": 66,
+     "offices": 9,
+     "estimate": -0.1194,
+     "p_permutation": 0.16418
+    }
+   },
+   "all_same_grade": {
+    "definition": "all_same_grade",
+    "expectation": "physical_recal",
+    "eligibility": "table",
+    "outcome_keys": "earlier",
+    "units_eligible": 86,
+    "units": 86,
+    "carry_over_quantiles": [
+     0.068,
+     0.25,
+     0.458,
+     0.685,
+     0.81
+    ],
+    "units_in_model": 85,
+    "offices_in_model": 11,
+    "key_level": {
+     "coef_per_0_1": -0.1213,
+     "converged": true,
+     "odds_ratio_per_0_1": 0.8857,
+     "odds_ratio_per_sd": 0.7222,
+     "low": 0.7798,
+     "high": 1.051,
+     "boot_draws": 200,
+     "boot_failed": 0,
+     "p_permutation": 0.0995,
+     "perm_draws": 200,
+     "perm_failed": 0,
+     "keys": 349566
+    },
+    "unit_level": {
+     "coef_per_0_1": -0.0525,
+     "p_permutation": 0.14925
+    },
+    "sensitivity": {
+     "leave_one_unit_out_odds_ratio": [
+      0.8441,
+      0.974
+     ],
+     "without_most_events_odds_ratio": 0.974
+    },
+    "spearman": {
+     "estimate": -0.2486,
+     "low": -0.4325,
+     "high": -0.043
+    },
+    "spearman_within_office": {
+     "units": 83,
+     "offices": 10,
+     "estimate": -0.0052,
+     "p_permutation": 0.44776
+    }
+   },
+   "multi_number": {
+    "definition": "multi_number",
+    "expectation": "physical_recal",
+    "eligibility": "table",
+    "outcome_keys": "earlier",
+    "units_eligible": 70,
+    "units": 70,
+    "carry_over_quantiles": [
+     0.0,
+     0.086,
+     0.49,
+     0.726,
+     0.863
+    ],
+    "units_in_model": 68,
+    "offices_in_model": 10,
+    "key_level": {
+     "coef_per_0_1": -0.1864,
+     "converged": true,
+     "odds_ratio_per_0_1": 0.8299,
+     "odds_ratio_per_sd": 0.552,
+     "low": 0.7408,
+     "high": 1.0259,
+     "boot_draws": 200,
+     "boot_failed": 0,
+     "p_permutation": 0.12438,
+     "perm_draws": 200,
+     "perm_failed": 0,
+     "keys": 328762
+    },
+    "unit_level": {
+     "coef_per_0_1": -0.106,
+     "p_permutation": 0.05473
+    },
+    "sensitivity": {
+     "leave_one_unit_out_odds_ratio": [
+      0.7918,
+      0.9534
+     ],
+     "without_most_events_odds_ratio": 0.9534
+    },
+    "spearman": {
+     "estimate": -0.3207,
+     "low": -0.5092,
+     "high": -0.0888
+    },
+    "spearman_within_office": {
+     "units": 66,
+     "offices": 9,
+     "estimate": -0.1496,
+     "p_permutation": 0.10448
+    }
+   },
+   "all_values": {
+    "definition": "all_values",
+    "expectation": "physical_recal",
+    "eligibility": "table",
+    "outcome_keys": "earlier",
+    "units_eligible": 86,
+    "units": 86,
+    "carry_over_quantiles": [
+     0.067,
+     0.25,
+     0.459,
+     0.656,
+     0.796
+    ],
+    "units_in_model": 85,
+    "offices_in_model": 11,
+    "key_level": {
+     "coef_per_0_1": -0.1751,
+     "converged": true,
+     "odds_ratio_per_0_1": 0.8394,
+     "odds_ratio_per_sd": 0.6306,
+     "low": 0.7483,
+     "high": 1.0519,
+     "boot_draws": 200,
+     "boot_failed": 0,
+     "p_permutation": 0.06965,
+     "perm_draws": 200,
+     "perm_failed": 0,
+     "keys": 349566
+    },
+    "unit_level": {
+     "coef_per_0_1": -0.0715,
+     "p_permutation": 0.12935
+    },
+    "sensitivity": {
+     "leave_one_unit_out_odds_ratio": [
+      0.7976,
+      0.9658
+     ],
+     "without_most_events_odds_ratio": 0.9658
+    },
+    "spearman": {
+     "estimate": -0.2743,
+     "low": -0.4578,
+     "high": -0.0688
+    },
+    "spearman_within_office": {
+     "units": 83,
+     "offices": 10,
+     "estimate": -0.0514,
+     "p_permutation": 0.29851
+    }
+   }
+  },
+  "worse": {
+   "multi_same_grade": {
+    "definition": "multi_same_grade",
+    "expectation": "physical_recal",
+    "eligibility": "table",
+    "outcome_keys": "earlier",
+    "units_eligible": 43,
+    "units": 43,
+    "carry_over_quantiles": [
+     0.0,
+     0.125,
+     0.453,
+     0.699,
+     0.843
+    ],
+    "units_in_model": 42,
+    "offices_in_model": 10,
+    "key_level": {
+     "coef_per_0_1": -0.0757,
+     "converged": true,
+     "odds_ratio_per_0_1": 0.9271,
+     "odds_ratio_per_sd": 0.7916,
+     "low": 0.7358,
+     "high": 1.1273,
+     "boot_draws": 1000,
+     "boot_failed": 2,
+     "p_permutation": 0.21289,
+     "perm_draws": 2000,
+     "perm_failed": 0,
+     "keys": 23934
+    },
+    "unit_level": {
+     "coef_per_0_1": -0.058,
+     "p_permutation": 0.17641
+    },
+    "sensitivity": {
+     "leave_one_unit_out_odds_ratio": [
+      0.8757,
+      0.977
+     ],
+     "without_most_events_odds_ratio": 0.977
+    },
+    "spearman": {
+     "estimate": -0.3564,
+     "low": -0.5926,
+     "high": -0.0685
+    },
+    "spearman_within_office": {
+     "units": 38,
+     "offices": 8,
+     "estimate": -0.0963,
+     "p_permutation": 0.29435
+    }
+   },
+   "all_same_grade": {
+    "definition": "all_same_grade",
+    "expectation": "physical_recal",
+    "eligibility": "table",
+    "outcome_keys": "earlier",
+    "units_eligible": 48,
+    "units": 48,
+    "carry_over_quantiles": [
+     0.082,
+     0.246,
+     0.425,
+     0.676,
+     0.804
+    ],
+    "units_in_model": 47,
+    "offices_in_model": 10,
+    "key_level": {
+     "coef_per_0_1": -0.0486,
+     "converged": true,
+     "odds_ratio_per_0_1": 0.9526,
+     "odds_ratio_per_sd": 0.8806,
+     "low": 0.7704,
+     "high": 1.1579,
+     "boot_draws": 1000,
+     "boot_failed": 4,
+     "p_permutation": 0.36732,
+     "perm_draws": 2000,
+     "perm_failed": 0,
+     "keys": 25177
+    },
+    "unit_level": {
+     "coef_per_0_1": -0.0555,
+     "p_permutation": 0.22389
+    },
+    "sensitivity": {
+     "leave_one_unit_out_odds_ratio": [
+      0.8768,
+      0.994
+     ],
+     "without_most_events_odds_ratio": 0.994
+    },
+    "spearman": {
+     "estimate": -0.2406,
+     "low": -0.4734,
+     "high": 0.0236
+    },
+    "spearman_within_office": {
+     "units": 43,
+     "offices": 8,
+     "estimate": 0.1045,
+     "p_permutation": 0.70815
+    }
+   },
+   "multi_number": {
+    "definition": "multi_number",
+    "expectation": "physical_recal",
+    "eligibility": "table",
+    "outcome_keys": "earlier",
+    "units_eligible": 43,
+    "units": 43,
+    "carry_over_quantiles": [
+     0.0,
+     0.11,
+     0.439,
+     0.661,
+     0.823
+    ],
+    "units_in_model": 42,
+    "offices_in_model": 10,
+    "key_level": {
+     "coef_per_0_1": -0.0809,
+     "converged": true,
+     "odds_ratio_per_0_1": 0.9223,
+     "odds_ratio_per_sd": 0.7833,
+     "low": 0.7173,
+     "high": 1.1358,
+     "boot_draws": 1000,
+     "boot_failed": 2,
+     "p_permutation": 0.2099,
+     "perm_draws": 2000,
+     "perm_failed": 0,
+     "keys": 23934
+    },
+    "unit_level": {
+     "coef_per_0_1": -0.0507,
+     "p_permutation": 0.2089
+    },
+    "sensitivity": {
+     "leave_one_unit_out_odds_ratio": [
+      0.8661,
+      0.9724
+     ],
+     "without_most_events_odds_ratio": 0.9724
+    },
+    "spearman": {
+     "estimate": -0.3533,
+     "low": -0.5951,
+     "high": -0.0621
+    },
+    "spearman_within_office": {
+     "units": 38,
+     "offices": 8,
+     "estimate": -0.0716,
+     "p_permutation": 0.34083
+    }
+   },
+   "all_values": {
+    "definition": "all_values",
+    "expectation": "physical_recal",
+    "eligibility": "table",
+    "outcome_keys": "earlier",
+    "units_eligible": 48,
+    "units": 48,
+    "carry_over_quantiles": [
+     0.08,
+     0.225,
+     0.408,
+     0.652,
+     0.782
+    ],
+    "units_in_model": 47,
+    "offices_in_model": 10,
+    "key_level": {
+     "coef_per_0_1": -0.077,
+     "converged": true,
+     "odds_ratio_per_0_1": 0.9258,
+     "odds_ratio_per_sd": 0.8193,
+     "low": 0.7564,
+     "high": 1.1495,
+     "boot_draws": 1000,
+     "boot_failed": 4,
+     "p_permutation": 0.26537,
+     "perm_draws": 2000,
+     "perm_failed": 0,
+     "keys": 25177
+    },
+    "unit_level": {
+     "coef_per_0_1": -0.0586,
+     "p_permutation": 0.2049
+    },
+    "sensitivity": {
+     "leave_one_unit_out_odds_ratio": [
+      0.855,
+      0.9846
+     ],
+     "without_most_events_odds_ratio": 0.9846
+    },
+    "spearman": {
+     "estimate": -0.2693,
+     "low": -0.4972,
+     "high": -0.0084
+    },
+    "spearman_within_office": {
+     "units": 43,
+     "offices": 8,
+     "estimate": 0.0989,
+     "p_permutation": 0.69665
+    }
+   }
+  }
+ }
+}

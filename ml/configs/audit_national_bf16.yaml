@@ -1,0 +1,20 @@
+# The FY2024 nine-region pairs answered again in BF16 on Miyabi, the set-up of every other cohort
+# (infra/miyabi/submit_national_bf16.sh), fetched to <root>/eval/<rater>-bf16-*. Descriptive, beside
+# the registered FP8 audit (configs/audit_national.yaml), with cgm_ml.eval.audit (--all-units) and
+# cgm_ml.eval.audit_strata.
+root: ../../data/xroad/photos/registry
+raters:
+  E7:
+    greedy:
+      - eval/e7-bf16-current/outputs.jsonl
+      - eval/e7-bf16-previous/outputs.jsonl
+    samples:
+      - eval/e7-bf16-current-n8/outputs.jsonl
+      - eval/e7-bf16-previous-n8/outputs.jsonl
+  E14:
+    greedy:
+      - eval/e14-bf16-current/outputs.jsonl
+      - eval/e14-bf16-previous/outputs.jsonl
+    samples:
+      - eval/e14-bf16-current-n8/outputs.jsonl
+      - eval/e14-bf16-previous-n8/outputs.jsonl

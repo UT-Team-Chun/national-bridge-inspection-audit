@@ -1,0 +1,22 @@
+"Source Data, Fig. 1d"
+Panel,"Data by regional bureau (tiles placed roughly by geography, not a map)"
+Units,counts (damage pairs; bridges)
+n,"12,960 FY2024 national damage pairs; Kanto DB 3,541; Chubu DB 7,692; FY2025 cohort 2,354 bridges"
+Generating script,docs/paper/paper_national/scripts/fig_design.py
+Input files,docs/research/measurements/national_s1/explore_regions/regions.json; docs/research/measurements/p1_audit/half_b_n8/audit.json; docs/research/measurements/chubu/audit/audit.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,All ten regional jurisdictions are included in the study.
+Note,Kanto database count is the confirmation (held-out) half of its sites.
+Note,FY2025 cohort bridge counts are design numbers from its pre-registration (constants COHORT and COHORT_OTHERS in fig_design.py).
+
+Regional bureau,FY2024 national reports: damage pairs (FY2019 to FY2024),Bureau database: damage pairs,FY2025 cohort: bridges
+Hokkaido,5453,,806
+Hokuriku,682,,150
+Tohoku,398,,150
+Chugoku,701,,150
+Kinki,743,,150
+Chubu,820,7692,150
+Kanto,,3541,
+Kyushu,2288,,150
+Shikoku,684,,578
+Okinawa,1191,,70

@@ -1,0 +1,140 @@
+{
+ "note": "GitHub repository activity API (push events on main), saved 2026-12-07T09:4xZ. For each plan: the commit and sha256 of the plan document and of its frozen record (final.json) where one exists, and the push that first carried the freezing commit (the record's commit, or the plan's when there is no record).",
+ "plans": [
+  {
+   "plan": "Kanto photograph audit (S1)",
+   "plan_file": "docs/research/2026-10-25_p1_s1_preregistration.md",
+   "plan_commit": "363d6de8a670b9df09e0f58e21c958ef39bfd4f4",
+   "plan_sha256": "ed2c20bfe7c05d276864f424de2baae10729477fc3057ac77200bbd632b80f93",
+   "record_file": null,
+   "record_commit": null,
+   "record_sha256": null,
+   "push_of_freezing_commit": {
+    "id": 47665680454,
+    "before": "cc56da5cb80456a0ca1521a98e9ce309868628fb",
+    "after": "363d6de8a670b9df09e0f58e21c958ef39bfd4f4",
+    "timestamp": "2026-10-24T22:25:09Z"
+   }
+  },
+  {
+   "plan": "Kanto forecast with earlier photographs (S2)",
+   "plan_file": "docs/research/2026-10-25_p1_s2_preregistration.md",
+   "plan_commit": "8de452b0e7c0715fb3f3a447afc5b5621181dd67",
+   "plan_sha256": "9f5aea717e132cf02df8a1af8e091aff0501a36d53981c5322b8c6859b4d3496",
+   "record_file": null,
+   "record_commit": null,
+   "record_sha256": null,
+   "push_of_freezing_commit": {
+    "id": 47632402434,
+    "before": "adbce2b537f7e49ba95c1de79aeca5b41c729196",
+    "after": "8de452b0e7c0715fb3f3a447afc5b5621181dd67",
+    "timestamp": "2026-10-24T14:21:51Z"
+   }
+  },
+  {
+   "plan": "Kanto records only (S7, S8)",
+   "plan_file": "docs/research/2026-11-22_p1_s7s8_preregistration.md",
+   "plan_commit": "0188ee160c813f4d7924b4b1c433e73a6645f463",
+   "plan_sha256": "8bca86529631de79e6614e3c4d4a9ccde06c32ff45dd5822decb5bde48dd2fd4",
+   "record_file": null,
+   "record_commit": null,
+   "record_sha256": null,
+   "push_of_freezing_commit": {
+    "id": 51357259474,
+    "before": "719a24ba359e8d54d3102c4ca3d0163b97894d3b",
+    "after": "9d0d486e057d506d4f40a591d82e491e51ac3c56",
+    "timestamp": "2026-11-22T08:26:34Z"
+   }
+  },
+  {
+   "plan": "National audit, nine regions (frozen)",
+   "plan_file": "docs/research/2026-11-24_national_s1_preregistration.md",
+   "plan_commit": "7a2f44898a7f21e07563db1120d46e766845aee1",
+   "plan_sha256": "fd7528e57eb760e88424c07dd8182ff607e94f081a189139d885767c0f6f442d",
+   "record_file": "docs/research/measurements/national_s1/final.json",
+   "record_commit": "7a2f44898a7f21e07563db1120d46e766845aee1",
+   "record_sha256": "81849a261eea82e609ffd38a952142513f5341eb0391cfd4b46ef2e8c03a4cc8",
+   "push_of_freezing_commit": {
+    "id": 51752431756,
+    "before": "cea4f8b57dc48b82cd52b5f50c7d9979fe0ffff6",
+    "after": "7a2f44898a7f21e07563db1120d46e766845aee1",
+    "timestamp": "2026-11-25T01:41:30Z"
+   }
+  },
+  {
+   "plan": "National audit, nine regions (amended)",
+   "plan_file": "docs/research/2026-11-24_national_s1_preregistration.md",
+   "plan_commit": "98e8de5c7e7aedd2c03ac87e60332250abdbb054",
+   "plan_sha256": "f515ce9a9e7825d568a2826f7dbecb279eeada327b7422753c18327a5c540b8d",
+   "record_file": "docs/research/measurements/national_s1/final.json",
+   "record_commit": "98e8de5c7e7aedd2c03ac87e60332250abdbb054",
+   "record_sha256": "3366407c800bf30d1398da14ee5d659fcaaab4f9e1d9b53c2ecc4f2c4eed04fc",
+   "push_of_freezing_commit": {
+    "id": 52093577375,
+    "before": "bd3e78911d51253ecd8441a8d0f396932e6f2be4",
+    "after": "98e8de5c7e7aedd2c03ac87e60332250abdbb054",
+    "timestamp": "2026-11-27T09:10:49Z"
+   }
+  },
+  {
+   "plan": "Chubu replication",
+   "plan_file": "docs/research/2026-11-27_chubu_preregistration.md",
+   "plan_commit": "0bafc8f206e573e9720076f301c4ecca6aa40c9a",
+   "plan_sha256": "cc353b7549850e94e4ecd3353de2069b89d58317334f617b3408d12e2dfec9ac",
+   "record_file": "docs/research/measurements/chubu/final.json",
+   "record_commit": "cf91eaca729e3e5eeb67b8d16d76918e5643cc32",
+   "record_sha256": "406a610f2da59bd01a140c9421b910eead5b114b406d30fa4e8c1c575fdfc7d9",
+   "push_of_freezing_commit": {
+    "id": 52094325051,
+    "before": "0bafc8f206e573e9720076f301c4ecca6aa40c9a",
+    "after": "cf91eaca729e3e5eeb67b8d16d76918e5643cc32",
+    "timestamp": "2026-11-27T09:17:43Z"
+   }
+  },
+  {
+   "plan": "FY2025 cohort",
+   "plan_file": "docs/research/2026-11-30_national_s1_confirm_preregistration.md",
+   "plan_commit": "54dcfecd35694fe10feb0342a6adc43c5a867741",
+   "plan_sha256": "821e16010d63cde1ca325b438624fd04c66a4a88731e32a5d626c1146b372d86",
+   "record_file": "docs/research/measurements/national_s1_confirm/final.json",
+   "record_commit": "c3c87ed3e85a7e00db9d5b5b731668b915b6b80c",
+   "record_sha256": "531006a9b922815a58f9fa0ad5c2619ddb148bcc1766b206b80fc2eab6441a22",
+   "push_of_freezing_commit": {
+    "id": 52628078361,
+    "before": "f6e6abbb8e19b67cadeb2948044419ec123a81ff",
+    "after": "c3c87ed3e85a7e00db9d5b5b731668b915b6b80c",
+    "timestamp": "2026-12-01T10:31:37Z"
+   }
+  },
+  {
+   "plan": "FY2025 cohort, first addendum",
+   "plan_file": "docs/research/2026-12-01_national_s1_confirm_bulk_addendum.md",
+   "plan_commit": "ec775e6fa579ea030cc8ae4672a235694335f8fe",
+   "plan_sha256": "eedbf5e845b4239fe5bf2c465329e3fab84547b7f71e0a88bae1456807149974",
+   "record_file": "docs/research/measurements/national_s1_confirm_bulk/final.json",
+   "record_commit": "31c69a29c13aa43bcaa44362ce2abb81d0ed6805",
+   "record_sha256": "2a4f59d82b4a5c3241afd7d5cf2284a2913fc849ae351de15dd95a8d0d536fc0",
+   "push_of_freezing_commit": {
+    "id": 52640904786,
+    "before": "ec775e6fa579ea030cc8ae4672a235694335f8fe",
+    "after": "31c69a29c13aa43bcaa44362ce2abb81d0ed6805",
+    "timestamp": "2026-12-01T12:15:37Z"
+   }
+  },
+  {
+   "plan": "FY2025 cohort, second addendum",
+   "plan_file": "docs/research/2026-12-02_national_s1_confirm_sides_addendum.md",
+   "plan_commit": "e08d2440ff76b05ee830af2cb970a0ae68eacb9c",
+   "plan_sha256": "b3fa673b8f8436b158fa7467836c2d8aecbfa1f71640e8f7bb9dc4058bec8957",
+   "record_file": "docs/research/measurements/national_s1_confirm_sides/final.json",
+   "record_commit": "13830a6279515ae4bff13b5336d482afab9bf734",
+   "record_sha256": "1cda75e300c21127e40d0b1eb6e8f81edbea47d529ece944e3025b97fde66d0a",
+   "push_of_freezing_commit": {
+    "id": 52672443796,
+    "before": "e08d2440ff76b05ee830af2cb970a0ae68eacb9c",
+    "after": "13830a6279515ae4bff13b5336d482afab9bf734",
+    "timestamp": "2026-12-01T16:05:42Z"
+   }
+  }
+ ]
+}

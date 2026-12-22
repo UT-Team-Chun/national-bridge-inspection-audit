@@ -1,0 +1,63 @@
+"Source Data, Fig. 6b"
+Panel,Scenario trajectories of cumulative transition probability (%) from minor concrete cracking (grade b) to severe cracking (d or e) over 0 to 40 years across nine national regions
+Units,cumulative transition share (%)
+n,"11,176 five-year concrete-cracking transitions across 733 national bridges"
+Generating script,docs/paper/paper_national/scripts/fig_markov_triage.py
+Input files,docs/research/measurements/institutional_dynamics.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+
+Trajectory,Elapsed years,Cumulative severe cracking (%)
+Statutory baseline (gamma = 0),0,0.0
+Statutory baseline (gamma = 0),5,5.9877328872877005
+Statutory baseline (gamma = 0),10,12.525551610910968
+Statutory baseline (gamma = 0),15,19.289216439124846
+Statutory baseline (gamma = 0),20,26.04485313673632
+Statutory baseline (gamma = 0),25,32.627989707411786
+Statutory baseline (gamma = 0),30,38.927082151838555
+Statutory baseline (gamma = 0),35,44.87060780394361
+Statutory baseline (gamma = 0),40,50.41698935272628
+Partial coupling (gamma = 0.25),0,0.0
+Partial coupling (gamma = 0.25),5,6.979523123076925
+Partial coupling (gamma = 0.25),10,14.706453187939527
+Partial coupling (gamma = 0.25),15,22.667271536315713
+Partial coupling (gamma = 0.25),20,30.515282525737753
+Partial coupling (gamma = 0.25),25,38.02550325878058
+Partial coupling (gamma = 0.25),30,45.060813124116514
+Partial coupling (gamma = 0.25),35,51.54666907645645
+Partial coupling (gamma = 0.25),40,57.452321523254604
+Partial coupling (gamma = 0.50),0,0.0
+Partial coupling (gamma = 0.50),5,8.365092047063005
+Partial coupling (gamma = 0.50),10,17.803795396184352
+Partial coupling (gamma = 0.50),15,27.43203089550137
+Partial coupling (gamma = 0.50),20,36.70993920520402
+Partial coupling (gamma = 0.50),25,45.330322904645456
+Partial coupling (gamma = 0.50),30,53.14046203950029
+Partial coupling (gamma = 0.50),35,60.08773283954098
+Partial coupling (gamma = 0.50),40,66.18213708474104
+Upper envelope (gamma = 1.0),0,0.0
+Upper envelope (gamma = 1.0),5,13.87333847842378
+Upper envelope (gamma = 1.0),10,30.69970513322793
+Upper envelope (gamma = 1.0),15,46.44615845496646
+Upper envelope (gamma = 1.0),20,59.68397228945965
+Upper envelope (gamma = 1.0),25,70.1888822384687
+Upper envelope (gamma = 1.0),30,78.23581650581029
+Upper envelope (gamma = 1.0),35,84.25782077380038
+Upper envelope (gamma = 1.0),40,88.69215474354127
+Low-carry-over office tertile (empirical),0,0.0
+Low-carry-over office tertile (empirical),5,8.870697399527183
+Low-carry-over office tertile (empirical),10,19.874275385342788
+Low-carry-over office tertile (empirical),15,31.287483677760164
+Low-carry-over office tertile (empirical),20,42.14756949161427
+Low-carry-over office tertile (empirical),25,51.969781935853135
+Low-carry-over office tertile (empirical),30,60.561634862069816
+Low-carry-over office tertile (empirical),35,67.90228273863819
+Low-carry-over office tertile (empirical),40,74.06541730376715
+High-carry-over office tertile (empirical),0,0.0
+High-carry-over office tertile (empirical),5,6.560435492651062
+High-carry-over office tertile (empirical),10,12.969028578116493
+High-carry-over office tertile (empirical),15,19.161284169081217
+High-carry-over office tertile (empirical),20,25.09237886904766
+High-carry-over office tertile (empirical),25,30.732935787180715
+High-carry-over office tertile (empirical),30,36.06561365147637
+High-carry-over office tertile (empirical),35,41.082360235722334
+High-carry-over office tertile (empirical),40,45.7822071634632

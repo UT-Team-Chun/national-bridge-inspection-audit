@@ -1,0 +1,146 @@
+{
+ "s1-e7-cur": {
+  "run": "cgm-infer-s1-e7-cur-1905327000",
+  "target": "national/repo/data/xroad/photos/registry/eval/e7-current",
+  "outputs_sha256": "249e5f24b4a4733cbc361b6da58002004dc23396c74421f5f0991608296aaa3b",
+  "lines": 68848,
+  "summary": {
+   "items": 68848,
+   "completions": 68848,
+   "prompt_tokens": 74803322,
+   "output_tokens": 2649320
+  }
+ },
+ "s1-e7-prev": {
+  "run": "cgm-infer-s1-e7-prev-8010876000",
+  "target": "national/repo/data/xroad/photos/registry/eval/e7-previous",
+  "outputs_sha256": "d0237ca36563f435db37bf24bcff6cda92c96dbc89f0c415c712f48878b96c8c",
+  "lines": 15432,
+  "summary": {
+   "items": 15432,
+   "completions": 15432,
+   "prompt_tokens": 17102669,
+   "output_tokens": 602614
+  }
+ },
+ "s1-route-e7": {
+  "run": "cgm-infer-s1-route-e7-4131921000",
+  "target": "national/repo/data/xroad/photos/kanto/route/eval/e7",
+  "outputs_sha256": "16096fa9429240db2764f6dbcf99eb734621bd3942a02631ba513c4270e1c686",
+  "lines": 1510,
+  "summary": {
+   "items": 1510,
+   "completions": 1510,
+   "prompt_tokens": 1739752,
+   "output_tokens": 58017
+  }
+ },
+ "s1-e7-cur-n8": {
+  "run": "cgm-infer-s1-e7-cur-n8-0209316000",
+  "target": "national/repo/data/xroad/photos/registry/eval/e7-current-n8",
+  "outputs_sha256": "c563f44f7291792ed2e93ebd6b9889165de34283289173a035f6967b1d345314",
+  "lines": 68848,
+  "summary": {
+   "items": 68848,
+   "completions": 550784,
+   "prompt_tokens": 74803322,
+   "output_tokens": 22003761
+  }
+ },
+ "s1-e7-prev-n8": {
+  "run": "cgm-infer-s1-e7-prev-n8-1057685000",
+  "target": "national/repo/data/xroad/photos/registry/eval/e7-previous-n8",
+  "outputs_sha256": "17776f5df3d1e7511f291d4e2de8920f3d32538354a1f350b2fcc71461d8a0e3",
+  "lines": 15432,
+  "summary": {
+   "items": 15432,
+   "completions": 123456,
+   "prompt_tokens": 17102669,
+   "output_tokens": 4987543
+  }
+ },
+ "s1-route-e7-n8": {
+  "run": "cgm-infer-s1-route-e7-n8-7323813000",
+  "target": "national/repo/data/xroad/photos/kanto/route/eval/e7-n8",
+  "outputs_sha256": "0b928441f08561791b354ce0205f03e4fc6a8d2fb9cb6deb3c07073103384004",
+  "lines": 1510,
+  "summary": {
+   "items": 1510,
+   "completions": 12080,
+   "prompt_tokens": 1739752,
+   "output_tokens": 490021
+  }
+ },
+ "s1-e14-cur": {
+  "run": "cgm-infer-s1-e14-cur-6256096000",
+  "target": "national/repo/data/xroad/photos/registry/eval/e14-current",
+  "outputs_sha256": "ca2bd2ef4f277e41c4f3a6e8c4d7f82c57088322afbb8ba2471890718b91fd98",
+  "lines": 68848,
+  "summary": {
+   "items": 68848,
+   "completions": 68848,
+   "prompt_tokens": 74803322,
+   "output_tokens": 2603597
+  }
+ },
+ "s1-e14-prev": {
+  "run": "cgm-infer-s1-e14-prev-9252273000",
+  "target": "national/repo/data/xroad/photos/registry/eval/e14-previous",
+  "outputs_sha256": "4780fe9effd460ae6efad9d6442a619389de7dd0a74e43a8620acab55c8b6b50",
+  "lines": 15432,
+  "summary": {
+   "items": 15432,
+   "completions": 15432,
+   "prompt_tokens": 17102669,
+   "output_tokens": 590398
+  }
+ },
+ "s1-route-e14": {
+  "run": "cgm-infer-s1-route-e14-5322040000",
+  "target": "national/repo/data/xroad/photos/kanto/route/eval/e14",
+  "outputs_sha256": "df89b1365cfd08347e3cdc875c01ddd7a5f30d27e181681972796e5f266491bb",
+  "lines": 1510,
+  "summary": {
+   "items": 1510,
+   "completions": 1510,
+   "prompt_tokens": 1739752,
+   "output_tokens": 57188
+  }
+ },
+ "s1-e14-cur-n8": {
+  "run": "cgm-infer-s1-e14-cur-n8-3225794000",
+  "target": "national/repo/data/xroad/photos/registry/eval/e14-current-n8",
+  "outputs_sha256": "783af6275df0ac80addb7d13de5b3540e4139822b713641c4d190a805b6fa33d",
+  "lines": 68848,
+  "summary": {
+   "items": 68848,
+   "completions": 550784,
+   "prompt_tokens": 74803322,
+   "output_tokens": 21397656
+  }
+ },
+ "s1-e14-prev-n8": {
+  "run": "cgm-infer-s1-e14-prev-n8-2309896000",
+  "target": "national/repo/data/xroad/photos/registry/eval/e14-previous-n8",
+  "outputs_sha256": "119f4fddea9b5a27b6f72be8dc80dbb28ce63f26a51daff1c09c2d6056473141",
+  "lines": 15432,
+  "summary": {
+   "items": 15432,
+   "completions": 123456,
+   "prompt_tokens": 17102669,
+   "output_tokens": 4841754
+  }
+ },
+ "s1-route-e14-n8": {
+  "run": "cgm-infer-s1-route-e14-n8-8321253000",
+  "target": "national/repo/data/xroad/photos/kanto/route/eval/e14-n8",
+  "outputs_sha256": "eedd386122834b7fda35472719c6b7fab873935e3b544c5fb19ace39fc7d2d5e",
+  "lines": 1510,
+  "summary": {
+   "items": 1510,
+   "completions": 12080,
+   "prompt_tokens": 1739752,
+   "output_tokens": 475078
+  }
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "keys": 632756,
+ "expectation": "physical_recal",
+ "outcomes": {
+  "new": {
+   "all_values": {
+    "definition": "all_values",
+    "units": 88,
+    "carry_over_quantiles": [
+     0.116,
+     0.28,
+     0.511,
+     0.668,
+     0.794
+    ],
+    "spearman": {
+     "estimate": -0.4364,
+     "low": -0.589,
+     "high": -0.2375
+    },
+    "spearman_within_office": {
+     "units": 87,
+     "offices": 9,
+     "estimate": -0.2539,
+     "low": -0.4425,
+     "high": 0.0091
+    },
+    "odds_ratio_per_sd": {
+     "estimate": 0.7743,
+     "low": 0.5356,
+     "high": 1.5525,
+     "keys": 429623
+    }
+   },
+   "multi_number": {
+    "definition": "multi_number",
+    "units": 68,
+    "carry_over_quantiles": [
+     0.0,
+     0.299,
+     0.517,
+     0.735,
+     0.856
+    ],
+    "spearman": {
+     "estimate": -0.5375,
+     "low": -0.6806,
+     "high": -0.3386
+    },
+    "spearman_within_office": {
+     "units": 67,
+     "offices": 8,
+     "estimate": -0.1859,
+     "low": -0.4342,
+     "high": 0.0972
+    },
+    "odds_ratio_per_sd": {
+     "estimate": 0.9201,
+     "low": 0.501,
+     "high": 2.0144,
+     "keys": 399757
+    }
+   }
+  },
+  "worse": {
+   "all_values": {
+    "definition": "all_values",
+    "units": 55,
+    "carry_over_quantiles": [
+     0.114,
+     0.279,
+     0.509,
+     0.696,
+     0.792
+    ],
+    "spearman": {
+     "estimate": -0.3913,
+     "low": -0.6032,
+     "high": -0.137
+    },
+    "spearman_within_office": {
+     "units": 52,
+     "offices": 7,
+     "estimate": -0.3129,
+     "low": -0.5594,
+     "high": -0.024
+    },
+    "odds_ratio_per_sd": {
+     "estimate": 0.5977,
+     "low": 0.2818,
+     "high": 1.1703,
+     "keys": 27097
+    }
+   },
+   "multi_number": {
+    "definition": "multi_number",
+    "units": 49,
+    "carry_over_quantiles": [
+     0.0,
+     0.217,
+     0.509,
+     0.73,
+     0.833
+    ],
+    "spearman": {
+     "estimate": -0.4614,
+     "low": -0.6766,
+     "high": -0.208
+    },
+    "spearman_within_office": {
+     "units": 45,
+     "offices": 6,
+     "estimate": -0.2751,
+     "low": -0.5559,
+     "high": 0.0663
+    },
+    "odds_ratio_per_sd": {
+     "estimate": 0.374,
+     "low": 0.2625,
+     "high": 0.6801,
+     "keys": 26065
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+"Source Data, Fig. 3e"
+Panel,Paired causal visual anchoring on 900 FY2025 photographs: mean severity shift when rendering synthetic chalk 'W=0.5mm' minus 'W=0.1mm' at identical coordinates
+Units,severity shift on 0 to 1 scale (one grade step = 0.25); flip share (%)
+n,600 concrete-cracking photographs and 300 steel-corrosion control photographs
+Generating script,docs/paper/paper_national/scripts/fig_chalk.py
+Input files,docs/research/measurements/national_s1_confirm/chalk_counterfactual.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+
+Model variant,Damage type,Photographs (n),Mean shift,95% CI low,95% CI high,All-photograph greedy flip share (%)
+Fine-tuned (27B),Concrete cracking,600,0.18708333333333332,0.1665095750095432,0.20819008096635575,39.0
+Fine-tuned (27B),Steel corrosion (control),300,0.043333333333333335,0.017925344948039476,0.06939295521757498,39.0
+RL-tuned (27B),Concrete cracking,600,0.18958333333333333,0.16875860821565422,0.21118423456339055,40.44444444444444
+RL-tuned (27B),Steel corrosion (control),300,0.06222222222222223,0.03940583136742775,0.08816452280548023,40.44444444444444
+Gemma 4 (31B),Concrete cracking,600,0.16958333333333334,0.15106602110474857,0.18976486963006028,34.88888888888889
+Gemma 4 (31B),Steel corrosion (control),300,0.022777777777777775,0.005079393417808052,0.0423310148029249,34.88888888888889
+Untuned base (27B),Concrete cracking,600,0.10708333333333334,0.09447152069530262,0.11946965814433586,59.66666666666667
+Untuned base (27B),Steel corrosion (control),298,0.0,-0.014756533030352216,0.013986177069199456,59.66666666666667

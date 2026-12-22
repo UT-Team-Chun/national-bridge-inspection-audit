@@ -1,0 +1,26 @@
+# The national S1 (pre-registration docs/research/2026-11-24_national_s1_preregistration.md):
+# E7 and E14 on the registry bridges' FY2024 photographs and their previous ones, built by
+# cgm_ml.datasets.xroad_pairs (pairs/ and export/{current,previous}/rows.jsonl under the root).
+# Answers from gpu48_node (vLLM 0.31.0, FP8 per 128x128 block quantized while loading, Triton kernel, one
+# RTX PRO 5000), greedy and 8 samples at temperature 1, as the Kanto audit's answers (Miyabi BF16):
+# the merged weights models/merged/e7-merged and models/merged/e14-merged-600 on the NAS. Every unit,
+# no halves; 10,000 site-clustered bootstrap replicates, seed 0:
+#   cd ml && PYTHONPATH=src:../alg uv run --group analysis python -m cgm_ml.eval.audit \
+#       --config configs/audit_national.yaml --pairs ../data/xroad/photos/registry/pairs \
+#       --all-units --n-boot 10000 --out ../docs/research/measurements/national_s1/audit
+root: ../../data/xroad/photos/registry
+raters:
+  E7:
+    greedy:
+      - eval/e7-current/outputs.jsonl
+      - eval/e7-previous/outputs.jsonl
+    samples:
+      - eval/e7-current-n8/outputs.jsonl
+      - eval/e7-previous-n8/outputs.jsonl
+  E14:
+    greedy:
+      - eval/e14-current/outputs.jsonl
+      - eval/e14-previous/outputs.jsonl
+    samples:
+      - eval/e14-current-n8/outputs.jsonl
+      - eval/e14-previous-n8/outputs.jsonl

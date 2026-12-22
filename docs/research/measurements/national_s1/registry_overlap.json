@@ -1,0 +1,18 @@
+{
+ "registry_bridges": 1273,
+ "kanto_bridges": 693,
+ "kanto_with_coordinates": 693,
+ "same_facility_id": 0,
+ "within_50_m": 0,
+ "registry_areas": [
+  "中国",
+  "中部",
+  "九州",
+  "北海道",
+  "北陸",
+  "四国",
+  "東北",
+  "沖縄",
+  "近畿"
+ ]
+}

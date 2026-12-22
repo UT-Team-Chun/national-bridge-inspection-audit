@@ -1,0 +1,2390 @@
+{
+ "pairs": "/mnt/nas/civil-graph-model/national/repo/data/xroad/photos/registry/pairs",
+ "n_boot": 10000,
+ "min_cell": 20,
+ "sizes": true,
+ "raters": {
+  "E7": {
+   "bulk_units": 9,
+   "damages_readable": 12960,
+   "group_sizes": {
+    "bulk_worse": 217,
+    "other_worse": 1001,
+    "same": 10393,
+    "better": 1349
+   },
+   "scope_sizes": {
+    "all_types": {
+     "bulk_worse": 217,
+     "other_worse": 1001,
+     "same": 10393,
+     "better": 1349
+    },
+    "corrosion": {
+     "bulk_worse": 137,
+     "other_worse": 447,
+     "same": 4361,
+     "better": 396
+    },
+    "worse_b_to_d_only": {
+     "bulk_worse": 96,
+     "other_worse": 332,
+     "same": 10393,
+     "better": 1349
+    },
+    "without_largest_bulk_office": {
+     "bulk_worse": 111,
+     "other_worse": 918,
+     "same": 7967,
+     "better": 1315
+    },
+    "previous_800px_or_more": {
+     "bulk_worse": 90,
+     "other_worse": 748,
+     "same": 8218,
+     "better": 921
+    }
+   },
+   "bulk_worse_transitions": {
+    "b->d": 96,
+    "a->d": 61,
+    "d->e": 39,
+    "c->d": 8,
+    "b->c": 4,
+    "c->e": 3,
+    "a->e": 3,
+    "b->e": 2,
+    "a->c": 1
+   },
+   "national": {
+    "without_baseline": {
+     "previous": 244,
+     "current": 129
+    },
+    "damages_with_both": {
+     "bulk_worse": 152,
+     "other_worse": 921,
+     "same": 10291,
+     "better": 1309
+    },
+    "all_types": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.08954337767655467,
+       "low": -0.03433632178376721,
+       "high": 0.14669087094938116,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.0055488658680091126,
+       "low": -0.025816190855728255,
+       "high": 0.014536144931708092,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.0016360928718191668,
+       "low": -0.022207044138249064,
+       "high": 0.022542177629924824,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.01517289687135147,
+       "low": -0.009186924617020883,
+       "high": 0.0354289947924625,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.09509224354456378,
+       "low": -0.031051893328635706,
+       "high": 0.15636842591047992,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": 0.08954337767655465,
+       "low": -0.06338899649518338,
+       "high": 0.1260916904477313,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.09509224354456376,
+       "low": -0.04963458711483188,
+       "high": 0.13408428905495617,
+       "no_value_share": 0.0010999999999999899
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.056391828788079745,
+       "low": -0.09123943279083445,
+       "high": 0.03293755825452939,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.002645685133571193,
+       "low": -0.021119021569117827,
+       "high": 0.01463579438980806,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": 0.0005292874829700927,
+       "low": -0.019076737726610726,
+       "high": 0.020334441393469977,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.00012368028087745127,
+       "low": -0.019074175427627703,
+       "high": 0.0172476341564305,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.053746143654508555,
+       "low": -0.09381248640971716,
+       "high": 0.036310166716646664,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": -0.05639182878807975,
+       "low": -0.08842534759775113,
+       "high": 0.06791746729404344,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.05374614365450856,
+       "low": -0.0913617864107482,
+       "high": 0.07507438344728674,
+       "no_value_share": 0.0010999999999999899
+      }
+     }
+    },
+    "corrosion": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.09143976430828255,
+       "low": -0.09741760757628962,
+       "high": 0.1578032780440659,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.04236381100975886,
+       "low": -0.06930309512295994,
+       "high": -0.012551141936315657,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": 0.005978651871361627,
+       "low": -0.04575374937658982,
+       "high": 0.055571570592796056,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.0215410387041943,
+       "low": -0.08770611309990331,
+       "high": 0.018885443011697815,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.1338035753180414,
+       "low": -0.05624502965181087,
+       "high": 0.20621461515445183,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": 0.09143976430828255,
+       "low": -0.10728457592305193,
+       "high": 0.14924996716208797,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.1338035753180414,
+       "low": -0.05756411202764308,
+       "high": 0.19210572981843477,
+       "no_value_share": 0.0010999999999999899
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.06993537189230956,
+       "low": -0.1116535863012585,
+       "high": 0.015511281282311764,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.009689940885650974,
+       "low": -0.042093612306852775,
+       "high": 0.019817579042667174,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": 0.0018380760262308516,
+       "low": -0.046800929222051625,
+       "high": 0.03958069880037856,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.010317592821746345,
+       "low": -0.06248389229976038,
+       "high": 0.02565650916108856,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.06024543100665858,
+       "low": -0.11236703281149442,
+       "high": 0.031147626516002926,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": -0.06993537189230957,
+       "low": -0.11704335820996029,
+       "high": 0.06695362783133378,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.06024543100665859,
+       "low": -0.11669615308294835,
+       "high": 0.0812179653898598,
+       "no_value_share": 0.0010999999999999899
+      }
+     }
+    },
+    "worse_b_to_d_only": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.0587541475619091,
+       "low": -0.13192195528236092,
+       "high": 0.14384492946962923,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.06172520324802261,
+       "low": -0.08428401545906214,
+       "high": -0.03383572057608151,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.0016360928718191668,
+       "low": -0.022207044138249064,
+       "high": 0.022542177629924824,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.01517289687135147,
+       "low": -0.009186924617020883,
+       "high": 0.0354289947924625,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.12047935080993172,
+       "low": -0.07287467853575136,
+       "high": 0.20899120892892967,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": 0.05875414756190911,
+       "low": -0.1329157018580606,
+       "high": 0.08938083630112191,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.12047935080993172,
+       "low": -0.06813300313465624,
+       "high": 0.15689527657160873,
+       "no_value_share": 0.0010999999999999899
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.04090557010382822,
+       "low": -0.0653428198360925,
+       "high": 0.06464536738720207,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.018069554304658564,
+       "low": -0.053044373743742525,
+       "high": 0.013550504449382831,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": 0.0005292874829700927,
+       "low": -0.019076737726610726,
+       "high": 0.020334441393469977,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.00012368028087745127,
+       "low": -0.019074175427627703,
+       "high": 0.0172476341564305,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.022836015799169655,
+       "low": -0.06493954086032024,
+       "high": 0.08478878255504696,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": -0.040905570103828226,
+       "low": -0.06446752561299736,
+       "high": 0.09780619942736084,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.02283601579916966,
+       "low": -0.05534870370753974,
+       "high": 0.11841306527829179,
+       "no_value_share": 0.0010999999999999899
+      }
+     }
+    },
+    "without_largest_bulk_office": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.06750050228651823,
+       "low": -0.07878349873087867,
+       "high": 0.1491691929395151,
+       "no_value_share": 0.00039999999999995595
+      },
+      "other_worse": {
+       "estimate": -0.009044673432987902,
+       "low": -0.030853498019570418,
+       "high": 0.012567686681775587,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.011467005757690746,
+       "low": -0.021493213808707678,
+       "high": -0.0017829557738952828,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.015036928161620338,
+       "low": -0.009967602326757604,
+       "high": 0.035707596780785104,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.07654517571950613,
+       "low": -0.07067483551385474,
+       "high": 0.1613541970996821,
+       "no_value_share": 0.00039999999999995595
+      },
+      "bulk_worse_office": {
+       "estimate": 0.0675005022865182,
+       "low": -0.10771500990982717,
+       "high": 0.0938048060221755,
+       "no_value_share": 0.0031999999999999806
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.0765451757195061,
+       "low": -0.09956789421808465,
+       "high": 0.11430157691557219,
+       "no_value_share": 0.0031999999999999806
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.03374928756787262,
+       "low": -0.07114586149745185,
+       "high": 0.07743423673410867,
+       "no_value_share": 0.00039999999999995595
+      },
+      "other_worse": {
+       "estimate": -0.005402401608035524,
+       "low": -0.025057653536406918,
+       "high": 0.012958871462179427,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.017371009216804307,
+       "low": -0.02686775916602396,
+       "high": -0.007189029302943411,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.00400208633536297,
+       "low": -0.02393381727966008,
+       "high": 0.013818120615188202,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.028346885959837094,
+       "low": -0.07051053046943725,
+       "high": 0.08112719206386045,
+       "no_value_share": 0.00039999999999995595
+      },
+      "bulk_worse_office": {
+       "estimate": -0.03374928756787263,
+       "low": -0.05944915258132922,
+       "high": 0.081480985494865,
+       "no_value_share": 0.0031999999999999806
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.0283468859598371,
+       "low": -0.05585865810225263,
+       "high": 0.09692724017703677,
+       "no_value_share": 0.0031999999999999806
+      }
+     }
+    },
+    "previous_800px_or_more": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.09648568061656293,
+       "low": -0.07204788784197018,
+       "high": 0.19230957469299498,
+       "no_value_share": 0.005700000000000038
+      },
+      "other_worse": {
+       "estimate": -0.0011652315015018221,
+       "low": -0.026332624461047904,
+       "high": 0.02410543251348083,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": 0.0039290363054518855,
+       "low": -0.021608336864399835,
+       "high": 0.032298845777922774,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.0016096325050716578,
+       "low": -0.023959259561631082,
+       "high": 0.025492908905022125,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.09765091211806476,
+       "low": -0.07560353650940846,
+       "high": 0.19096991416365058,
+       "no_value_share": 0.005700000000000038
+      },
+      "bulk_worse_office": {
+       "estimate": 0.09648568061656293,
+       "low": 0.0170210108318877,
+       "high": 0.1148373401187773,
+       "no_value_share": 0.04300000000000004
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.09765091211806474,
+       "low": 0.008058892020865613,
+       "high": 0.1302827674225856,
+       "no_value_share": 0.04300000000000004
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.04150764485953877,
+       "low": -0.06186554786410424,
+       "high": 0.09326669178232007,
+       "no_value_share": 0.005700000000000038
+      },
+      "other_worse": {
+       "estimate": -0.0012610114257937536,
+       "low": -0.024480502549155497,
+       "high": 0.019352521238010994,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": 0.00825208206080879,
+       "low": -0.014767885957651427,
+       "high": 0.02989862401346675,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.013319401138422879,
+       "low": -0.03440880052743138,
+       "high": 0.008830948449807483,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.040246633433745016,
+       "low": -0.07066999377720729,
+       "high": 0.09039966900263796,
+       "no_value_share": 0.005700000000000038
+      },
+      "bulk_worse_office": {
+       "estimate": -0.04150764485953877,
+       "low": -0.05593158881256375,
+       "high": 0.11670315938285884,
+       "no_value_share": 0.04300000000000004
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.040246633433745016,
+       "low": -0.06400152409769619,
+       "high": 0.1255095998796048,
+       "no_value_share": 0.04300000000000004
+      }
+     }
+    }
+   },
+   "area": {
+    "without_baseline": {
+     "previous": 244,
+     "current": 129
+    },
+    "damages_with_both": {
+     "bulk_worse": 152,
+     "other_worse": 921,
+     "same": 10291,
+     "better": 1309
+    },
+    "all_types": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.12687445303067119,
+       "low": 0.008778397513191247,
+       "high": 0.1906468164143846,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": 0.017945209729273517,
+       "low": 0.0012726420636973565,
+       "high": 0.03513255621697938,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.0031541802640024665,
+       "low": -0.022433524604833378,
+       "high": 0.018654973917787726,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.0017403929303735177,
+       "low": -0.021613495280067754,
+       "high": 0.021193572544157494,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.10892924330139767,
+       "low": -0.009668490627636304,
+       "high": 0.17453689201860959,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": 0.1268744530306712,
+       "low": -0.009924471074386418,
+       "high": 0.15019066508405218,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.1089292433013977,
+       "low": -0.026840596862890927,
+       "high": 0.13778146723736978,
+       "no_value_share": 0.0010999999999999899
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.06112451056853792,
+       "low": -0.11591659252893775,
+       "high": 0.052537830067516694,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.004058839774340862,
+       "low": -0.0188263835624228,
+       "high": 0.010584341761309558,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.0008845505728517628,
+       "low": -0.018537288336188815,
+       "high": 0.01597153058738856,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.0024068794286062336,
+       "low": -0.01358315727229645,
+       "high": 0.020012587030426587,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.057065670794197054,
+       "low": -0.11441014883998131,
+       "high": 0.05728899864712895,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": -0.06112451056853792,
+       "low": -0.12074179347593418,
+       "high": 0.10314036776822857,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.057065670794197054,
+       "low": -0.11953758662049344,
+       "high": 0.10690912331647907,
+       "no_value_share": 0.0010999999999999899
+      }
+     }
+    },
+    "corrosion": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.13127602316387155,
+       "low": -0.043667322260456935,
+       "high": 0.19452495595726332,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": 0.002822167044051393,
+       "low": -0.019120074205142553,
+       "high": 0.02366925197909341,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.0012869115735296053,
+       "low": -0.048651606726040526,
+       "high": 0.04364639275352573,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.00043539584001112353,
+       "low": -0.06343388498609802,
+       "high": 0.035490634238947404,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.12845385611982016,
+       "low": -0.046305346385534386,
+       "high": 0.19505791175574066,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": 0.13127602316387163,
+       "low": -0.06065522460029885,
+       "high": 0.15697245780467137,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.12845385611982024,
+       "low": -0.05667106209358182,
+       "high": 0.15928549971594225,
+       "no_value_share": 0.0010999999999999899
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.07623317883943527,
+       "low": -0.1460713065140891,
+       "high": 0.03976489427666436,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.008941028417546541,
+       "low": -0.032134652686766456,
+       "high": 0.013525495367202274,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.00030768389194618483,
+       "low": -0.03913007291457935,
+       "high": 0.029369322172935967,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.00687181740238083,
+       "low": -0.03876472670571766,
+       "high": 0.019801929277644036,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.06729215042188873,
+       "low": -0.1420173172211058,
+       "high": 0.050054607424428854,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": -0.07623317883943527,
+       "low": -0.16100741022268766,
+       "high": 0.11585564845649167,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.06729215042188873,
+       "low": -0.15334848759688458,
+       "high": 0.11415420328772043,
+       "no_value_share": 0.0010999999999999899
+      }
+     }
+    },
+    "worse_b_to_d_only": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.1170441176434216,
+       "low": -0.07733731474361483,
+       "high": 0.20234026550871484,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.005938202076009733,
+       "low": -0.027150818343440464,
+       "high": 0.01583315117365577,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.0031541802640024665,
+       "low": -0.022433524604833378,
+       "high": 0.018654973917787726,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.0017403929303735177,
+       "low": -0.021613495280067754,
+       "high": 0.021193572544157494,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.12298231971943133,
+       "low": -0.07248513787982569,
+       "high": 0.2109037560113267,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": 0.1170441176434217,
+       "low": -0.07739997724543501,
+       "high": 0.15114957454082167,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.12298231971943142,
+       "low": -0.07029819437430163,
+       "high": 0.15783078525139008,
+       "no_value_share": 0.0010999999999999899
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.031792123597273056,
+       "low": -0.05904641802518119,
+       "high": 0.08105861413270496,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.009062651033100704,
+       "low": -0.03327838968618802,
+       "high": 0.014077880818231792,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.0008845505728517628,
+       "low": -0.018537288336188815,
+       "high": 0.01597153058738856,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.0024068794286062336,
+       "low": -0.01358315727229645,
+       "high": 0.020012587030426587,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.022729472564172352,
+       "low": -0.06023495417640853,
+       "high": 0.09058308263889088,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": -0.03179212359727306,
+       "low": -0.0580755336656393,
+       "high": 0.10486866013073878,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.022729472564172362,
+       "low": -0.05394284909612996,
+       "high": 0.11238698141942188,
+       "no_value_share": 0.0010999999999999899
+      }
+     }
+    },
+    "without_largest_bulk_office": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.12364860351671966,
+       "low": -0.033480676190192085,
+       "high": 0.20573425902133963,
+       "no_value_share": 0.00039999999999995595
+      },
+      "other_worse": {
+       "estimate": 0.016832745356545237,
+       "low": -0.0005691137011398045,
+       "high": 0.03495093868655305,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.009617310496667985,
+       "low": -0.01902182052258849,
+       "high": -0.00023308095800214965,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.0010910114689217214,
+       "low": -0.02288460057289806,
+       "high": 0.02097075594780223,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.10681585816017443,
+       "low": -0.0501951240271796,
+       "high": 0.19175590274698304,
+       "no_value_share": 0.00039999999999995595
+      },
+      "bulk_worse_office": {
+       "estimate": 0.12364860351671973,
+       "low": -0.05919409280283375,
+       "high": 0.15251680135040283,
+       "no_value_share": 0.0031999999999999806
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.1068158581601745,
+       "low": -0.0741070698060013,
+       "high": 0.142171691814832,
+       "no_value_share": 0.0031999999999999806
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.02230178165935044,
+       "low": -0.06306473288254957,
+       "high": 0.09883996375813808,
+       "no_value_share": 0.00039999999999995595
+      },
+      "other_worse": {
+       "estimate": -0.0052569099574304,
+       "low": -0.02108675257452784,
+       "high": 0.010339385428253575,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.013592936681944024,
+       "low": -0.024330038945336883,
+       "high": -0.002366212575237701,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.001440433374774795,
+       "low": -0.01770553550107138,
+       "high": 0.016017143612121042,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.01704487170192004,
+       "low": -0.06117035405747321,
+       "high": 0.10520124960441042,
+       "no_value_share": 0.00039999999999995595
+      },
+      "bulk_worse_office": {
+       "estimate": -0.02230178165935045,
+       "low": -0.052811374564773673,
+       "high": 0.11586617405582919,
+       "no_value_share": 0.0031999999999999806
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.01704487170192005,
+       "low": -0.04744278488264437,
+       "high": 0.1246183036487245,
+       "no_value_share": 0.0031999999999999806
+      }
+     }
+    },
+    "previous_800px_or_more": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.15620116478587304,
+       "low": -0.03494135398626976,
+       "high": 0.25046614150471813,
+       "no_value_share": 0.005700000000000038
+      },
+      "other_worse": {
+       "estimate": 0.02336694278874198,
+       "low": 0.0030017304848415703,
+       "high": 0.044091511987496355,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": 0.0001657763319420645,
+       "low": -0.023853032278872706,
+       "high": 0.025981267900918478,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.007918053085900743,
+       "low": -0.0303809722526167,
+       "high": 0.013070329375720582,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.13283422199713105,
+       "low": -0.05397542352332433,
+       "high": 0.2268408548126052,
+       "no_value_share": 0.005700000000000038
+      },
+      "bulk_worse_office": {
+       "estimate": 0.15620116478587312,
+       "low": 0.08877131099353319,
+       "high": 0.16251062922685847,
+       "no_value_share": 0.04300000000000004
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.13283422199713113,
+       "low": 0.053579647348138554,
+       "high": 0.1552514977838409,
+       "no_value_share": 0.04300000000000004
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.03613368172506122,
+       "low": -0.056312455269930776,
+       "high": 0.08563848686733525,
+       "no_value_share": 0.005700000000000038
+      },
+      "other_worse": {
+       "estimate": -0.0023485523830807393,
+       "low": -0.019074016227228326,
+       "high": 0.014315929634904417,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": 0.003821781579992174,
+       "low": -0.016535821006669164,
+       "high": 0.022407279978325523,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.0038674976976636093,
+       "low": -0.02462034375532203,
+       "high": 0.0178159030799823,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.03378512934198048,
+       "low": -0.060953642513439224,
+       "high": 0.0865064308112379,
+       "no_value_share": 0.005700000000000038
+      },
+      "bulk_worse_office": {
+       "estimate": -0.0361336817250612,
+       "low": -0.04957587933498344,
+       "high": 0.12279551928471684,
+       "no_value_share": 0.04300000000000004
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.03378512934198046,
+       "low": -0.0544099136138969,
+       "high": 0.13117026446408672,
+       "no_value_share": 0.04300000000000004
+      }
+     }
+    }
+   },
+   "transitions": {
+    "bulk_worse": {
+     "b->d": {
+      "damages": 96,
+      "with_both": 96,
+      "previous": 0.05875414756190909,
+      "current": -0.04090557010382821
+     },
+     "a->d": {
+      "damages": 61,
+      "with_both": 0,
+      "previous": NaN,
+      "current": NaN
+     },
+     "d->e": {
+      "damages": 39,
+      "with_both": 39,
+      "previous": 0.18688052607305905,
+      "current": -0.12603952450468808
+     },
+     "c->d": {
+      "damages": 8,
+      "with_both": 8,
+      "previous": 0.15594008621416652,
+      "current": 0.13943234546789482
+     },
+     "b->c": {
+      "damages": 4,
+      "with_both": 4,
+      "previous": -0.0045354437249157525,
+      "current": 0.002789849270129638
+     },
+     "c->e": {
+      "damages": 3,
+      "with_both": 3,
+      "previous": -0.139071557525234,
+      "current": -0.1698669297809902
+     },
+     "a->e": {
+      "damages": 3,
+      "with_both": 0,
+      "previous": NaN,
+      "current": NaN
+     },
+     "b->e": {
+      "damages": 2,
+      "with_both": 2,
+      "previous": -0.06515475909711785,
+      "current": -0.17304958080924268
+     },
+     "a->c": {
+      "damages": 1,
+      "with_both": 0,
+      "previous": NaN,
+      "current": NaN
+     }
+    },
+    "other_worse": {
+     "b->d": {
+      "damages": 332,
+      "with_both": 332,
+      "previous": -0.061725203248022616,
+      "current": -0.01806955430465856
+     },
+     "d->e": {
+      "damages": 182,
+      "with_both": 178,
+      "previous": 0.0694872325380179,
+      "current": 0.031327815278661277
+     },
+     "c->d": {
+      "damages": 157,
+      "with_both": 152,
+      "previous": 0.02492418061017313,
+      "current": 0.003891625644230451
+     },
+     "c->e": {
+      "damages": 145,
+      "with_both": 138,
+      "previous": 0.02414358306599349,
+      "current": -0.02576448408922465
+     },
+     "b->c": {
+      "damages": 96,
+      "with_both": 96,
+      "previous": -0.03262659855744946,
+      "current": 0.0095493725109478
+     },
+     "a->e": {
+      "damages": 44,
+      "with_both": 18,
+      "previous": -0.057870370370370385,
+      "current": 0.022850587733123165
+     },
+     "a->d": {
+      "damages": 17,
+      "with_both": 0,
+      "previous": NaN,
+      "current": NaN
+     },
+     "a->c": {
+      "damages": 15,
+      "with_both": 0,
+      "previous": NaN,
+      "current": NaN
+     },
+     "b->e": {
+      "damages": 8,
+      "with_both": 7,
+      "previous": 0.009580690638331899,
+      "current": -0.05400196176162364
+     },
+     "a->b": {
+      "damages": 5,
+      "with_both": 0,
+      "previous": NaN,
+      "current": NaN
+     }
+    }
+   },
+   "bulk_worse_office_means": [
+    {
+     "damages": 80,
+     "unit_fallback": false,
+     "previous": 0.0943577654070532,
+     "current": -0.06389425849457733
+    },
+    {
+     "damages": 45,
+     "unit_fallback": false,
+     "previous": 0.14195643693730797,
+     "current": -0.11023076013390563
+    },
+    {
+     "damages": 11,
+     "unit_fallback": false,
+     "previous": 0.0629277968366278,
+     "current": 0.037534976434993476
+    },
+    {
+     "damages": 7,
+     "unit_fallback": false,
+     "previous": -0.19709933725320836,
+     "current": 0.020402893748162756
+    },
+    {
+     "damages": 6,
+     "unit_fallback": false,
+     "previous": 0.0170210108318877,
+     "current": 0.11670315938285884
+    },
+    {
+     "damages": 3,
+     "unit_fallback": false,
+     "previous": 0.08643201422380568,
+     "current": 0.081480985494865
+    }
+   ],
+   "rules": {
+    "4+ pairs, 75%+ worse": {
+     "bulk_units": 20,
+     "bulk_worse": 263,
+     "previous": {
+      "estimate": 0.057157682690841816,
+      "low": -0.09045317748090864,
+      "high": 0.10090716646534151,
+      "no_value_share": 0.0
+     },
+     "current": {
+      "estimate": -0.036055251928428,
+      "low": -0.08607756251091123,
+      "high": 0.061740724264703804,
+      "no_value_share": 0.0
+     }
+    },
+    "6+ pairs, 90%+ worse": {
+     "bulk_units": 5,
+     "bulk_worse": 96,
+     "previous": {
+      "estimate": 0.07393776587023156,
+      "low": -0.20013410062566883,
+      "high": 0.13584533764317808,
+      "no_value_share": 0.032299999999999995
+     },
+     "current": {
+      "estimate": -0.03934257450744642,
+      "low": -0.06626878700538474,
+      "high": 0.1648544804302952,
+      "no_value_share": 0.032299999999999995
+     }
+    }
+   },
+   "without_both_excesses": {
+    "bulk_worse": {
+     "damages": 65,
+     "previous_visible_severity": 0.6556980056980056,
+     "current_visible_severity": 0.5467236467236467
+    },
+    "other_worse": {
+     "damages": 80,
+     "previous_visible_severity": 0.5355902777777778,
+     "current_visible_severity": 0.515327380952381
+    }
+   },
+   "reading_counts": {
+    "units": 9,
+    "known_offices": 6,
+    "known_offices_with_5_damages": 5,
+    "damages": 152
+   },
+   "position": {
+    "previous": "undecided",
+    "current": "undecided"
+   }
+  },
+  "E14": {
+   "bulk_units": 9,
+   "damages_readable": 12960,
+   "group_sizes": {
+    "bulk_worse": 217,
+    "other_worse": 1001,
+    "same": 10393,
+    "better": 1349
+   },
+   "scope_sizes": {
+    "all_types": {
+     "bulk_worse": 217,
+     "other_worse": 1001,
+     "same": 10393,
+     "better": 1349
+    },
+    "corrosion": {
+     "bulk_worse": 137,
+     "other_worse": 447,
+     "same": 4361,
+     "better": 396
+    },
+    "worse_b_to_d_only": {
+     "bulk_worse": 96,
+     "other_worse": 332,
+     "same": 10393,
+     "better": 1349
+    },
+    "without_largest_bulk_office": {
+     "bulk_worse": 111,
+     "other_worse": 918,
+     "same": 7967,
+     "better": 1315
+    },
+    "previous_800px_or_more": {
+     "bulk_worse": 90,
+     "other_worse": 748,
+     "same": 8218,
+     "better": 921
+    }
+   },
+   "bulk_worse_transitions": {
+    "b->d": 96,
+    "a->d": 61,
+    "d->e": 39,
+    "c->d": 8,
+    "b->c": 4,
+    "c->e": 3,
+    "a->e": 3,
+    "b->e": 2,
+    "a->c": 1
+   },
+   "national": {
+    "without_baseline": {
+     "previous": 244,
+     "current": 129
+    },
+    "damages_with_both": {
+     "bulk_worse": 152,
+     "other_worse": 921,
+     "same": 10291,
+     "better": 1309
+    },
+    "all_types": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.10858608833210534,
+       "low": -0.004719368223910554,
+       "high": 0.1709224409435049,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": 0.014087693190660099,
+       "low": -0.0035094735455712747,
+       "high": 0.03137725002907416,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.0038459835681555463,
+       "low": -0.020913276857463147,
+       "high": 0.01174417065672062,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.01928699633634065,
+       "low": -0.007761485435783716,
+       "high": 0.04192992503228027,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.09449839514144524,
+       "low": -0.019072308483195168,
+       "high": 0.16009729663813044,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": 0.10858608833210534,
+       "low": -0.025053759233119106,
+       "high": 0.13924679914574423,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.09449839514144524,
+       "low": -0.029801758764458473,
+       "high": 0.12842502983320953,
+       "no_value_share": 0.0010999999999999899
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.05713245883673457,
+       "low": -0.09782728419132464,
+       "high": 0.027203041854399156,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.003473188861540566,
+       "low": -0.02444258493371893,
+       "high": 0.015958297082455004,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": 0.0003337049602318965,
+       "low": -0.015030840371038573,
+       "high": 0.014648567279543981,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.002153683405659646,
+       "low": -0.016325440504839604,
+       "high": 0.018684631905360936,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.053659269975194004,
+       "low": -0.09984950985205629,
+       "high": 0.03180678260348607,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": -0.05713245883673455,
+       "low": -0.09109227910122557,
+       "high": 0.09301171765682088,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.05365926997519398,
+       "low": -0.08746985270648037,
+       "high": 0.1002399316125266,
+       "no_value_share": 0.0010999999999999899
+      }
+     }
+    },
+    "corrosion": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.11025409467831589,
+       "low": -0.055762493133861855,
+       "high": 0.1786064717291571,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": 0.005219810125892189,
+       "low": -0.02206894233015369,
+       "high": 0.03657234098914836,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.0010071222351329258,
+       "low": -0.0430351029895323,
+       "high": 0.03177000596996551,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.0027722467690158713,
+       "low": -0.06671137259076824,
+       "high": 0.04529772770753384,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.1050342845524237,
+       "low": -0.06294993088791125,
+       "high": 0.17936889944347875,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": 0.1102540946783159,
+       "low": -0.06513829093040764,
+       "high": 0.15950262092013717,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.10503428455242372,
+       "low": -0.0610758122771842,
+       "high": 0.15725102316485118,
+       "no_value_share": 0.0010999999999999899
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.06894303408436568,
+       "low": -0.10762257258684067,
+       "high": 0.004229363994809488,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.020639072843377584,
+       "low": -0.05751273857627892,
+       "high": 0.014851913114385749,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": 0.0022465883782859437,
+       "low": -0.03384034185675043,
+       "high": 0.02776334010894845,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.0014924051842424106,
+       "low": -0.04614118802746934,
+       "high": 0.029538511504363995,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.0483039612409881,
+       "low": -0.10192338019739837,
+       "high": 0.03105666556878279,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": -0.06894303408436565,
+       "low": -0.09825674044211913,
+       "high": 0.08799952476553032,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.04830396124098806,
+       "low": -0.0915056848597481,
+       "high": 0.11642414835891914,
+       "no_value_share": 0.0010999999999999899
+      }
+     }
+    },
+    "worse_b_to_d_only": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.08701752925971627,
+       "low": -0.0961695032486356,
+       "high": 0.18244072494037308,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.011241657809952114,
+       "low": -0.03863237128503245,
+       "high": 0.02305840730412784,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.0038459835681555463,
+       "low": -0.020913276857463147,
+       "high": 0.01174417065672062,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.01928699633634065,
+       "low": -0.007761485435783716,
+       "high": 0.04192992503228027,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.09825918706966838,
+       "low": -0.08552516716831873,
+       "high": 0.1965712087514226,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": 0.08701752925971629,
+       "low": -0.07803805918714599,
+       "high": 0.10907904092813346,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.09825918706966841,
+       "low": -0.06706074360956785,
+       "high": 0.13495437826947682,
+       "no_value_share": 0.0010999999999999899
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.06962965919959871,
+       "low": -0.11155894437937812,
+       "high": 0.06547071032748115,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.03392553255696462,
+       "low": -0.07235724369115598,
+       "high": 0.001486820264455174,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": 0.0003337049602318965,
+       "low": -0.015030840371038573,
+       "high": 0.014648567279543981,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.002153683405659646,
+       "low": -0.016325440504839604,
+       "high": 0.018684631905360936,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.03570412664263409,
+       "low": -0.09134585331720346,
+       "high": 0.10272754157600501,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": -0.06962965919959871,
+       "low": -0.10122399643341481,
+       "high": 0.12669837572045653,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.03570412664263409,
+       "low": -0.07749712727648231,
+       "high": 0.16259441603318942,
+       "no_value_share": 0.0010999999999999899
+      }
+     }
+    },
+    "without_largest_bulk_office": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.09409372299133577,
+       "low": -0.04931474411083189,
+       "high": 0.18436794092668568,
+       "no_value_share": 0.00039999999999995595
+      },
+      "other_worse": {
+       "estimate": 0.010871578796845428,
+       "low": -0.008329200555153406,
+       "high": 0.029277414080836225,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.005131279195963422,
+       "low": -0.017864628054213114,
+       "high": 0.006444404121362119,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.018860926711868578,
+       "low": -0.009283129748549673,
+       "high": 0.04197404762110872,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.08322214419449034,
+       "low": -0.06191231264174932,
+       "high": 0.17638066514572448,
+       "no_value_share": 0.00039999999999995595
+      },
+      "bulk_worse_office": {
+       "estimate": 0.0940937229913358,
+       "low": -0.07996446798444574,
+       "high": 0.129206613211935,
+       "no_value_share": 0.0031999999999999806
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.08322214419449037,
+       "low": -0.08909030130450092,
+       "high": 0.12371859914033356,
+       "no_value_share": 0.0031999999999999806
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.058887078983359584,
+       "low": -0.10822174017496582,
+       "high": 0.07968784775214888,
+       "no_value_share": 0.00039999999999995595
+      },
+      "other_worse": {
+       "estimate": -0.007955599667778972,
+       "low": -0.030321948387570304,
+       "high": 0.01306524256367652,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.012411297207804317,
+       "low": -0.022168502606215026,
+       "high": -0.0023451297253205203,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.0007402347509206658,
+       "low": -0.019866362352902216,
+       "high": 0.016145060556371778,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.05093147931558061,
+       "low": -0.10513984385055865,
+       "high": 0.08682043666292477,
+       "no_value_share": 0.00039999999999995595
+      },
+      "bulk_worse_office": {
+       "estimate": -0.05888707898335956,
+       "low": -0.09551479386602646,
+       "high": 0.12531869783654287,
+       "no_value_share": 0.0031999999999999806
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.050931479315580584,
+       "low": -0.09036814422262296,
+       "high": 0.13485800199978112,
+       "no_value_share": 0.0031999999999999806
+      }
+     }
+    },
+    "previous_800px_or_more": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.11969413947813363,
+       "low": -0.05223574840742462,
+       "high": 0.22520226554890727,
+       "no_value_share": 0.005700000000000038
+      },
+      "other_worse": {
+       "estimate": 0.019024322679264037,
+       "low": -0.0028130303882342848,
+       "high": 0.040557467112814306,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.0002970321645472122,
+       "low": -0.020887825360429726,
+       "high": 0.01784013281879954,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.0044500417005886635,
+       "low": -0.02194381366101336,
+       "high": 0.028433820356307763,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.1006698167988696,
+       "low": -0.07540578568628882,
+       "high": 0.20400078169692304,
+       "no_value_share": 0.005700000000000038
+      },
+      "bulk_worse_office": {
+       "estimate": 0.11969413947813365,
+       "low": 0.07695578309988513,
+       "high": 0.2093440399386317,
+       "no_value_share": 0.04300000000000004
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.1006698167988696,
+       "low": 0.05045586274598486,
+       "high": 0.1950941524180013,
+       "no_value_share": 0.04300000000000004
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.07366248240086125,
+       "low": -0.13219799890663994,
+       "high": 0.13796284495655817,
+       "no_value_share": 0.005700000000000038
+      },
+      "other_worse": {
+       "estimate": -0.002902650774927259,
+       "low": -0.02948228879340281,
+       "high": 0.020735662193881975,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": 0.007776310516185857,
+       "low": -0.009304009021823195,
+       "high": 0.022679770071661127,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.010769398188339848,
+       "low": -0.030725401398323717,
+       "high": 0.01007352336156942,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.070759831625934,
+       "low": -0.12949677924920472,
+       "high": 0.13802350425285068,
+       "no_value_share": 0.005700000000000038
+      },
+      "bulk_worse_office": {
+       "estimate": -0.07366248240086125,
+       "low": -0.0965441664117622,
+       "high": 0.1838472119520176,
+       "no_value_share": 0.04300000000000004
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.070759831625934,
+       "low": -0.10433585445271625,
+       "high": 0.1946209148727204,
+       "no_value_share": 0.04300000000000004
+      }
+     }
+    }
+   },
+   "area": {
+    "without_baseline": {
+     "previous": 244,
+     "current": 129
+    },
+    "damages_with_both": {
+     "bulk_worse": 152,
+     "other_worse": 921,
+     "same": 10291,
+     "better": 1309
+    },
+    "all_types": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.11989320773089701,
+       "low": 0.006802454104666966,
+       "high": 0.1859595721103216,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": 0.023548249082759293,
+       "low": 0.006886574006285012,
+       "high": 0.0398169121120828,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.003268382499846972,
+       "low": -0.020062993370559126,
+       "high": 0.012132474126373145,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.0003377631762295791,
+       "low": -0.0255101907588159,
+       "high": 0.022088032639630256,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.09634495864813772,
+       "low": -0.017508209558243584,
+       "high": 0.16463340592329023,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": 0.11989320773089701,
+       "low": -0.018425191464487095,
+       "high": 0.1404863316297761,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.09634495864813772,
+       "low": -0.034734026014492755,
+       "high": 0.12656596915592933,
+       "no_value_share": 0.0010999999999999899
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.06891799934682255,
+       "low": -0.1059590776551804,
+       "high": 0.037437425924728804,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.003005264084528415,
+       "low": -0.01908073934771217,
+       "high": 0.012891021811113679,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.0009302707532256474,
+       "low": -0.014608577335891255,
+       "high": 0.011419590280082692,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.002644847458059179,
+       "low": -0.012682564441968944,
+       "high": 0.01879722548365331,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.06591273526229413,
+       "low": -0.10718447551181136,
+       "high": 0.03900760627368043,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": -0.06891799934682255,
+       "low": -0.09956297957518415,
+       "high": 0.11363623242900357,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.06591273526229413,
+       "low": -0.09921345173995051,
+       "high": 0.12061225679936373,
+       "no_value_share": 0.0010999999999999899
+      }
+     }
+    },
+    "corrosion": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.12031255630508784,
+       "low": -0.04387198597080692,
+       "high": 0.1894416685371684,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": 0.01965694441110107,
+       "low": -0.00445930732603051,
+       "high": 0.045430924337626064,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.00324414370531232,
+       "low": -0.04446669065593167,
+       "high": 0.028842344146452654,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.006131070675974821,
+       "low": -0.059755617841708686,
+       "high": 0.04552243396866043,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.10065561189398678,
+       "low": -0.06300258965269735,
+       "high": 0.17389906190045046,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": 0.12031255630508784,
+       "low": -0.06055074217174678,
+       "high": 0.15326466953175108,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.10065561189398678,
+       "low": -0.07542156915639246,
+       "high": 0.13988834186975846,
+       "no_value_share": 0.0010999999999999899
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.08317197562336141,
+       "low": -0.12323361163281113,
+       "high": 0.01702213917990213,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.016265381631870468,
+       "low": -0.040452536628585535,
+       "high": 0.008755056278374257,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.000535278350068915,
+       "low": -0.027967897789206157,
+       "high": 0.019321701160413273,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.0014256668342039831,
+       "low": -0.02700003149152619,
+       "high": 0.0230487864692592,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.06690659399149095,
+       "low": -0.11373819566068867,
+       "high": 0.03266184283986423,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": -0.0831719756233614,
+       "low": -0.11180967273889411,
+       "high": 0.11448053988257,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.06690659399149093,
+       "low": -0.10315736590705694,
+       "high": 0.13067936458162818,
+       "no_value_share": 0.0010999999999999899
+      }
+     }
+    },
+    "worse_b_to_d_only": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.1038026138390853,
+       "low": -0.08649894790025063,
+       "high": 0.20020057339943576,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": 0.00810572496020491,
+       "low": -0.01685280677753581,
+       "high": 0.03595330891827766,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.003268382499846972,
+       "low": -0.020062993370559126,
+       "high": 0.012132474126373145,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.0003377631762295791,
+       "low": -0.0255101907588159,
+       "high": 0.022088032639630256,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.09569688887888039,
+       "low": -0.09651006807138217,
+       "high": 0.19512513132198037,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": 0.1038026138390853,
+       "low": -0.0844129987514167,
+       "high": 0.12882616684680093,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.09569688887888039,
+       "low": -0.08707966625914022,
+       "high": 0.13035818320915155,
+       "no_value_share": 0.0010999999999999899
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.06883746292447186,
+       "low": -0.11232710600949558,
+       "high": 0.0800697708203114,
+       "no_value_share": 0.00019999999999997797
+      },
+      "other_worse": {
+       "estimate": -0.019275205977346003,
+       "low": -0.043710097732855384,
+       "high": 0.004694808444511779,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.0009302707532256474,
+       "low": -0.014608577335891255,
+       "high": 0.011419590280082692,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": 0.002644847458059179,
+       "low": -0.012682564441968944,
+       "high": 0.01879722548365331,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.04956225694712586,
+       "low": -0.09961001718552924,
+       "high": 0.09735726780584668,
+       "no_value_share": 0.00019999999999997797
+      },
+      "bulk_worse_office": {
+       "estimate": -0.06883746292447183,
+       "low": -0.10416439148411817,
+       "high": 0.1203780162491375,
+       "no_value_share": 0.0010999999999999899
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.049562256947125835,
+       "low": -0.08971577139421484,
+       "high": 0.13679385885480838,
+       "no_value_share": 0.0010999999999999899
+      }
+     }
+    },
+    "without_largest_bulk_office": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.11104415507728971,
+       "low": -0.04363546941026244,
+       "high": 0.20235765716549448,
+       "no_value_share": 0.00039999999999995595
+      },
+      "other_worse": {
+       "estimate": 0.02057880393364718,
+       "low": 0.0027599973745243036,
+       "high": 0.037849164789284594,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.005651366532049564,
+       "low": -0.017557219399963443,
+       "high": 0.005453214064917947,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.0007714737308206013,
+       "low": -0.026979421093052132,
+       "high": 0.021294036094500642,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.09046535114364253,
+       "low": -0.062474020139878704,
+       "high": 0.18429561589399393,
+       "no_value_share": 0.00039999999999995595
+      },
+      "bulk_worse_office": {
+       "estimate": 0.11104415507728972,
+       "low": -0.08260882658688967,
+       "high": 0.13909603271291637,
+       "no_value_share": 0.0031999999999999806
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.09046535114364254,
+       "low": -0.09955080944839717,
+       "high": 0.1297308572763474,
+       "no_value_share": 0.0031999999999999806
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.054390593025457526,
+       "low": -0.10710546692400322,
+       "high": 0.10100408198286355,
+       "no_value_share": 0.00039999999999995595
+      },
+      "other_worse": {
+       "estimate": -0.005548858056015495,
+       "low": -0.02283592902599425,
+       "high": 0.011543563932944761,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.010208305988625424,
+       "low": -0.019778097265281184,
+       "high": -0.00010854759457610465,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.00027062407593242,
+       "low": -0.015981977355883213,
+       "high": 0.015904872587576127,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.04884173496944203,
+       "low": -0.10458706271442507,
+       "high": 0.10706024118207638,
+       "no_value_share": 0.00039999999999995595
+      },
+      "bulk_worse_office": {
+       "estimate": -0.0543905930254575,
+       "low": -0.09902712377283224,
+       "high": 0.13941896362493741,
+       "no_value_share": 0.0031999999999999806
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.048841734969442004,
+       "low": -0.09271437396909504,
+       "high": 0.14921798619264678,
+       "no_value_share": 0.0031999999999999806
+      }
+     }
+    },
+    "previous_800px_or_more": {
+     "previous": {
+      "bulk_worse": {
+       "estimate": 0.13960629157789753,
+       "low": -0.03687347352324304,
+       "high": 0.24526895211245503,
+       "no_value_share": 0.005700000000000038
+      },
+      "other_worse": {
+       "estimate": 0.030068200003118814,
+       "low": 0.009944191004993585,
+       "high": 0.04989270409752266,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": -0.0002488465733303125,
+       "low": -0.02035792174994721,
+       "high": 0.017723728887397632,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.010017547644425992,
+       "low": -0.03342747631589238,
+       "high": 0.011804330262955345,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": 0.10953809157477871,
+       "low": -0.0708243322777025,
+       "high": 0.2121266068458371,
+       "no_value_share": 0.005700000000000038
+      },
+      "bulk_worse_office": {
+       "estimate": 0.13960629157789753,
+       "low": 0.0992798353909465,
+       "high": 0.2235305271540078,
+       "no_value_share": 0.04300000000000004
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": 0.10953809157477871,
+       "low": 0.06222193903273348,
+       "high": 0.19936858501754645,
+       "no_value_share": 0.04300000000000004
+      }
+     },
+     "current": {
+      "bulk_worse": {
+       "estimate": -0.07770011007191738,
+       "low": -0.13490016926376133,
+       "high": 0.12735631478911574,
+       "no_value_share": 0.005700000000000038
+      },
+      "other_worse": {
+       "estimate": -0.0013403559839824763,
+       "low": -0.019301436684612133,
+       "high": 0.016482281299420327,
+       "no_value_share": 0.0
+      },
+      "same": {
+       "estimate": 0.00430889918472554,
+       "low": -0.010776162370851317,
+       "high": 0.017496760654153308,
+       "no_value_share": 0.0
+      },
+      "better": {
+       "estimate": -0.0038261504289970683,
+       "low": -0.02353168743822443,
+       "high": 0.016354376783060263,
+       "no_value_share": 0.0
+      },
+      "bulk_minus_other_worse": {
+       "estimate": -0.0763597540879349,
+       "low": -0.13370151000677055,
+       "high": 0.1271986278014806,
+       "no_value_share": 0.005700000000000038
+      },
+      "bulk_worse_office": {
+       "estimate": -0.07770011007191736,
+       "low": -0.10029959333545926,
+       "high": 0.18851046262311696,
+       "no_value_share": 0.04300000000000004
+      },
+      "bulk_minus_other_worse_office": {
+       "estimate": -0.07635975408793488,
+       "low": -0.10654754787716939,
+       "high": 0.1964490574590453,
+       "no_value_share": 0.04300000000000004
+      }
+     }
+    }
+   },
+   "transitions": {
+    "bulk_worse": {
+     "b->d": {
+      "damages": 96,
+      "with_both": 96,
+      "previous": 0.08701752925971627,
+      "current": -0.06962965919959872
+     },
+     "a->d": {
+      "damages": 61,
+      "with_both": 0,
+      "previous": NaN,
+      "current": NaN
+     },
+     "d->e": {
+      "damages": 39,
+      "with_both": 39,
+      "previous": 0.18205053866392243,
+      "current": -0.06737440352811645
+     },
+     "c->d": {
+      "damages": 8,
+      "with_both": 8,
+      "previous": 0.14811770113880035,
+      "current": 0.14820913472341124
+     },
+     "b->c": {
+      "damages": 4,
+      "with_both": 4,
+      "previous": 0.011809175941708605,
+      "current": 0.039308479404456836
+     },
+     "c->e": {
+      "damages": 3,
+      "with_both": 3,
+      "previous": -0.041871027977026944,
+      "current": -0.2230896444264887
+     },
+     "a->e": {
+      "damages": 3,
+      "with_both": 0,
+      "previous": NaN,
+      "current": NaN
+     },
+     "b->e": {
+      "damages": 2,
+      "with_both": 2,
+      "previous": -0.027566809645941992,
+      "current": -0.022861392275643377
+     },
+     "a->c": {
+      "damages": 1,
+      "with_both": 0,
+      "previous": NaN,
+      "current": NaN
+     }
+    },
+    "other_worse": {
+     "b->d": {
+      "damages": 332,
+      "with_both": 332,
+      "previous": -0.011241657809952114,
+      "current": -0.033925532556964615
+     },
+     "d->e": {
+      "damages": 182,
+      "with_both": 178,
+      "previous": 0.06355218410982533,
+      "current": 0.03366277092564624
+     },
+     "c->d": {
+      "damages": 157,
+      "with_both": 152,
+      "previous": 0.0201679531575154,
+      "current": 0.014771586088220004
+     },
+     "c->e": {
+      "damages": 145,
+      "with_both": 138,
+      "previous": 0.023689495041838104,
+      "current": -0.01189677972443395
+     },
+     "b->c": {
+      "damages": 96,
+      "with_both": 96,
+      "previous": 0.0033949186294312934,
+      "current": 0.00971418520692503
+     },
+     "a->e": {
+      "damages": 44,
+      "with_both": 18,
+      "previous": -0.08506944444444439,
+      "current": 0.040234272392960305
+     },
+     "a->d": {
+      "damages": 17,
+      "with_both": 0,
+      "previous": NaN,
+      "current": NaN
+     },
+     "a->c": {
+      "damages": 15,
+      "with_both": 0,
+      "previous": NaN,
+      "current": NaN
+     },
+     "b->e": {
+      "damages": 8,
+      "with_both": 7,
+      "previous": 0.03790938083024849,
+      "current": -0.02682964624389733
+     },
+     "a->b": {
+      "damages": 5,
+      "with_both": 0,
+      "previous": NaN,
+      "current": NaN
+     }
+    }
+   },
+   "bulk_worse_office_means": [
+    {
+     "damages": 80,
+     "unit_fallback": false,
+     "previous": 0.11350452274466569,
+     "current": -0.10158089520703657
+    },
+    {
+     "damages": 45,
+     "unit_fallback": false,
+     "previous": 0.14304571258682405,
+     "current": -0.05296036204364842
+    },
+    {
+     "damages": 11,
+     "unit_fallback": false,
+     "previous": 0.12750202241150171,
+     "current": 0.06146940971057044
+    },
+    {
+     "damages": 7,
+     "unit_fallback": false,
+     "previous": -0.18863739152518014,
+     "current": -0.026187921397339806
+    },
+    {
+     "damages": 6,
+     "unit_fallback": false,
+     "previous": 0.07695578309988513,
+     "current": 0.1838472119520176
+    },
+    {
+     "damages": 3,
+     "unit_fallback": false,
+     "previous": 0.14795711201670098,
+     "current": 0.07654094553214967
+    }
+   ],
+   "rules": {
+    "4+ pairs, 75%+ worse": {
+     "bulk_units": 20,
+     "bulk_worse": 263,
+     "previous": {
+      "estimate": 0.05718852221870788,
+      "low": -0.07219294656324178,
+      "high": 0.09397302347474074,
+      "no_value_share": 0.0
+     },
+     "current": {
+      "estimate": -0.036333899472076846,
+      "low": -0.07196758514239435,
+      "high": 0.0629032025614952,
+      "no_value_share": 0.0
+     }
+    },
+    "6+ pairs, 90%+ worse": {
+     "bulk_units": 5,
+     "bulk_worse": 96,
+     "previous": {
+      "estimate": 0.07721970883798507,
+      "low": -0.20934153515091058,
+      "high": 0.18254138608616755,
+      "no_value_share": 0.032299999999999995
+     },
+     "current": {
+      "estimate": -0.06866036067520927,
+      "low": -0.1036521379839989,
+      "high": 0.23196687333420762,
+      "no_value_share": 0.032299999999999995
+     }
+    }
+   },
+   "without_both_excesses": {
+    "bulk_worse": {
+     "damages": 65,
+     "previous_visible_severity": 0.6649572649572649,
+     "current_visible_severity": 0.39487179487179486
+    },
+    "other_worse": {
+     "damages": 80,
+     "previous_visible_severity": 0.5331018518518519,
+     "current_visible_severity": 0.5150462962962963
+    }
+   },
+   "reading_counts": {
+    "units": 9,
+    "known_offices": 6,
+    "known_offices_with_5_damages": 5,
+    "damages": 152
+   },
+   "position": {
+    "previous": "undecided",
+    "current": "undecided"
+   }
+  }
+ }
+}

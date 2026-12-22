@@ -1,0 +1,29 @@
+"Source Data, Fig. 7a"
+Panel,"Out-of-sample five-year deterioration forecasts scored on FY2024 national records: worsening of existing damage and new damage on undamaged elements, pooled and by region, with bridge-bootstrap intervals"
+Units,"AUROC (dimensionless, 0 to 1)"
+n,events and records per row (columns); rows with fewer than 15 events are not plotted
+Generating script,docs/paper/paper_national/scripts/fig_registry.py
+Input files,docs/research/measurements/national_registry/score/score.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+
+Region,Outcome,Registered model,Records (n),Events,Bridges (groups),AUROC estimate,95% CI low,95% CI high,Plotted
+All nine regions,Worsening of a recorded damage,Transition table,101086,6897,774,0.70361,0.67498,0.73294,yes
+Hokkaido,Worsening of a recorded damage,Transition table,16035,1022,107,0.646,0.59876,0.70331,yes
+Tohoku,Worsening of a recorded damage,Transition table,16465,1379,109,0.65082,0.5897,0.71155,yes
+Hokuriku,Worsening of a recorded damage,Transition table,8007,349,91,0.76164,0.71847,0.80491,yes
+Chubu,Worsening of a recorded damage,Transition table,8347,610,86,0.74276,0.66821,0.8315,yes
+Kinki,Worsening of a recorded damage,Transition table,19129,572,112,0.72744,0.63329,0.81128,yes
+Chugoku,Worsening of a recorded damage,Transition table,7855,412,74,0.65814,0.57797,0.74098,yes
+Shikoku,Worsening of a recorded damage,Transition table,9911,1211,84,0.74431,0.68106,0.80801,yes
+Kyushu,Worsening of a recorded damage,Transition table,6260,749,63,0.76167,0.63735,0.85942,yes
+Okinawa,Worsening of a recorded damage,Transition table,9077,593,48,0.71702,0.65379,0.77338,yes
+All nine regions,New damage on an undamaged element,Surrounding record,151042,13115,1024,0.67645,0.63218,0.71859,yes
+Hokkaido,New damage on an undamaged element,Surrounding record,16056,2563,135,0.65647,0.60333,0.71649,yes
+Tohoku,New damage on an undamaged element,Surrounding record,19758,2966,120,0.64424,0.59147,0.71198,yes
+Hokuriku,New damage on an undamaged element,Surrounding record,11221,624,114,0.65411,0.57626,0.73884,yes
+Chubu,New damage on an undamaged element,Surrounding record,18409,1165,118,0.70524,0.60449,0.77752,yes
+Kinki,New damage on an undamaged element,Surrounding record,29314,2061,127,0.67587,0.5559,0.80848,yes
+Chugoku,New damage on an undamaged element,Surrounding record,9000,837,113,0.63353,0.49171,0.80756,yes
+Shikoku,New damage on an undamaged element,Surrounding record,16488,1577,125,0.63523,0.52635,0.7521,yes
+Kyushu,New damage on an undamaged element,Surrounding record,16011,526,111,0.83165,0.79216,0.86122,yes
+Okinawa,New damage on an undamaged element,Surrounding record,14785,796,61,0.75478,0.67251,0.81114,yes

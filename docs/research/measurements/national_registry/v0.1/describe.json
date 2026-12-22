@@ -1,0 +1,65 @@
+{
+ "kanto_elements": {
+  "elements": 244779,
+  "graded": 244778,
+  "clean": 154752,
+  "clean_share": 0.6322,
+  "clean_through_no_damage_row": 151575,
+  "bridges": 544,
+  "bridge_clean_share_quantiles": {
+   "0.1": 0.195,
+   "0.5": 0.6415,
+   "0.9": 0.8968
+  },
+  "clean_with_outcome": 148692,
+  "outcome_rate": 0.0836,
+  "outcome_rate_by_route": {
+   "no_damage_row": {
+    "n": 145582,
+    "rate": 0.0822
+   },
+   "typed_rows_all_a": {
+    "n": 3110,
+    "rate": 0.1482
+   }
+  },
+  "top10_bridges_share_of_outcomes": 0.185
+ },
+ "kanto_new_keys_s7": {
+  "keys": 896420,
+  "events": 22233,
+  "by_source": {
+   "no_damage_row->row": {
+    "n": 148287,
+    "events": 13970,
+    "rate": 0.0942,
+    "share_of_events": 0.6283
+   },
+   "row->no_damage_row": {
+    "n": 16806,
+    "events": 0,
+    "rate": 0.0,
+    "share_of_events": 0.0
+   },
+   "row->row": {
+    "n": 731327,
+    "events": 8263,
+    "rate": 0.0113,
+    "share_of_events": 0.3717
+   }
+  }
+ },
+ "xroad_elements": {
+  "elements": 108138,
+  "graded": 108138,
+  "clean": 60542,
+  "clean_share": 0.5599,
+  "clean_through_no_damage_row": 60542,
+  "bridges": 286,
+  "bridge_clean_share_quantiles": {
+   "0.1": 0.107,
+   "0.5": 0.5231,
+   "0.9": 0.8482
+  }
+ }
+}

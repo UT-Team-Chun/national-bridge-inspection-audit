@@ -1,0 +1,51 @@
+{
+ "pairs": 1246,
+ "counts": {
+  "current confirm compared": 377,
+  "current confirm same (<= 10 bits)": 377,
+  "current fit compared": 246,
+  "current fit same (<= 10 bits)": 245,
+  "previous confirm compared": 378,
+  "previous confirm same (<= 10 bits)": 378,
+  "previous fit compared": 245,
+  "previous fit same (<= 10 bits)": 244
+ },
+ "bits_quantiles": {
+  "current confirm": {
+   "50": 0.0,
+   "90": 1.0,
+   "99": 2.0
+  },
+  "current fit": {
+   "50": 0.0,
+   "90": 1.0,
+   "99": 1.0
+  },
+  "previous confirm": {
+   "50": 0.0,
+   "90": 1.0,
+   "99": 1.0
+  },
+  "previous fit": {
+   "50": 0.0,
+   "90": 1.0,
+   "99": 2.0
+  }
+ },
+ "bits_histogram": {
+  "current confirm": {
+   "0": 377
+  },
+  "current fit": {
+   "0": 245,
+   "28": 1
+  },
+  "previous confirm": {
+   "0": 378
+  },
+  "previous fit": {
+   "0": 244,
+   "24": 1
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "bridges_pdf": 33,
+ "bridges_matched_to_db": 33,
+ "bridges_with_db_pairs": 30,
+ "bridges_with_pdf_pairs": 30,
+ "bridges_equal_counts": 32,
+ "pdf_pairs": 627,
+ "db_pairs": 626,
+ "db_pairs_by_role": {
+  "fit": 246,
+  "confirm": 380
+ },
+ "db_pairs_without_pdf_pair": {
+  "confirm": 2
+ },
+ "links": {
+  "pdf_damages": 5689,
+  "pdf_damages_linked 0": 118,
+  "pdf_damages_linked 1": 5571
+ },
+ "compared": {
+  "change equal": 624,
+  "first current same number": 610,
+  "first previous same number": 623,
+  "g0 equal": 624,
+  "g1 equal": 624,
+  "material equal": 615,
+  "material pdf= db=コンクリート": 5,
+  "material pdf=A db=その他": 17,
+  "material pdf=C db=コンクリート": 361,
+  "material pdf=C db=鋼": 3,
+  "material pdf=R db=その他": 9,
+  "material pdf=S db=鋼": 218,
+  "material pdf=X db=その他": 10,
+  "material pdf=X db=鋼": 1,
+  "member name equal": 624,
+  "member_code empty in pdf": 5,
+  "member_code equal": 613,
+  "paired_both confirm": 378,
+  "paired_both fit": 246,
+  "pdf_pair_not_linked": 1,
+  "pdf_pair_without_db_pair": 2
+ },
+ "code_match": {
+  "element": 7304,
+  "none": 673,
+  "span_majority": 108,
+  "element_any_division": 15,
+  "bridge_majority": 12
+ },
+ "image_pairs": {
+  "current confirm": 377,
+  "current fit": 246,
+  "previous confirm": 378,
+  "previous fit": 245
+ }
+}

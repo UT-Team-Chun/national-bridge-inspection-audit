@@ -1,0 +1,24 @@
+"Source Data, Fig. 2a"
+Panel,"Recorded repair: AUROC with 95% site-unit bootstrap interval (Fine-tuned rater (internal key E7)); damages recorded better against damages recorded unchanged, downward change"
+Units,"AUROC (dimensionless, 0 to 1)"
+n,number of recorded improvements (better) per row (column 'n'); rows with n < 30 are not plotted ('too few')
+Generating script,docs/paper/paper_national/scripts/fig_regions.py
+Input files,docs/research/measurements/p1_audit/half_b_n8/audit.json; docs/research/measurements/chubu/audit/audit.json; docs/research/measurements/national_s1/audit/audit.json; docs/research/measurements/national_s1_confirm/audit/audit.json; docs/research/measurements/national_s1/explore_regions/regions.json; docs/research/measurements/national_s1/explore_regions/0/audit.json; docs/research/measurements/national_s1/explore_regions/1/audit.json; docs/research/measurements/national_s1/explore_regions/2/audit.json; docs/research/measurements/national_s1/explore_regions/3/audit.json; docs/research/measurements/national_s1/explore_regions/4/audit.json; docs/research/measurements/national_s1/explore_regions/5/audit.json; docs/research/measurements/national_s1/explore_regions/6/audit.json; docs/research/measurements/national_s1/explore_regions/7/audit.json; docs/research/measurements/national_s1/explore_regions/8/audit.json
+Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
+Note,"Bootstrap over site units: 10,000 replicates for the pooled cohort rows, 2,000 for the region rows of b and c (figure legend)."
+Note,"Reference lines: 0.5 (no separation); in a also 0.70, the pre-registered regional criterion."
+
+Row,Row type,n (recorded improvements (better)),AUROC estimate,95% CI low,95% CI high,Plotted
+Kanto database (held-out half),pre-registered cohort (pooled),280,0.7847532095975381,0.7345921986740984,0.8275852925710435,yes
+Chubu database,pre-registered cohort (pooled),2616,0.7600208367463958,0.7287952520300922,0.7883728529141111,yes
+"Nine regions, FY2024 reports (pooled)",pre-registered cohort (pooled),1349,0.7300105127210772,0.6873801997211089,0.7659812737439171,yes
+FY2025 cohort (pooled over regions),pre-registered cohort (pooled),1895,0.750058145583955,0.7164126135463484,0.7796258343478194,yes
+Hokkaido,FY2024 single region (exploratory),166,0.5937087812032443,0.5325080345423634,0.6654169325809619,yes
+Tohoku,FY2024 single region (exploratory),139,0.7524821771542043,0.6897696952519542,0.8248118739505247,yes
+Hokuriku,FY2024 single region (exploratory),1,,,,"no (too few, n < 30)"
+Chubu,FY2024 single region (exploratory),266,0.7484803237933545,0.6377110774257432,0.8062074842518525,yes
+Kinki,FY2024 single region (exploratory),127,0.6639741987971061,0.6071919593027446,0.7333758696660483,yes
+Chugoku,FY2024 single region (exploratory),292,0.7525989495912068,0.6916233024576673,0.8030109086889334,yes
+Shikoku,FY2024 single region (exploratory),5,,,,"no (too few, n < 30)"
+Kyushu,FY2024 single region (exploratory),126,0.6638360170106201,0.6106719503619285,0.7178433044659774,yes
+Okinawa,FY2024 single region (exploratory),227,0.7501267238361002,0.5331941681410375,0.8283006779569402,yes

@@ -1,0 +1,13 @@
+# The FY2025 cohort read by a second model family (descriptive, after the registered analyses):
+# Gemma 4 31B fine-tuned on the same Kanto records as E7 (runs/g4-sft/merged on Miyabi), answering
+# the cohort's photographs with the settings of E7's runs (infra/miyabi/submit_confirm_gemma.sh),
+# fetched to <root>/eval/g4-*. Use with cgm_ml.eval.audit (--all-units) and cgm_ml.eval.audit_strata.
+root: ../../data/xroad/photos/confirm2025
+raters:
+  G4:
+    greedy:
+      - eval/g4-current/outputs.jsonl
+      - eval/g4-previous/outputs.jsonl
+    samples:
+      - eval/g4-current-n8/outputs.jsonl
+      - eval/g4-previous-n8/outputs.jsonl
