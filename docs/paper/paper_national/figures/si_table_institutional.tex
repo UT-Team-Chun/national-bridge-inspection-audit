@@ -5,12 +5,12 @@
 Post-test mechanistic, descriptive and sensitivity analyses.
 \textbf{a}, Concrete-cracking longitudinal AUROCs (fine-tuned rater; 95\% site-unit intervals) across all pairs, zero-chalk-cue pairs ($w_1=w_0$ or width absent), written-width deltas (all and dual-width pairs, 30.3\%--44.4\%; rater 0.931 Kanto, 0.716 Chubu, 0.723 FY2024, 0.709 FY2025), and unchanged-grade pairs ($g_0=g_1$) whose chalk width grew versus repeated.
 \textbf{b}, Counterfactual experiment on 900 FY2025 photographs (600 cracking, 300 corrosion): severe-grade (d/e vs b/c) AUROC on unmodified, border-cropped and chalk-suppressed cracking images, and paired width shift $\Delta_{\text{anchor}}$ (\texttt{W=0.5mm} minus \texttt{W=0.1mm}; 95\% bridge-cluster intervals).
-\textbf{c}, Within-office leave-one-bridge-out Spearman $\rho$ across 477 Kanto bridges by operational tier (raw excess and $>300$~m covariate-adjusted permutation $p$, 2,000 permutations), adjusted variance shares, and cross-year out-of-bridge persistence (FY2024 $\to$ FY2025 separate bridges across all 9 regions and 71 harmonized offices, with exact $9!$ regional and 10,000 within-region office permutations, leave-one-office-out regional calibration and leave-one-out ranges).
+\textbf{c}, Within-office leave-one-bridge-out Spearman $\rho$ across 477 Kanto bridges by operational tier (raw excess and $>300$~m covariate-adjusted $p$, 2,000 permutations), variance shares, cross-year out-of-bridge persistence (FY2024 $\to$ FY2025 across 9 regions and 71 offices, exact $9!$ regional and 10,000 within-region permutations, unified grade-standardized scale check and $\Delta\rho$ intervals), and 10,000-draw equal-budget ($14{,}382$-pair) random retention simulations.
 \textbf{d}, Five-year Markov mean years to severe damage (d/e) across coupling $\gamma \in \{0, 0.5, 1.0\}$ ($\pi_{\text{grade}}=\gamma\hat{\pi}$; 95\% bridge-cluster intervals), office Soundness III spread on visually severe bridges, and 746-bridge risk-ranking sensitivity.}
 \label{stab:institutional}
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
-\renewcommand{\arraystretch}{0.78}
+\renewcommand{\arraystretch}{0.75}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.22\linewidth} >{\raggedright\arraybackslash}p{0.23\linewidth} >{\raggedright\arraybackslash}p{0.20\linewidth}}
 \toprule
 \multicolumn{4}{l}{\textbf{a. Longitudinal concrete-cracking forensics (AUROC, 95\% interval)}} \\
@@ -36,7 +36,8 @@ Sub-office territory (44 groups) & 0.625 (adj.\ $p<0.0001$) & 0.452 (adj.\ $p=0.
 Inspection-month lot (77 lots) & 0.407 (adj.\ $p<0.0001$) & 0.362 (adj.\ $p=0.004$) & 16.7\% / 11.0\% \\
 Multi-bridge site unit (259 units) & 0.555 (colocated tier) & 0.520 (colocated tier) & 51.3\% / 29.0\% \\
 Cross-year 9 regions ($1{,}273 \to 2{,}354$ bridges) & Pairing $\rho=0.917$ ($p=0.0005$) & Rank $\rho$: photo 0.150, prior 0.467 $\to$ IPW 0.883 & $9!$ perm.\ $p=0.0025$ (LOO 0.833--0.905) \\
-Cross-year 71 offices ($1{,}038 \to 1{,}930$ bridges) & Pairing $\rho=0.654$ (within-reg.\ $p<0.0001$) & Rank $\rho$: photo 0.414 $\to$ LOO-reg.\ 0.549 (off.\ 0.533) & LOO-reg.\ $p=0.0028$ (corr.\ 0.694, crack 0.683) \\
+Cross-year 71 offices ($1{,}038 \to 1{,}930$ bridges) & Pairing $\rho=0.654$ (within-reg.\ $p<0.0001$) & Rank $\rho$: 0.414 $\to$ 0.549 ($\Delta\rho$ $-$0.015 to +0.297) & Reg.-wt.\ $p=0.0028$ (corr.\ 0.694, crack 0.683) \\
+Unified 71-office scale \& random budget ($14{,}382$ pairs) & Grade-std.\ 9-reg.\ 0.017 $\to$ 0.850 (3/3 top-3) & Grade-std.\ 71-off.\ 0.371 $\to$ 0.467 (0--2/7 top-7) & Random: office-ct.\ 0.762 (4.4/7), eq.\ 0.946 (5.9/7) \\
 \midrule
 \multicolumn{4}{l}{\textbf{d. Markov lifespan sensitivity across coupling scenarios $\gamma$ and policy gate metrics}} \\
 Cohort and transition / decision metric & Statutory baseline ($\gamma=0$) & Partial coupling ($\gamma=0.50$) & Upper bound ($\gamma=1.0$) / spread \\

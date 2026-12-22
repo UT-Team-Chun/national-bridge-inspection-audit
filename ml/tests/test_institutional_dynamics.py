@@ -145,9 +145,10 @@ def test_national_office_cross_year_persistence() -> None:
                 }
             },
         })
-    res = analyse_national_office_cross_year_persistence(
+    out_all = analyse_national_office_cross_year_persistence(
         {"offices": offices}, min_same=20, min_paired_fy25=5, n_perm=500, n_boot=300
-    )["all_bcd_min20"]
+    )
+    res = out_all["all_bcd_min20"]
     assert res["offices_evaluated"] == 12
     assert res["regions_represented"] == 3
     assert res["unchanged_pair_persistence_spearman"] > 0.95
@@ -155,3 +156,9 @@ def test_national_office_cross_year_persistence() -> None:
     assert res["within_region_office_permutation_p"] < 0.02
     assert "fy2025_office_rank_spearman_fy24_loo_regional_ipw" in res
     assert "fy2025_office_rank_within_region_perm_p_fy24_office_ipw" in res
+    pol = out_all["unified_scale_and_sampling_policy"]
+    assert pol["unified_cohort_region_vs_office"]["offices"] == 12
+    assert (
+        pol["equal_budget_random_sampling_simulation"]["equalize_office_photo_counts_random"]["mean_spearman"]
+        >= pol["equal_budget_random_sampling_simulation"]["preserve_office_photo_counts_random"]["mean_spearman"]
+    )

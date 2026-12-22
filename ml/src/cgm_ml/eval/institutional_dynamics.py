@@ -2123,6 +2123,311 @@ def analyse_national_office_cross_year_persistence(
             "leave_one_office_out_loo_regional_ipw_rank_range": [min(looo_loo_reg), max(looo_loo_reg)] if looo_loo_reg else None,
         }
 
+    def eval_unified_scale_and_policy(n_sim: int = 10000) -> dict[str, Any]:
+        elig = []
+        for r in offices:
+            d24 = r.get("fy2024", {}).get("all", {})
+            d25 = r.get("fy2025", {}).get("all", {})
+            s24_d = sum(d24.get("same", {}).get(g, {}).get("damages", 0) for g in ("b", "c", "d"))
+            s25_d = sum(d25.get("same", {}).get(g, {}).get("damages", 0) for g in ("b", "c", "d"))
+            p25_tot = sum(
+                d25.get(ch, {}).get(g, {}).get(field, 0)
+                for ch in ("worse", "same", "better")
+                for g in ("b", "c", "d")
+            )
+            if s24_d >= min_same and s25_d >= min_same and p25_tot >= min_paired_fy25:
+                elig.append(r)
+        n_off = len(elig)
+        if n_off < 6:
+            return {"offices_evaluated": n_off}
+
+        w24 = {
+            g: sum(
+                o["fy2024"]["all"].get(ch, {}).get(g, {}).get("damages", 0)
+                for o in elig
+                for ch in ("worse", "same", "better")
+            )
+            for g in ("b", "c", "d")
+        }
+        wtot = sum(w24.values()) or 1
+        w24 = {g: w24[g] / wtot for g in ("b", "c", "d")}
+
+        nat_m24_pool = {
+            ch: (
+                sum(o["fy2024"]["all"].get(ch, {}).get(g, {}).get(field, 0) for o in elig for g in ("b", "c", "d"))
+                + 0.5
+            )
+            / (
+                sum(o["fy2024"]["all"].get(ch, {}).get(g, {}).get("damages", 0) for o in elig for g in ("b", "c", "d"))
+                + 1.0
+            )
+            for ch in ("worse", "same", "better")
+        }
+        nat_m24_g = {
+            g: {
+                ch: (
+                    sum(o["fy2024"]["all"].get(ch, {}).get(g, {}).get(field, 0) for o in elig) + 0.5
+                )
+                / (
+                    sum(o["fy2024"]["all"].get(ch, {}).get(g, {}).get("damages", 0) for o in elig) + 1.0
+                )
+                for ch in ("worse", "same", "better")
+            }
+            for g in ("b", "c", "d")
+        }
+
+        regs = sorted({str(o["region"]) for o in elig})
+        reg_tw_pool, reg_nv_pool, reg_ipw_pool = [], [], []
+        reg_tw_std, reg_nv_std, reg_ipw_std = [], [], []
+        for rg in regs:
+            ro = [o for o in elig if str(o["region"]) == rg]
+            t25 = sum(
+                o["fy2025"]["all"].get(ch, {}).get(g, {}).get("damages", 0)
+                for o in ro for ch in ("worse", "same", "better") for g in ("b", "c", "d")
+            )
+            w25 = sum(o["fy2025"]["all"].get("worse", {}).get(g, {}).get("damages", 0) for o in ro for g in ("b", "c", "d"))
+            p25 = sum(
+                o["fy2025"]["all"].get(ch, {}).get(g, {}).get(field, 0)
+                for o in ro for ch in ("worse", "same", "better") for g in ("b", "c", "d")
+            )
+            wp25 = sum(o["fy2025"]["all"].get("worse", {}).get(g, {}).get(field, 0) for o in ro for g in ("b", "c", "d"))
+            es = {}
+            for ch in ("worse", "same", "better"):
+                rc = sum(o["fy2024"]["all"].get(ch, {}).get(g, {}).get(field, 0) for o in ro for g in ("b", "c", "d"))
+                rd = sum(o["fy2024"]["all"].get(ch, {}).get(g, {}).get("damages", 0) for o in ro for g in ("b", "c", "d"))
+                pr = (rc + 10.0 * nat_m24_pool[ch]) / (rd + 10.0)
+                pc = sum(o["fy2025"]["all"].get(ch, {}).get(g, {}).get(field, 0) for o in ro for g in ("b", "c", "d"))
+                es[ch] = pc / max(pr, 1e-4)
+            reg_tw_pool.append(w25 / t25 if t25 else 0.0)
+            reg_nv_pool.append(wp25 / p25 if p25 else 0.0)
+            reg_ipw_pool.append(es["worse"] / sum(es.values()) if sum(es.values()) > 0 else 0.0)
+
+            rm_g = {
+                ch: (
+                    sum(o["fy2024"]["all"].get(ch, {}).get(g, {}).get(field, 0) for o in ro for g in ("b", "c", "d"))
+                    + 0.5
+                )
+                / (
+                    sum(o["fy2024"]["all"].get(ch, {}).get(g, {}).get("damages", 0) for o in ro for g in ("b", "c", "d"))
+                    + 1.0
+                )
+                for ch in ("worse", "same", "better")
+            }
+            tw_s = nv_s = ipw_s = 0.0
+            wa_t = wa_n = 0.0
+            for g in ("b", "c", "d"):
+                n25g = sum(o["fy2025"]["all"].get(ch, {}).get(g, {}).get("damages", 0) for o in ro for ch in ("worse", "same", "better"))
+                p25g = sum(o["fy2025"]["all"].get(ch, {}).get(g, {}).get(field, 0) for o in ro for ch in ("worse", "same", "better"))
+                if n25g > 0:
+                    tw_s += w24[g] * (sum(o["fy2025"]["all"].get("worse", {}).get(g, {}).get("damages", 0) for o in ro) / n25g)
+                    wa_t += w24[g]
+                if p25g > 0:
+                    nv_s += w24[g] * (sum(o["fy2025"]["all"].get("worse", {}).get(g, {}).get(field, 0) for o in ro) / p25g)
+                    wa_n += w24[g]
+                esg = {}
+                for ch in ("worse", "same", "better"):
+                    rc = sum(o["fy2024"]["all"].get(ch, {}).get(g, {}).get(field, 0) for o in ro)
+                    rd = sum(o["fy2024"]["all"].get(ch, {}).get(g, {}).get("damages", 0) for o in ro)
+                    pr = (rc + 10.0 * rm_g[ch]) / (rd + 10.0)
+                    pc = sum(o["fy2025"]["all"].get(ch, {}).get(g, {}).get(field, 0) for o in ro)
+                    esg[ch] = pc / max(pr, 1e-4)
+                if sum(esg.values()) > 0:
+                    ipw_s += w24[g] * (esg["worse"] / sum(esg.values()))
+            reg_tw_std.append(tw_s / wa_t if wa_t else 0.0)
+            reg_nv_std.append(nv_s / wa_n if wa_n else 0.0)
+            reg_ipw_std.append(ipw_s / wa_n if wa_n else 0.0)
+
+        off_tw_pool, off_tw24_pool, off_nv_pool, off_ipw_pool, off_loo_pool = [], [], [], [], []
+        off_tw_std, off_nv_std, off_ipw_std, off_loo_std = [], [], [], []
+        tot25_arr, wor25_arr, pair25_arr = [], [], []
+        hk_same25 = []
+        for o in elig:
+            rg = str(o["region"])
+            d24 = o["fy2024"]["all"]
+            d25 = o["fy2025"]["all"]
+            s25_d = sum(d25.get("same", {}).get(g, {}).get("damages", 0) for g in ("b", "c", "d"))
+            s25_p = sum(d25.get("same", {}).get(g, {}).get(field, 0) for g in ("b", "c", "d"))
+            if rg == "Hokkaido" and s25_d > 0:
+                hk_same25.append(s25_p / s25_d)
+
+            t24 = sum(d24.get(ch, {}).get(g, {}).get("damages", 0) for ch in ("worse", "same", "better") for g in ("b", "c", "d"))
+            w24_n = sum(d24.get("worse", {}).get(g, {}).get("damages", 0) for g in ("b", "c", "d"))
+            t25 = sum(d25.get(ch, {}).get(g, {}).get("damages", 0) for ch in ("worse", "same", "better") for g in ("b", "c", "d"))
+            w25_n = sum(d25.get("worse", {}).get(g, {}).get("damages", 0) for g in ("b", "c", "d"))
+            p25 = sum(d25.get(ch, {}).get(g, {}).get(field, 0) for ch in ("worse", "same", "better") for g in ("b", "c", "d"))
+            wp25 = sum(d25.get("worse", {}).get(g, {}).get(field, 0) for g in ("b", "c", "d"))
+            tot25_arr.append(t25)
+            wor25_arr.append(w25_n)
+            pair25_arr.append(p25)
+            off_tw_pool.append(w25_n / t25 if t25 else 0.0)
+            off_tw24_pool.append(w24_n / t24 if t24 else 0.0)
+            off_nv_pool.append(wp25 / p25 if p25 else 0.0)
+
+            es_op, es_lp = {}, {}
+            for ch in ("worse", "same", "better"):
+                rc = sum(d24.get(ch, {}).get(g, {}).get(field, 0) for g in ("b", "c", "d"))
+                rd = sum(d24.get(ch, {}).get(g, {}).get("damages", 0) for g in ("b", "c", "d"))
+                pr_o = (rc + 10.0 * nat_m24_pool[ch]) / (rd + 10.0)
+                reg_c = sum(
+                    x.get("fy2024", {}).get("all", {}).get(ch, {}).get(g, {}).get(field, 0)
+                    for x in offices if str(x["region"]) == rg and x["office_id"] != o["office_id"]
+                    for g in ("b", "c", "d")
+                )
+                reg_d = sum(
+                    x.get("fy2024", {}).get("all", {}).get(ch, {}).get(g, {}).get("damages", 0)
+                    for x in offices if str(x["region"]) == rg and x["office_id"] != o["office_id"]
+                    for g in ("b", "c", "d")
+                )
+                pr_l = (reg_c + 10.0 * nat_m24_pool[ch]) / (reg_d + 10.0)
+                pc = sum(d25.get(ch, {}).get(g, {}).get(field, 0) for g in ("b", "c", "d"))
+                es_op[ch] = pc / max(pr_o, 1e-4)
+                es_lp[ch] = pc / max(pr_l, 1e-4)
+            off_ipw_pool.append(es_op["worse"] / sum(es_op.values()) if sum(es_op.values()) > 0 else 0.0)
+            off_loo_pool.append(es_lp["worse"] / sum(es_lp.values()) if sum(es_lp.values()) > 0 else 0.0)
+
+            tw_s = nv_s = o_s = l_s = 0.0
+            wa_t = wa_n = 0.0
+            for g in ("b", "c", "d"):
+                n25g = sum(d25.get(ch, {}).get(g, {}).get("damages", 0) for ch in ("worse", "same", "better"))
+                p25g = sum(d25.get(ch, {}).get(g, {}).get(field, 0) for ch in ("worse", "same", "better"))
+                if n25g > 0:
+                    tw_s += w24[g] * (d25.get("worse", {}).get(g, {}).get("damages", 0) / n25g)
+                    wa_t += w24[g]
+                if p25g > 0:
+                    nv_s += w24[g] * (d25.get("worse", {}).get(g, {}).get(field, 0) / p25g)
+                    wa_n += w24[g]
+                es_og, es_lg = {}, {}
+                for ch in ("worse", "same", "better"):
+                    rc = d24.get(ch, {}).get(g, {}).get(field, 0)
+                    rd = d24.get(ch, {}).get(g, {}).get("damages", 0)
+                    pr_o = (rc + 10.0 * nat_m24_g[g][ch]) / (rd + 10.0)
+                    reg_c = sum(
+                        x.get("fy2024", {}).get("all", {}).get(ch, {}).get(g, {}).get(field, 0)
+                        for x in offices if str(x["region"]) == rg and x["office_id"] != o["office_id"]
+                    )
+                    reg_d = sum(
+                        x.get("fy2024", {}).get("all", {}).get(ch, {}).get(g, {}).get("damages", 0)
+                        for x in offices if str(x["region"]) == rg and x["office_id"] != o["office_id"]
+                    )
+                    pr_l = (reg_c + 10.0 * nat_m24_g[g][ch]) / (reg_d + 10.0)
+                    pc = d25.get(ch, {}).get(g, {}).get(field, 0)
+                    es_og[ch] = pc / max(pr_o, 1e-4)
+                    es_lg[ch] = pc / max(pr_l, 1e-4)
+                if sum(es_og.values()) > 0:
+                    o_s += w24[g] * (es_og["worse"] / sum(es_og.values()))
+                if sum(es_lg.values()) > 0:
+                    l_s += w24[g] * (es_lg["worse"] / sum(es_lg.values()))
+            off_tw_std.append(tw_s / wa_t if wa_t else 0.0)
+            off_nv_std.append(nv_s / wa_n if wa_n else 0.0)
+            off_ipw_std.append(o_s / wa_n if wa_n else 0.0)
+            off_loo_std.append(l_s / wa_n if wa_n else 0.0)
+
+        def _topk_match(truth: Sequence[float], pred: Sequence[float], k: int) -> int:
+            k_eff = min(k, len(truth))
+            return len(set(np.argsort(truth)[-k_eff:]) & set(np.argsort(pred)[-k_eff:]))
+
+        k10 = max(1, int(round(0.10 * n_off)))
+        k20 = max(1, int(round(0.20 * n_off)))
+
+        # Equal-budget random photo-retention policy simulation (hypergeometric without replacement)
+        from scipy.stats import rankdata
+        rng = np.random.default_rng(0)
+        tot_np = np.asarray(tot25_arr, dtype=np.int64)
+        wor_np = np.asarray(wor25_arr, dtype=np.int64)
+        pair_np = np.asarray(pair25_arr, dtype=np.int64)
+        tw_np = np.asarray(off_tw_pool, dtype=np.float64)
+
+        eq_np = np.full(n_off, int(pair_np.sum()) // n_off, dtype=np.int64)
+        rem = int(pair_np.sum()) - int(eq_np.sum())
+        eq_np[:rem] += 1
+        eq_np = np.minimum(eq_np, tot_np)
+
+        r_true = rankdata(tw_np)
+        r_true_c = r_true - r_true.mean()
+        r_true_n = float(np.sqrt(np.sum(r_true_c ** 2)))
+        top10_set = set(np.argsort(tw_np)[-k10:])
+        top20_set = set(np.argsort(tw_np)[-k20:])
+
+        def _run_policy_sim(counts_np: np.ndarray) -> dict[str, Any]:
+            draws = rng.hypergeometric(
+                wor_np[None, :], (tot_np - wor_np)[None, :], counts_np[None, :], size=(n_sim, n_off)
+            ) / np.maximum(counts_np[None, :], 1)
+            r_d = rankdata(draws, axis=1)
+            r_dc = r_d - r_d.mean(axis=1, keepdims=True)
+            r_dn = np.sqrt(np.sum(r_dc ** 2, axis=1))
+            valid = (r_dn > 0) & (r_true_n > 0)
+            rhos = np.zeros(n_sim, dtype=np.float64)
+            rhos[valid] = (r_dc[valid] @ r_true_c) / (r_dn[valid] * r_true_n)
+            maes = 100.0 * np.mean(np.abs(draws - tw_np[None, :]), axis=1)
+            ord_idx = np.argsort(draws, axis=1)
+            t10 = [len(top10_set & set(row[-k10:])) for row in ord_idx]
+            t20 = [len(top20_set & set(row[-k20:])) for row in ord_idx]
+            return {
+                "mean_spearman": round(float(np.mean(rhos)), 4),
+                "q95_spearman": [round(float(np.quantile(rhos, 0.025)), 4), round(float(np.quantile(rhos, 0.975)), 4)],
+                "mean_mae_pt": round(float(np.mean(maes)), 2),
+                f"mean_top{k10}_match": round(float(np.mean(t10)), 2),
+                f"mean_top{k20}_match": round(float(np.mean(t20)), 2),
+            }
+
+        hk_low = [x for x in hk_same25 if x < 0.10]
+        hk_high = [x for x in hk_same25 if x > 0.50]
+
+        return {
+            "unified_cohort_region_vs_office": {
+                "offices": n_off,
+                "regions": len(regs),
+                "fy2025_damages_bcd": int(sum(tot25_arr)),
+                "fy2025_paired_bcd": int(sum(pair25_arr)),
+                "region_level_grade_standardized": {
+                    "photo_only_spearman": _safe_corr(spearmanr, reg_tw_std, reg_nv_std)[0],
+                    "regional_ipw_spearman": _safe_corr(spearmanr, reg_tw_std, reg_ipw_std)[0],
+                    "top3_match_photo_only": _topk_match(reg_tw_std, reg_nv_std, 3),
+                    "top3_match_regional_ipw": _topk_match(reg_tw_std, reg_ipw_std, 3),
+                },
+                "region_level_pooled": {
+                    "photo_only_spearman": _safe_corr(spearmanr, reg_tw_pool, reg_nv_pool)[0],
+                    "regional_ipw_spearman": _safe_corr(spearmanr, reg_tw_pool, reg_ipw_pool)[0],
+                },
+                "office_level_grade_standardized": {
+                    "photo_only_spearman": _safe_corr(spearmanr, off_tw_std, off_nv_std)[0],
+                    "office_ipw_spearman": _safe_corr(spearmanr, off_tw_std, off_ipw_std)[0],
+                    "loo_regional_ipw_spearman": _safe_corr(spearmanr, off_tw_std, off_loo_std)[0],
+                    f"top{k10}_match_photo_only": _topk_match(off_tw_std, off_nv_std, k10),
+                    f"top{k10}_match_office_ipw": _topk_match(off_tw_std, off_ipw_std, k10),
+                    f"top{k10}_match_loo_regional_ipw": _topk_match(off_tw_std, off_loo_std, k10),
+                },
+                "office_level_pooled": {
+                    "photo_only_spearman": _safe_corr(spearmanr, off_tw_pool, off_nv_pool)[0],
+                    "prior_office_spearman": _safe_corr(spearmanr, off_tw_pool, off_tw24_pool)[0],
+                    "office_ipw_spearman": _safe_corr(spearmanr, off_tw_pool, off_ipw_pool)[0],
+                    "loo_regional_ipw_spearman": _safe_corr(spearmanr, off_tw_pool, off_loo_pool)[0],
+                    f"top{k10}_match_photo_only": _topk_match(off_tw_pool, off_nv_pool, k10),
+                    f"top{k10}_match_prior_office": _topk_match(off_tw_pool, off_tw24_pool, k10),
+                    f"top{k10}_match_office_ipw": _topk_match(off_tw_pool, off_ipw_pool, k10),
+                    f"top{k10}_match_loo_regional_ipw": _topk_match(off_tw_pool, off_loo_pool, k10),
+                    f"top{k20}_match_photo_only": _topk_match(off_tw_pool, off_nv_pool, k20),
+                    f"top{k20}_match_office_ipw": _topk_match(off_tw_pool, off_ipw_pool, k20),
+                    f"top{k20}_match_loo_regional_ipw": _topk_match(off_tw_pool, off_loo_pool, k20),
+                },
+            },
+            "hokkaido_unchanged_pairing_bimodality": {
+                "offices_total": len(hk_same25),
+                "low_retention_lt10pct_offices": len(hk_low),
+                "low_retention_fy2025_range": [round(min(hk_low), 4), round(max(hk_low), 4)] if hk_low else None,
+                "high_retention_gt50pct_offices": len(hk_high),
+                "high_retention_fy2025_range": [round(min(hk_high), 4), round(max(hk_high), 4)] if hk_high else None,
+            },
+            "equal_budget_random_sampling_simulation": {
+                "total_photo_pairs_budget": int(pair_np.sum()),
+                "simulations": n_sim,
+                "top_decile_k": k10,
+                "top_quintile_k": k20,
+                "preserve_office_photo_counts_random": _run_policy_sim(pair_np),
+                "equalize_office_photo_counts_random": _run_policy_sim(eq_np),
+            },
+        }
+
     return {
         "all_bcd_min20": eval_slice("all", ("b", "c", "d"), min_same, min_paired_fy25),
         "all_bcd_min50": eval_slice("all", ("b", "c", "d"), 50, min_paired_fy25),
@@ -2132,6 +2437,7 @@ def analyse_national_office_cross_year_persistence(
         "by_prior_grade_min10": {
             g: eval_slice("all", (g,), 10, 5) for g in ("b", "c")
         },
+        "unified_scale_and_sampling_policy": eval_unified_scale_and_policy(),
     }
 
 

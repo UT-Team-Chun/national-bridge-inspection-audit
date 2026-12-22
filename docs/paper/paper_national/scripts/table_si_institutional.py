@@ -38,12 +38,12 @@ def main() -> None:
         r"Post-test mechanistic, descriptive and sensitivity analyses.",
         r"\textbf{a}, Concrete-cracking longitudinal AUROCs (fine-tuned rater; 95\% site-unit intervals) across all pairs, zero-chalk-cue pairs ($w_1=w_0$ or width absent), written-width deltas (all and dual-width pairs, 30.3\%--44.4\%; rater 0.931 Kanto, 0.716 Chubu, 0.723 FY2024, 0.709 FY2025), and unchanged-grade pairs ($g_0=g_1$) whose chalk width grew versus repeated.",
         r"\textbf{b}, Counterfactual experiment on 900 FY2025 photographs (600 cracking, 300 corrosion): severe-grade (d/e vs b/c) AUROC on unmodified, border-cropped and chalk-suppressed cracking images, and paired width shift $\Delta_{\text{anchor}}$ (\texttt{W=0.5mm} minus \texttt{W=0.1mm}; 95\% bridge-cluster intervals).",
-        r"\textbf{c}, Within-office leave-one-bridge-out Spearman $\rho$ across 477 Kanto bridges by operational tier (raw excess and $>300$~m covariate-adjusted permutation $p$, 2,000 permutations), adjusted variance shares, and cross-year out-of-bridge persistence (FY2024 $\to$ FY2025 separate bridges across all 9 regions and 71 harmonized offices, with exact $9!$ regional and 10,000 within-region office permutations, leave-one-office-out regional calibration and leave-one-out ranges).",
+        r"\textbf{c}, Within-office leave-one-bridge-out Spearman $\rho$ across 477 Kanto bridges by operational tier (raw excess and $>300$~m covariate-adjusted $p$, 2,000 permutations), variance shares, cross-year out-of-bridge persistence (FY2024 $\to$ FY2025 across 9 regions and 71 offices, exact $9!$ regional and 10,000 within-region permutations, unified grade-standardized scale check and $\Delta\rho$ intervals), and 10,000-draw equal-budget ($14{,}382$-pair) random retention simulations.",
         r"\textbf{d}, Five-year Markov mean years to severe damage (d/e) across coupling $\gamma \in \{0, 0.5, 1.0\}$ ($\pi_{\text{grade}}=\gamma\hat{\pi}$; 95\% bridge-cluster intervals), office Soundness III spread on visually severe bridges, and 746-bridge risk-ranking sensitivity.}",
         r"\label{stab:institutional}",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{3.0pt}",
-        r"\renewcommand{\arraystretch}{0.78}",
+        r"\renewcommand{\arraystretch}{0.75}",
         r"\begin{tabular}{>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.22\linewidth} >{\raggedright\arraybackslash}p{0.23\linewidth} >{\raggedright\arraybackslash}p{0.20\linewidth}}",
         r"\toprule",
         r"\multicolumn{4}{l}{\textbf{a. Longitudinal concrete-cracking forensics (AUROC, 95\% interval)}} \\",
@@ -126,6 +126,12 @@ def main() -> None:
     lines.append(
         f"Cross-year 9 regions ($1{{,}}273 \\to 2{{,}}354$ bridges) & Pairing $\\rho={nc['unchanged_pair_persistence_spearman']:.3f}$ ($p={nc['unchanged_pair_persistence_p']:.4f}$) & Rank $\\rho$: photo {nc['fy2025_rank_spearman_photo_only']:.3f}, prior {nc['fy2025_rank_spearman_fy24_prior_regional_rate']:.3f} $\\to$ IPW {nc['fy2025_rank_spearman_fy24_regional_ipw']:.3f} & $9!$ perm.\\ $p={nc['regional_assignment_perm_exact_p']:.4f}$ (LOO {nc['leave_one_region_out_spearman_min']:.3f}--{nc['leave_one_region_out_spearman_max']:.3f}) \\\\"
     )
+    pol = cy["national_offices_paired"]["unified_scale_and_sampling_policy"]
+    uni = pol["unified_cohort_region_vs_office"]
+    sim = pol["equal_budget_random_sampling_simulation"]
+    d_ci = oc["fy2025_office_rank_delta_over_photo_boot_95ci_fy24_loo_regional_ipw"]
+    d_lo = f"{d_ci[0]:.3f}".replace("-", "$-$")
+    d_hi = f"+{d_ci[1]:.3f}"
     p_wr_s = (
         "$p<0.0001$"
         if oc["within_region_office_permutation_p"] == 0
@@ -134,8 +140,14 @@ def main() -> None:
     lines.append(
         f"Cross-year {oc['offices_evaluated']} offices (${oc['fy2024_bridges_bcd']:,} \\to {oc['fy2025_bridges_bcd']:,}$ bridges)".replace(",", "{,}")
         + f" & Pairing $\\rho={oc['unchanged_pair_persistence_spearman']:.3f}$ (within-reg.\\ {p_wr_s})"
-        + f" & Rank $\\rho$: photo {oc['fy2025_office_rank_spearman_photo_only']:.3f} $\\to$ LOO-reg.\\ {oc['fy2025_office_rank_spearman_fy24_loo_regional_ipw']:.3f} (off.\\ {oc['fy2025_office_rank_spearman_fy24_office_ipw']:.3f})"
-        + f" & LOO-reg.\\ $p={oc['fy2025_office_rank_perm_p_fy24_loo_regional_ipw']:.4f}$ (corr.\\ {oc_t['corrosion']['unchanged_pair_persistence_spearman']:.3f}, crack {oc_t['cracking']['unchanged_pair_persistence_spearman']:.3f}) \\\\"
+        + f" & Rank $\\rho$: {oc['fy2025_office_rank_spearman_photo_only']:.3f} $\\to$ {oc['fy2025_office_rank_spearman_fy24_loo_regional_ipw']:.3f} ($\\Delta\\rho$ {d_lo} to {d_hi})"
+        + f" & Reg.-wt.\\ $p={oc['fy2025_office_rank_perm_p_fy24_loo_regional_ipw']:.4f}$ (corr.\\ {oc_t['corrosion']['unchanged_pair_persistence_spearman']:.3f}, crack {oc_t['cracking']['unchanged_pair_persistence_spearman']:.3f}) \\\\"
+    )
+    lines.append(
+        f"Unified 71-office scale \\& random budget (${sim['total_photo_pairs_budget']:,}$ pairs)".replace(",", "{,}")
+        + f" & Grade-std.\\ 9-reg.\\ {uni['region_level_grade_standardized']['photo_only_spearman']:.3f} $\\to$ {uni['region_level_grade_standardized']['regional_ipw_spearman']:.3f} (3/3 top-3)"
+        + f" & Grade-std.\\ 71-off.\\ {uni['office_level_grade_standardized']['photo_only_spearman']:.3f} $\\to$ {uni['office_level_grade_standardized']['loo_regional_ipw_spearman']:.3f} (0--2/7 top-7)"
+        + f" & Random: office-ct.\\ {sim['preserve_office_photo_counts_random']['mean_spearman']:.3f} ({sim['preserve_office_photo_counts_random']['mean_top7_match']:.1f}/7), eq.\\ {sim['equalize_office_photo_counts_random']['mean_spearman']:.3f} ({sim['equalize_office_photo_counts_random']['mean_top7_match']:.1f}/7) \\\\"
     )
 
     lines += [

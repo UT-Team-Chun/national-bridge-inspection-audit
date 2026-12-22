@@ -3805,6 +3805,84 @@
             0.5367
           ]
         }
+      },
+      "unified_scale_and_sampling_policy": {
+        "unified_cohort_region_vs_office": {
+          "offices": 71,
+          "regions": 9,
+          "fy2025_damages_bcd": 83405,
+          "fy2025_paired_bcd": 14382,
+          "region_level_grade_standardized": {
+            "photo_only_spearman": 0.0167,
+            "regional_ipw_spearman": 0.85,
+            "top3_match_photo_only": 1,
+            "top3_match_regional_ipw": 3
+          },
+          "region_level_pooled": {
+            "photo_only_spearman": 0.1833,
+            "regional_ipw_spearman": 0.8167
+          },
+          "office_level_grade_standardized": {
+            "photo_only_spearman": 0.3708,
+            "office_ipw_spearman": 0.4659,
+            "loo_regional_ipw_spearman": 0.467,
+            "top7_match_photo_only": 1,
+            "top7_match_office_ipw": 2,
+            "top7_match_loo_regional_ipw": 0
+          },
+          "office_level_pooled": {
+            "photo_only_spearman": 0.4144,
+            "prior_office_spearman": 0.3319,
+            "office_ipw_spearman": 0.5427,
+            "loo_regional_ipw_spearman": 0.5478,
+            "top7_match_photo_only": 1,
+            "top7_match_prior_office": 0,
+            "top7_match_office_ipw": 2,
+            "top7_match_loo_regional_ipw": 0,
+            "top14_match_photo_only": 3,
+            "top14_match_office_ipw": 5,
+            "top14_match_loo_regional_ipw": 3
+          }
+        },
+        "hokkaido_unchanged_pairing_bimodality": {
+          "offices_total": 20,
+          "low_retention_lt10pct_offices": 13,
+          "low_retention_fy2025_range": [
+            0.0009,
+            0.0334
+          ],
+          "high_retention_gt50pct_offices": 7,
+          "high_retention_fy2025_range": [
+            0.6468,
+            0.9093
+          ]
+        },
+        "equal_budget_random_sampling_simulation": {
+          "total_photo_pairs_budget": 14382,
+          "simulations": 10000,
+          "top_decile_k": 7,
+          "top_quintile_k": 14,
+          "preserve_office_photo_counts_random": {
+            "mean_spearman": 0.7618,
+            "q95_spearman": [
+              0.6369,
+              0.8576
+            ],
+            "mean_mae_pt": 2.25,
+            "mean_top7_match": 4.38,
+            "mean_top14_match": 9.76
+          },
+          "equalize_office_photo_counts_random": {
+            "mean_spearman": 0.9459,
+            "q95_spearman": [
+              0.9197,
+              0.9661
+            ],
+            "mean_mae_pt": 0.87,
+            "mean_top7_match": 5.94,
+            "mean_top14_match": 11.96
+          }
+        }
       }
     }
   }
