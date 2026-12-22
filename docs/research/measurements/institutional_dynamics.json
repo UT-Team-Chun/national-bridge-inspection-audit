@@ -3341,210 +3341,468 @@
     },
     "national_offices_paired": {
       "all_bcd_min20": {
-        "offices_evaluated": 51,
-        "fy2024_bridges_bcd": 922,
-        "fy2025_bridges_bcd": 1348,
-        "unchanged_pair_persistence_spearman": 0.5741,
-        "unchanged_pair_persistence_p": 1e-05,
-        "unchanged_pair_persistence_perm_p": 0.0,
-        "unchanged_pair_persistence_boot_95ci": [
-          0.2899,
-          0.7725
-        ],
-        "unchanged_pair_persistence_pearson": 0.7696,
-        "within_region_office_demeaned_spearman": 0.598,
-        "within_region_office_permutation_p": 0.0022,
-        "leave_one_office_out_persistence_range": [
-          0.5489,
-          0.647
-        ],
-        "tabular_worsening_persistence_spearman": 0.4263,
-        "tabular_worsening_persistence_p": 0.00181,
-        "fy2025_office_rank_spearman_photo_only": 0.4469,
-        "fy2025_office_rank_p_photo_only": 0.00101,
-        "fy2025_office_rank_spearman_fy24_office_ipw": 0.5448,
-        "fy2025_office_rank_p_fy24_office_ipw": 4e-05,
-        "fy2025_office_rank_perm_p_fy24_office_ipw": 0.0042,
-        "fy2025_office_rank_boot_95ci_fy24_office_ipw": [
-          0.3107,
-          0.7186
-        ],
-        "leave_one_office_out_ipw_rank_range": [
-          0.5181,
-          0.5794
-        ]
-      },
-      "all_bcd_min50": {
-        "offices_evaluated": 48,
-        "fy2024_bridges_bcd": 909,
-        "fy2025_bridges_bcd": 1327,
-        "unchanged_pair_persistence_spearman": 0.6415,
+        "offices_evaluated": 71,
+        "regions_represented": 9,
+        "offices_by_region": {
+          "Chubu": 10,
+          "Chugoku": 6,
+          "Hokkaido": 20,
+          "Hokuriku": 4,
+          "Kinki": 9,
+          "Kyushu": 9,
+          "Okinawa": 2,
+          "Shikoku": 6,
+          "Tohoku": 5
+        },
+        "fy2024_bridges_bcd": 1038,
+        "fy2025_bridges_bcd": 1930,
+        "fy2025_damages_bcd_evaluated": 83405,
+        "fy2025_paired_bcd_evaluated": 14382,
+        "unchanged_pair_persistence_spearman": 0.6538,
         "unchanged_pair_persistence_p": 0.0,
         "unchanged_pair_persistence_perm_p": 0.0,
         "unchanged_pair_persistence_boot_95ci": [
-          0.3868,
-          0.829
+          0.4553,
+          0.8028
         ],
-        "unchanged_pair_persistence_pearson": 0.8095,
-        "within_region_office_demeaned_spearman": 0.6532,
-        "within_region_office_permutation_p": 0.001,
+        "unchanged_pair_persistence_pearson": 0.8343,
+        "within_region_office_demeaned_spearman": 0.7498,
+        "within_region_office_permutation_p": 0.0,
         "leave_one_office_out_persistence_range": [
-          0.6191,
-          0.7258
+          0.6395,
+          0.6962
         ],
-        "tabular_worsening_persistence_spearman": 0.4675,
-        "tabular_worsening_persistence_p": 0.00081,
-        "fy2025_office_rank_spearman_photo_only": 0.4022,
-        "fy2025_office_rank_p_photo_only": 0.0046,
-        "fy2025_office_rank_spearman_fy24_office_ipw": 0.5509,
-        "fy2025_office_rank_p_fy24_office_ipw": 5e-05,
-        "fy2025_office_rank_perm_p_fy24_office_ipw": 0.0022,
+        "tabular_worsening_persistence_spearman": 0.3319,
+        "tabular_worsening_persistence_p": 0.00469,
+        "fy2025_office_mae_pt_fy24_prior_office_rate": 4.22,
+        "fy2025_office_rank_spearman_photo_only": 0.4144,
+        "fy2025_office_rank_p_photo_only": 0.00033,
+        "fy2025_office_mae_pt_photo_only": 17.37,
+        "fy2025_office_rank_spearman_fy24_office_ipw": 0.5328,
+        "fy2025_office_rank_p_fy24_office_ipw": 0.0,
+        "fy2025_office_mae_pt_fy24_office_ipw": 5.12,
+        "fy2025_office_rank_perm_p_fy24_office_ipw": 0.0002,
+        "fy2025_office_rank_within_region_perm_p_fy24_office_ipw": 0.0916,
         "fy2025_office_rank_boot_95ci_fy24_office_ipw": [
-          0.3185,
-          0.7241
+          0.3484,
+          0.6852
+        ],
+        "fy2025_office_rank_delta_over_photo_fy24_office_ipw": 0.1184,
+        "fy2025_office_rank_delta_over_photo_boot_95ci_fy24_office_ipw": [
+          -0.0653,
+          0.3089
         ],
         "leave_one_office_out_ipw_rank_range": [
-          0.5228,
-          0.5888
+          0.5136,
+          0.5678
+        ],
+        "fy2025_office_rank_spearman_fy24_regional_ipw": 0.559,
+        "fy2025_office_rank_p_fy24_regional_ipw": 0.0,
+        "fy2025_office_mae_pt_fy24_regional_ipw": 8.97,
+        "fy2025_office_rank_spearman_fy24_loo_regional_ipw": 0.5491,
+        "fy2025_office_rank_p_fy24_loo_regional_ipw": 0.0,
+        "fy2025_office_mae_pt_fy24_loo_regional_ipw": 9.32,
+        "fy2025_office_rank_perm_p_fy24_loo_regional_ipw": 0.0028,
+        "fy2025_office_rank_boot_95ci_fy24_loo_regional_ipw": [
+          0.3701,
+          0.689
+        ],
+        "fy2025_office_rank_delta_over_photo_fy24_loo_regional_ipw": 0.1347,
+        "fy2025_office_rank_delta_over_photo_boot_95ci_fy24_loo_regional_ipw": [
+          -0.0148,
+          0.2972
+        ],
+        "leave_one_office_out_loo_regional_ipw_rank_range": [
+          0.5307,
+          0.582
+        ]
+      },
+      "all_bcd_min50": {
+        "offices_evaluated": 67,
+        "regions_represented": 9,
+        "offices_by_region": {
+          "Chubu": 10,
+          "Chugoku": 6,
+          "Hokkaido": 19,
+          "Hokuriku": 4,
+          "Kinki": 9,
+          "Kyushu": 7,
+          "Okinawa": 2,
+          "Shikoku": 6,
+          "Tohoku": 4
+        },
+        "fy2024_bridges_bcd": 1024,
+        "fy2025_bridges_bcd": 1890,
+        "fy2025_damages_bcd_evaluated": 81411,
+        "fy2025_paired_bcd_evaluated": 13331,
+        "unchanged_pair_persistence_spearman": 0.6829,
+        "unchanged_pair_persistence_p": 0.0,
+        "unchanged_pair_persistence_perm_p": 0.0,
+        "unchanged_pair_persistence_boot_95ci": [
+          0.4889,
+          0.823
+        ],
+        "unchanged_pair_persistence_pearson": 0.8329,
+        "within_region_office_demeaned_spearman": 0.7779,
+        "within_region_office_permutation_p": 0.0,
+        "leave_one_office_out_persistence_range": [
+          0.6694,
+          0.7316
+        ],
+        "tabular_worsening_persistence_spearman": 0.3438,
+        "tabular_worsening_persistence_p": 0.0044,
+        "fy2025_office_mae_pt_fy24_prior_office_rate": 4.08,
+        "fy2025_office_rank_spearman_photo_only": 0.391,
+        "fy2025_office_rank_p_photo_only": 0.00107,
+        "fy2025_office_mae_pt_photo_only": 18.37,
+        "fy2025_office_rank_spearman_fy24_office_ipw": 0.5349,
+        "fy2025_office_rank_p_fy24_office_ipw": 0.0,
+        "fy2025_office_mae_pt_fy24_office_ipw": 5.26,
+        "fy2025_office_rank_perm_p_fy24_office_ipw": 0.0005,
+        "fy2025_office_rank_within_region_perm_p_fy24_office_ipw": 0.1435,
+        "fy2025_office_rank_boot_95ci_fy24_office_ipw": [
+          0.338,
+          0.6827
+        ],
+        "fy2025_office_rank_delta_over_photo_fy24_office_ipw": 0.1439,
+        "fy2025_office_rank_delta_over_photo_boot_95ci_fy24_office_ipw": [
+          -0.0521,
+          0.3466
+        ],
+        "leave_one_office_out_ipw_rank_range": [
+          0.5147,
+          0.5741
+        ],
+        "fy2025_office_rank_spearman_fy24_regional_ipw": 0.5468,
+        "fy2025_office_rank_p_fy24_regional_ipw": 0.0,
+        "fy2025_office_mae_pt_fy24_regional_ipw": 9.37,
+        "fy2025_office_rank_spearman_fy24_loo_regional_ipw": 0.5362,
+        "fy2025_office_rank_p_fy24_loo_regional_ipw": 0.0,
+        "fy2025_office_mae_pt_fy24_loo_regional_ipw": 9.75,
+        "fy2025_office_rank_perm_p_fy24_loo_regional_ipw": 0.0046,
+        "fy2025_office_rank_boot_95ci_fy24_loo_regional_ipw": [
+          0.3488,
+          0.6838
+        ],
+        "fy2025_office_rank_delta_over_photo_fy24_loo_regional_ipw": 0.1452,
+        "fy2025_office_rank_delta_over_photo_boot_95ci_fy24_loo_regional_ipw": [
+          -0.0113,
+          0.3243
+        ],
+        "leave_one_office_out_loo_regional_ipw_rank_range": [
+          0.5161,
+          0.5723
         ]
       },
       "by_damage_type_min10": {
         "corrosion": {
-          "offices_evaluated": 39,
-          "fy2024_bridges_bcd": 752,
-          "fy2025_bridges_bcd": 1182,
-          "unchanged_pair_persistence_spearman": 0.6353,
-          "unchanged_pair_persistence_p": 1e-05,
+          "offices_evaluated": 56,
+          "regions_represented": 9,
+          "offices_by_region": {
+            "Chubu": 7,
+            "Chugoku": 5,
+            "Hokkaido": 17,
+            "Hokuriku": 3,
+            "Kinki": 9,
+            "Kyushu": 4,
+            "Okinawa": 2,
+            "Shikoku": 6,
+            "Tohoku": 3
+          },
+          "fy2024_bridges_bcd": 841,
+          "fy2025_bridges_bcd": 1601,
+          "fy2025_damages_bcd_evaluated": 32659,
+          "fy2025_paired_bcd_evaluated": 5875,
+          "unchanged_pair_persistence_spearman": 0.6942,
+          "unchanged_pair_persistence_p": 0.0,
           "unchanged_pair_persistence_perm_p": 0.0,
           "unchanged_pair_persistence_boot_95ci": [
-            0.3795,
-            0.8023
+            0.5044,
+            0.8185
           ],
-          "unchanged_pair_persistence_pearson": 0.7819,
-          "within_region_office_demeaned_spearman": 0.568,
-          "within_region_office_permutation_p": 0.0112,
+          "unchanged_pair_persistence_pearson": 0.8207,
+          "within_region_office_demeaned_spearman": 0.7627,
+          "within_region_office_permutation_p": 0.0,
           "leave_one_office_out_persistence_range": [
-            0.6061,
-            0.6723
+            0.6787,
+            0.7185
           ],
-          "tabular_worsening_persistence_spearman": 0.0332,
-          "tabular_worsening_persistence_p": 0.84079,
-          "fy2025_office_rank_spearman_photo_only": 0.7274,
+          "tabular_worsening_persistence_spearman": 0.0438,
+          "tabular_worsening_persistence_p": 0.74878,
+          "fy2025_office_mae_pt_fy24_prior_office_rate": 6.08,
+          "fy2025_office_rank_spearman_photo_only": 0.6128,
           "fy2025_office_rank_p_photo_only": 0.0,
-          "fy2025_office_rank_spearman_fy24_office_ipw": 0.7053,
+          "fy2025_office_mae_pt_photo_only": 21.47,
+          "fy2025_office_rank_spearman_fy24_office_ipw": 0.6578,
           "fy2025_office_rank_p_fy24_office_ipw": 0.0,
-          "fy2025_office_rank_perm_p_fy24_office_ipw": 0.0751,
+          "fy2025_office_mae_pt_fy24_office_ipw": 9.25,
+          "fy2025_office_rank_perm_p_fy24_office_ipw": 0.0186,
+          "fy2025_office_rank_within_region_perm_p_fy24_office_ipw": 0.0773,
           "fy2025_office_rank_boot_95ci_fy24_office_ipw": [
-            0.487,
-            0.8399
+            0.4701,
+            0.7933
+          ],
+          "fy2025_office_rank_delta_over_photo_fy24_office_ipw": 0.045,
+          "fy2025_office_rank_delta_over_photo_boot_95ci_fy24_office_ipw": [
+            -0.0899,
+            0.182
           ],
           "leave_one_office_out_ipw_rank_range": [
-            0.6866,
-            0.7406
+            0.6424,
+            0.6908
+          ],
+          "fy2025_office_rank_spearman_fy24_regional_ipw": 0.6024,
+          "fy2025_office_rank_p_fy24_regional_ipw": 0.0,
+          "fy2025_office_mae_pt_fy24_regional_ipw": 13.1,
+          "fy2025_office_rank_spearman_fy24_loo_regional_ipw": 0.6116,
+          "fy2025_office_rank_p_fy24_loo_regional_ipw": 0.0,
+          "fy2025_office_mae_pt_fy24_loo_regional_ipw": 13.52,
+          "fy2025_office_rank_perm_p_fy24_loo_regional_ipw": 0.2643,
+          "fy2025_office_rank_boot_95ci_fy24_loo_regional_ipw": [
+            0.4017,
+            0.7749
+          ],
+          "fy2025_office_rank_delta_over_photo_fy24_loo_regional_ipw": -0.0012,
+          "fy2025_office_rank_delta_over_photo_boot_95ci_fy24_loo_regional_ipw": [
+            -0.0861,
+            0.0903
+          ],
+          "leave_one_office_out_loo_regional_ipw_rank_range": [
+            0.5936,
+            0.6616
           ]
         },
         "cracking": {
-          "offices_evaluated": 36,
-          "fy2024_bridges_bcd": 690,
-          "fy2025_bridges_bcd": 922,
-          "unchanged_pair_persistence_spearman": 0.5965,
-          "unchanged_pair_persistence_p": 0.00012,
-          "unchanged_pair_persistence_perm_p": 0.0002,
+          "offices_evaluated": 47,
+          "regions_represented": 9,
+          "offices_by_region": {
+            "Chubu": 5,
+            "Chugoku": 6,
+            "Hokkaido": 11,
+            "Hokuriku": 4,
+            "Kinki": 8,
+            "Kyushu": 7,
+            "Okinawa": 2,
+            "Shikoku": 3,
+            "Tohoku": 1
+          },
+          "fy2024_bridges_bcd": 761,
+          "fy2025_bridges_bcd": 1289,
+          "fy2025_damages_bcd_evaluated": 10761,
+          "fy2025_paired_bcd_evaluated": 2116,
+          "unchanged_pair_persistence_spearman": 0.6834,
+          "unchanged_pair_persistence_p": 0.0,
+          "unchanged_pair_persistence_perm_p": 0.0,
           "unchanged_pair_persistence_boot_95ci": [
-            0.2664,
-            0.8124
+            0.4298,
+            0.8422
           ],
-          "unchanged_pair_persistence_pearson": 0.7072,
-          "within_region_office_demeaned_spearman": 0.4916,
-          "within_region_office_permutation_p": 0.015,
+          "unchanged_pair_persistence_pearson": 0.8578,
+          "within_region_office_demeaned_spearman": 0.7452,
+          "within_region_office_permutation_p": 0.0002,
           "leave_one_office_out_persistence_range": [
-            0.5624,
-            0.6575
+            0.6626,
+            0.7268
           ],
-          "tabular_worsening_persistence_spearman": 0.2389,
-          "tabular_worsening_persistence_p": 0.16051,
-          "fy2025_office_rank_spearman_photo_only": 0.6233,
-          "fy2025_office_rank_p_photo_only": 5e-05,
-          "fy2025_office_rank_spearman_fy24_office_ipw": 0.6727,
-          "fy2025_office_rank_p_fy24_office_ipw": 1e-05,
-          "fy2025_office_rank_perm_p_fy24_office_ipw": 0.0158,
+          "tabular_worsening_persistence_spearman": 0.3138,
+          "tabular_worsening_persistence_p": 0.0317,
+          "fy2025_office_mae_pt_fy24_prior_office_rate": 5.05,
+          "fy2025_office_rank_spearman_photo_only": 0.6547,
+          "fy2025_office_rank_p_photo_only": 0.0,
+          "fy2025_office_mae_pt_photo_only": 17.87,
+          "fy2025_office_rank_spearman_fy24_office_ipw": 0.6802,
+          "fy2025_office_rank_p_fy24_office_ipw": 0.0,
+          "fy2025_office_mae_pt_fy24_office_ipw": 8.2,
+          "fy2025_office_rank_perm_p_fy24_office_ipw": 0.0169,
+          "fy2025_office_rank_within_region_perm_p_fy24_office_ipw": 0.7148,
           "fy2025_office_rank_boot_95ci_fy24_office_ipw": [
-            0.4268,
-            0.8358
+            0.4644,
+            0.8269
+          ],
+          "fy2025_office_rank_delta_over_photo_fy24_office_ipw": 0.0255,
+          "fy2025_office_rank_delta_over_photo_boot_95ci_fy24_office_ipw": [
+            -0.1735,
+            0.2179
           ],
           "leave_one_office_out_ipw_rank_range": [
-            0.6471,
-            0.7232
+            0.6606,
+            0.7222
+          ],
+          "fy2025_office_rank_spearman_fy24_regional_ipw": 0.7807,
+          "fy2025_office_rank_p_fy24_regional_ipw": 0.0,
+          "fy2025_office_mae_pt_fy24_regional_ipw": 7.48,
+          "fy2025_office_rank_spearman_fy24_loo_regional_ipw": 0.7555,
+          "fy2025_office_rank_p_fy24_loo_regional_ipw": 0.0,
+          "fy2025_office_mae_pt_fy24_loo_regional_ipw": 7.43,
+          "fy2025_office_rank_perm_p_fy24_loo_regional_ipw": 0.0165,
+          "fy2025_office_rank_boot_95ci_fy24_loo_regional_ipw": [
+            0.5953,
+            0.8513
+          ],
+          "fy2025_office_rank_delta_over_photo_fy24_loo_regional_ipw": 0.1008,
+          "fy2025_office_rank_delta_over_photo_boot_95ci_fy24_loo_regional_ipw": [
+            -0.0437,
+            0.2716
+          ],
+          "leave_one_office_out_loo_regional_ipw_rank_range": [
+            0.7392,
+            0.784
           ]
         }
       },
       "by_prior_grade_min10": {
         "b": {
-          "offices_evaluated": 33,
-          "fy2024_bridges_bcd": 651,
-          "fy2025_bridges_bcd": 1052,
-          "unchanged_pair_persistence_spearman": 0.5662,
-          "unchanged_pair_persistence_p": 0.00059,
-          "unchanged_pair_persistence_perm_p": 0.0003,
+          "offices_evaluated": 47,
+          "regions_represented": 9,
+          "offices_by_region": {
+            "Chubu": 5,
+            "Chugoku": 4,
+            "Hokkaido": 14,
+            "Hokuriku": 1,
+            "Kinki": 7,
+            "Kyushu": 6,
+            "Okinawa": 2,
+            "Shikoku": 6,
+            "Tohoku": 2
+          },
+          "fy2024_bridges_bcd": 725,
+          "fy2025_bridges_bcd": 1401,
+          "fy2025_damages_bcd_evaluated": 22106,
+          "fy2025_paired_bcd_evaluated": 4979,
+          "unchanged_pair_persistence_spearman": 0.6571,
+          "unchanged_pair_persistence_p": 0.0,
+          "unchanged_pair_persistence_perm_p": 0.0,
           "unchanged_pair_persistence_boot_95ci": [
-            0.2251,
-            0.7949
+            0.4226,
+            0.8154
           ],
-          "unchanged_pair_persistence_pearson": 0.7556,
-          "within_region_office_demeaned_spearman": 0.5329,
-          "within_region_office_permutation_p": 0.025,
+          "unchanged_pair_persistence_pearson": 0.8223,
+          "within_region_office_demeaned_spearman": 0.7773,
+          "within_region_office_permutation_p": 0.0,
           "leave_one_office_out_persistence_range": [
-            0.5267,
-            0.6472
+            0.638,
+            0.7151
           ],
-          "tabular_worsening_persistence_spearman": 0.2597,
-          "tabular_worsening_persistence_p": 0.14437,
-          "fy2025_office_rank_spearman_photo_only": 0.4317,
-          "fy2025_office_rank_p_photo_only": 0.01212,
-          "fy2025_office_rank_spearman_fy24_office_ipw": 0.4535,
-          "fy2025_office_rank_p_fy24_office_ipw": 0.00804,
-          "fy2025_office_rank_perm_p_fy24_office_ipw": 0.0556,
+          "tabular_worsening_persistence_spearman": 0.3001,
+          "tabular_worsening_persistence_p": 0.04042,
+          "fy2025_office_mae_pt_fy24_prior_office_rate": 7.44,
+          "fy2025_office_rank_spearman_photo_only": 0.4354,
+          "fy2025_office_rank_p_photo_only": 0.00222,
+          "fy2025_office_mae_pt_photo_only": 33.38,
+          "fy2025_office_rank_spearman_fy24_office_ipw": 0.4647,
+          "fy2025_office_rank_p_fy24_office_ipw": 0.001,
+          "fy2025_office_mae_pt_fy24_office_ipw": 19.04,
+          "fy2025_office_rank_perm_p_fy24_office_ipw": 0.1144,
+          "fy2025_office_rank_within_region_perm_p_fy24_office_ipw": 0.5854,
           "fy2025_office_rank_boot_95ci_fy24_office_ipw": [
-            0.069,
-            0.7259
+            0.1748,
+            0.6805
+          ],
+          "fy2025_office_rank_delta_over_photo_fy24_office_ipw": 0.0293,
+          "fy2025_office_rank_delta_over_photo_boot_95ci_fy24_office_ipw": [
+            -0.1686,
+            0.232
           ],
           "leave_one_office_out_ipw_rank_range": [
-            0.4012,
-            0.5131
+            0.4296,
+            0.5074
+          ],
+          "fy2025_office_rank_spearman_fy24_regional_ipw": 0.4667,
+          "fy2025_office_rank_p_fy24_regional_ipw": 0.00094,
+          "fy2025_office_mae_pt_fy24_regional_ipw": 24.08,
+          "fy2025_office_rank_spearman_fy24_loo_regional_ipw": 0.4776,
+          "fy2025_office_rank_p_fy24_loo_regional_ipw": 0.00069,
+          "fy2025_office_mae_pt_fy24_loo_regional_ipw": 24.83,
+          "fy2025_office_rank_perm_p_fy24_loo_regional_ipw": 0.2347,
+          "fy2025_office_rank_boot_95ci_fy24_loo_regional_ipw": [
+            0.1824,
+            0.7054
+          ],
+          "fy2025_office_rank_delta_over_photo_fy24_loo_regional_ipw": 0.0422,
+          "fy2025_office_rank_delta_over_photo_boot_95ci_fy24_loo_regional_ipw": [
+            -0.1077,
+            0.2029
+          ],
+          "leave_one_office_out_loo_regional_ipw_rank_range": [
+            0.4433,
+            0.5434
           ]
         },
         "c": {
-          "offices_evaluated": 46,
-          "fy2024_bridges_bcd": 841,
-          "fy2025_bridges_bcd": 1292,
-          "unchanged_pair_persistence_spearman": 0.5753,
-          "unchanged_pair_persistence_p": 3e-05,
-          "unchanged_pair_persistence_perm_p": 0.0001,
+          "offices_evaluated": 68,
+          "regions_represented": 9,
+          "offices_by_region": {
+            "Chubu": 10,
+            "Chugoku": 6,
+            "Hokkaido": 22,
+            "Hokuriku": 4,
+            "Kinki": 6,
+            "Kyushu": 9,
+            "Okinawa": 2,
+            "Shikoku": 6,
+            "Tohoku": 3
+          },
+          "fy2024_bridges_bcd": 962,
+          "fy2025_bridges_bcd": 1897,
+          "fy2025_damages_bcd_evaluated": 21491,
+          "fy2025_paired_bcd_evaluated": 3692,
+          "unchanged_pair_persistence_spearman": 0.6081,
+          "unchanged_pair_persistence_p": 0.0,
+          "unchanged_pair_persistence_perm_p": 0.0,
           "unchanged_pair_persistence_boot_95ci": [
-            0.275,
-            0.7996
+            0.3882,
+            0.7733
           ],
-          "unchanged_pair_persistence_pearson": 0.7034,
-          "within_region_office_demeaned_spearman": 0.5861,
-          "within_region_office_permutation_p": 0.0028,
+          "unchanged_pair_persistence_pearson": 0.791,
+          "within_region_office_demeaned_spearman": 0.6908,
+          "within_region_office_permutation_p": 0.0,
           "leave_one_office_out_persistence_range": [
-            0.5471,
-            0.6632
+            0.5908,
+            0.6521
           ],
-          "tabular_worsening_persistence_spearman": 0.2964,
-          "tabular_worsening_persistence_p": 0.04548,
-          "fy2025_office_rank_spearman_photo_only": 0.3636,
-          "fy2025_office_rank_p_photo_only": 0.013,
-          "fy2025_office_rank_spearman_fy24_office_ipw": 0.4969,
-          "fy2025_office_rank_p_fy24_office_ipw": 0.00044,
+          "tabular_worsening_persistence_spearman": 0.2881,
+          "tabular_worsening_persistence_p": 0.01721,
+          "fy2025_office_mae_pt_fy24_prior_office_rate": 5.92,
+          "fy2025_office_rank_spearman_photo_only": 0.3996,
+          "fy2025_office_rank_p_photo_only": 0.00074,
+          "fy2025_office_mae_pt_photo_only": 20.33,
+          "fy2025_office_rank_spearman_fy24_office_ipw": 0.5264,
+          "fy2025_office_rank_p_fy24_office_ipw": 0.0,
+          "fy2025_office_mae_pt_fy24_office_ipw": 6.31,
           "fy2025_office_rank_perm_p_fy24_office_ipw": 0.0002,
+          "fy2025_office_rank_within_region_perm_p_fy24_office_ipw": 0.0475,
           "fy2025_office_rank_boot_95ci_fy24_office_ipw": [
-            0.1902,
-            0.7416
+            0.3072,
+            0.7057
+          ],
+          "fy2025_office_rank_delta_over_photo_fy24_office_ipw": 0.1268,
+          "fy2025_office_rank_delta_over_photo_boot_95ci_fy24_office_ipw": [
+            -0.0128,
+            0.2774
           ],
           "leave_one_office_out_ipw_rank_range": [
-            0.4712,
-            0.5813
+            0.5052,
+            0.5788
+          ],
+          "fy2025_office_rank_spearman_fy24_regional_ipw": 0.4873,
+          "fy2025_office_rank_p_fy24_regional_ipw": 3e-05,
+          "fy2025_office_mae_pt_fy24_regional_ipw": 10.69,
+          "fy2025_office_rank_spearman_fy24_loo_regional_ipw": 0.4862,
+          "fy2025_office_rank_p_fy24_loo_regional_ipw": 3e-05,
+          "fy2025_office_mae_pt_fy24_loo_regional_ipw": 10.93,
+          "fy2025_office_rank_perm_p_fy24_loo_regional_ipw": 0.0135,
+          "fy2025_office_rank_boot_95ci_fy24_loo_regional_ipw": [
+            0.2578,
+            0.6736
+          ],
+          "fy2025_office_rank_delta_over_photo_fy24_loo_regional_ipw": 0.0866,
+          "fy2025_office_rank_delta_over_photo_boot_95ci_fy24_loo_regional_ipw": [
+            -0.0319,
+            0.2123
+          ],
+          "leave_one_office_out_loo_regional_ipw_rank_range": [
+            0.4638,
+            0.5367
           ]
         }
       }

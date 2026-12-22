@@ -1868,23 +1868,34 @@ def analyse_national_office_cross_year_persistence(
     offices = list(office_doc.get("offices") or [])
 
     def eval_slice(dtype: str, grades: tuple[str, ...], req_same: int, req_p25: int) -> dict[str, Any]:
-        # Global FY2024 marginal pairing probabilities for empirical-Bayes shrinkage
+        # Global and regional FY2024 marginal pairing probabilities for empirical-Bayes shrinkage
         nat_m24: dict[str, float] = {}
+        reg_c24: dict[str, dict[str, int]] = defaultdict(lambda: {"worse": 0, "same": 0, "better": 0})
+        reg_d24: dict[str, dict[str, int]] = defaultdict(lambda: {"worse": 0, "same": 0, "better": 0})
         for ch in ("worse", "same", "better"):
-            cp = sum(
-                r.get("fy2024", {}).get(dtype, {}).get(ch, {}).get(g, {}).get(field, 0)
-                for r in offices
-                for g in grades
-            )
-            cd = sum(
-                r.get("fy2024", {}).get(dtype, {}).get(ch, {}).get(g, {}).get("damages", 0)
-                for r in offices
-                for g in grades
-            )
+            cp = 0
+            cd = 0
+            for r in offices:
+                rg = str(r["region"])
+                c_r = sum(r.get("fy2024", {}).get(dtype, {}).get(ch, {}).get(g, {}).get(field, 0) for g in grades)
+                d_r = sum(r.get("fy2024", {}).get(dtype, {}).get(ch, {}).get(g, {}).get("damages", 0) for g in grades)
+                cp += c_r
+                cd += d_r
+                reg_c24[rg][ch] += c_r
+                reg_d24[rg][ch] += d_r
             nat_m24[ch] = (cp + 0.5) / (cd + 1.0)
 
+        all_reg_names = sorted(reg_d24.keys())
+        reg_probs24_all: dict[str, dict[str, float]] = {
+            rg: {
+                ch: (reg_c24[rg][ch] + 10.0 * nat_m24[ch]) / (reg_d24[rg][ch] + 10.0)
+                for ch in ("worse", "same", "better")
+            }
+            for rg in all_reg_names
+        }
+
         rows_e = []
-        b24_sum = b25_sum = 0
+        b24_sum = b25_sum = t25_sum = p25_sum = 0
         for r in offices:
             d24 = r.get("fy2024", {}).get(dtype, {})
             d25 = r.get("fy2025", {}).get(dtype, {})
@@ -1897,34 +1908,51 @@ def analyse_national_office_cross_year_persistence(
             )
             if s24_d < req_same or s25_d < req_same or p25_tot < req_p25:
                 continue
+            rg = str(r["region"])
             b24_sum += int(r.get("fy2024_bridges_bcd", 0))
             b25_sum += int(r.get("fy2025_bridges_bcd", 0))
             s24_p = sum(d24.get("same", {}).get(g, {}).get(field, 0) for g in grades)
             s25_p = sum(d25.get("same", {}).get(g, {}).get(field, 0) for g in grades)
             t24_d = sum(d24.get(ch, {}).get(g, {}).get("damages", 0) for ch in ("worse", "same", "better") for g in grades)
             t25_d = sum(d25.get(ch, {}).get(g, {}).get("damages", 0) for ch in ("worse", "same", "better") for g in grades)
+            t25_sum += t25_d
+            p25_sum += p25_tot
             w24_d = sum(d24.get("worse", {}).get(g, {}).get("damages", 0) for g in grades)
             w25_d = sum(d25.get("worse", {}).get(g, {}).get("damages", 0) for g in grades)
             w25_p = sum(d25.get("worse", {}).get(g, {}).get(field, 0) for g in grades)
 
             probs24 = {}
+            loo_reg_probs24 = {}
             p25_by_ch = {}
             for ch in ("worse", "same", "better"):
                 rc = sum(d24.get(ch, {}).get(g, {}).get(field, 0) for g in grades)
                 rd = sum(d24.get(ch, {}).get(g, {}).get("damages", 0) for g in grades)
                 probs24[ch] = (rc + 10.0 * nat_m24[ch]) / (rd + 10.0)
+                loo_c = max(reg_c24[rg][ch] - rc, 0)
+                loo_d = max(reg_d24[rg][ch] - rd, 0)
+                loo_reg_probs24[ch] = (loo_c + 10.0 * nat_m24[ch]) / (loo_d + 10.0)
                 p25_by_ch[ch] = sum(d25.get(ch, {}).get(g, {}).get(field, 0) for g in grades)
-            ests = {ch: p25_by_ch[ch] / max(probs24[ch], 1e-4) for ch in ("worse", "same", "better")}
-            ipw_w = ests["worse"] / sum(ests.values()) if sum(ests.values()) > 0 else 0.0
+
+            def _ipw_est(pr_map: Mapping[str, float]) -> float:
+                es = {ch: p25_by_ch[ch] / max(pr_map[ch], 1e-4) for ch in ("worse", "same", "better")}
+                tot_es = sum(es.values())
+                return es["worse"] / tot_es if tot_es > 0 else 0.0
+
+            ipw_w = _ipw_est(probs24)
+            ipw_reg_w = _ipw_est(reg_probs24_all[rg])
+            ipw_loo_reg_w = _ipw_est(loo_reg_probs24)
             rows_e.append({
-                "region": str(r["region"]),
+                "region": rg,
                 "u24": s24_p / s24_d,
                 "u25": s25_p / s25_d,
                 "tw24": w24_d / t24_d if t24_d else 0.0,
                 "tw25": w25_d / t25_d if t25_d else 0.0,
                 "nv25": w25_p / p25_tot if p25_tot else 0.0,
                 "ipw25": ipw_w,
+                "ipw_reg25": ipw_reg_w,
+                "ipw_loo_reg25": ipw_loo_reg_w,
                 "probs24": probs24,
+                "loo_reg_probs24": loo_reg_probs24,
                 "p25_by_ch": p25_by_ch,
             })
 
@@ -1938,6 +1966,8 @@ def analyse_national_office_cross_year_persistence(
         tw25 = np.array([x["tw25"] for x in rows_e])
         nv25 = np.array([x["nv25"] for x in rows_e])
         ipw25 = np.array([x["ipw25"] for x in rows_e])
+        ipw_reg25 = np.array([x["ipw_reg25"] for x in rows_e])
+        ipw_loo_reg25 = np.array([x["ipw_loo_reg25"] for x in rows_e])
         regs = [x["region"] for x in rows_e]
 
         u_rho, u_p = _safe_corr(spearmanr, u24, u25)
@@ -1945,6 +1975,8 @@ def analyse_national_office_cross_year_persistence(
         tw_rho, tw_p = _safe_corr(spearmanr, tw24, tw25)
         nv_rho, nv_p = _safe_corr(spearmanr, tw25, nv25)
         ipw_rho, ipw_p = _safe_corr(spearmanr, tw25, ipw25)
+        reg_ipw_rho, reg_ipw_p = _safe_corr(spearmanr, tw25, ipw_reg25)
+        loo_reg_rho, loo_reg_p = _safe_corr(spearmanr, tw25, ipw_loo_reg25)
 
         # Within-region office-demeaned persistence + within-region office-label permutation test
         reg_idx: dict[str, list[int]] = defaultdict(list)
@@ -1954,17 +1986,19 @@ def analyse_national_office_cross_year_persistence(
         du25 = np.array([u25[i] - float(np.mean(u25[reg_idx[regs[i]]])) for i in range(n_off)])
         wr_rho, _ = _safe_corr(spearmanr, du24, du25)
 
+        eval_reg_names = sorted(reg_idx.keys())
         rng = np.random.default_rng(0)
         perm_u_ge = 0
         perm_wr_ge = 0
         perm_ipw_ge = 0
+        perm_ipw_wr_ge = 0
+        perm_loo_reg_ge = 0
         for _ in range(n_perm):
-            # Permute FY2024 office profiles across all offices (and separately within each region)
+            # Permute FY2024 office profiles across all offices
             p_all = rng.permutation(n_off)
             r_pa, _ = _safe_corr(spearmanr, u24[p_all], u25)
             if r_pa is not None and u_rho is not None and r_pa >= u_rho - 1e-12:
                 perm_u_ge += 1
-            # Permute FY2024 pairing models across offices for IPW test
             ipw_perm = np.zeros(n_off, dtype=np.float64)
             for i25 in range(n_off):
                 pr24 = rows_e[int(p_all[i25])]["probs24"]
@@ -1974,7 +2008,7 @@ def analyse_national_office_cross_year_persistence(
             r_ip, _ = _safe_corr(spearmanr, tw25, ipw_perm)
             if r_ip is not None and ipw_rho is not None and r_ip >= ipw_rho - 1e-12:
                 perm_ipw_ge += 1
-            # Within-region permutation
+            # Within-region office-label permutation (both for pairing persistence and office IPW)
             p_wr = np.arange(n_off)
             for idxs in reg_idx.values():
                 if len(idxs) > 1:
@@ -1982,56 +2016,111 @@ def analyse_national_office_cross_year_persistence(
             r_w, _ = _safe_corr(spearmanr, du24[p_wr], du25)
             if r_w is not None and wr_rho is not None and r_w >= wr_rho - 1e-12:
                 perm_wr_ge += 1
+            ipw_wr_perm = np.zeros(n_off, dtype=np.float64)
+            for i25 in range(n_off):
+                pr24 = rows_e[int(p_wr[i25])]["probs24"]
+                p25c = rows_e[i25]["p25_by_ch"]
+                es = {ch: p25c[ch] / max(pr24[ch], 1e-4) for ch in ("worse", "same", "better")}
+                ipw_wr_perm[i25] = es["worse"] / sum(es.values()) if sum(es.values()) > 0 else 0.0
+            r_ip_wr, _ = _safe_corr(spearmanr, tw25, ipw_wr_perm)
+            if r_ip_wr is not None and ipw_rho is not None and r_ip_wr >= ipw_rho - 1e-12:
+                perm_ipw_wr_ge += 1
+            # Regional-habit permutation across regions for leave-one-office-out regional IPW
+            shuf_regs = rng.permutation(eval_reg_names)
+            reg_map_perm = {orig_r: str(new_r) for orig_r, new_r in zip(eval_reg_names, shuf_regs, strict=True)}
+            loo_perm = np.zeros(n_off, dtype=np.float64)
+            for i25 in range(n_off):
+                mapped_r = reg_map_perm[regs[i25]]
+                pr_reg = rows_e[i25]["loo_reg_probs24"] if mapped_r == regs[i25] else reg_probs24_all[mapped_r]
+                p25c = rows_e[i25]["p25_by_ch"]
+                es = {ch: p25c[ch] / max(pr_reg[ch], 1e-4) for ch in ("worse", "same", "better")}
+                loo_perm[i25] = es["worse"] / sum(es.values()) if sum(es.values()) > 0 else 0.0
+            r_lp, _ = _safe_corr(spearmanr, tw25, loo_perm)
+            if r_lp is not None and loo_reg_rho is not None and r_lp >= loo_reg_rho - 1e-12:
+                perm_loo_reg_ge += 1
 
         # Office-cluster bootstrap 95% intervals
-        boot_u, boot_ipw = [], []
+        boot_u, boot_ipw, boot_loo_reg, boot_d_off, boot_d_loo = [], [], [], [], []
         for _ in range(n_boot):
             bi = rng.integers(0, n_off, size=n_off)
             bu, _ = _safe_corr(spearmanr, u24[bi], u25[bi])
+            bnv, _ = _safe_corr(spearmanr, tw25[bi], nv25[bi])
             bip, _ = _safe_corr(spearmanr, tw25[bi], ipw25[bi])
+            bloo, _ = _safe_corr(spearmanr, tw25[bi], ipw_loo_reg25[bi])
             if bu is not None:
                 boot_u.append(bu)
             if bip is not None:
                 boot_ipw.append(bip)
+            if bloo is not None:
+                boot_loo_reg.append(bloo)
+            if bip is not None and bnv is not None:
+                boot_d_off.append(bip - bnv)
+            if bloo is not None and bnv is not None:
+                boot_d_loo.append(bloo - bnv)
 
         # Leave-one-office-out stability
-        looo_u, looo_ipw = [], []
+        looo_u, looo_ipw, looo_loo_reg = [], [], []
         for drop_i in range(n_off):
             keep = [k for k in range(n_off) if k != drop_i]
             lu, _ = _safe_corr(spearmanr, u24[keep], u25[keep])
             li, _ = _safe_corr(spearmanr, tw25[keep], ipw25[keep])
+            lr, _ = _safe_corr(spearmanr, tw25[keep], ipw_loo_reg25[keep])
             if lu is not None:
                 looo_u.append(lu)
             if li is not None:
                 looo_ipw.append(li)
+            if lr is not None:
+                looo_loo_reg.append(lr)
+
+        def _q95(vals: list[float]) -> list[float] | None:
+            return [round(float(np.quantile(vals, 0.025)), 4), round(float(np.quantile(vals, 0.975)), 4)] if vals else None
 
         return {
             "offices_evaluated": n_off,
+            "regions_represented": len(reg_idx),
+            "offices_by_region": {k: len(reg_idx[k]) for k in sorted(reg_idx)},
             "fy2024_bridges_bcd": b24_sum,
             "fy2025_bridges_bcd": b25_sum,
+            "fy2025_damages_bcd_evaluated": t25_sum,
+            "fy2025_paired_bcd_evaluated": p25_sum,
             "unchanged_pair_persistence_spearman": u_rho,
             "unchanged_pair_persistence_p": u_p,
             "unchanged_pair_persistence_perm_p": round(perm_u_ge / n_perm, 5),
-            "unchanged_pair_persistence_boot_95ci": (
-                [round(float(np.quantile(boot_u, 0.025)), 4), round(float(np.quantile(boot_u, 0.975)), 4)]
-                if boot_u else None
-            ),
+            "unchanged_pair_persistence_boot_95ci": _q95(boot_u),
             "unchanged_pair_persistence_pearson": u_r,
             "within_region_office_demeaned_spearman": wr_rho,
             "within_region_office_permutation_p": round(perm_wr_ge / n_perm, 5),
             "leave_one_office_out_persistence_range": [min(looo_u), max(looo_u)] if looo_u else None,
             "tabular_worsening_persistence_spearman": tw_rho,
             "tabular_worsening_persistence_p": tw_p,
+            "fy2025_office_mae_pt_fy24_prior_office_rate": round(float(100 * np.mean(np.abs(tw25 - tw24))), 2),
             "fy2025_office_rank_spearman_photo_only": nv_rho,
             "fy2025_office_rank_p_photo_only": nv_p,
+            "fy2025_office_mae_pt_photo_only": round(float(100 * np.mean(np.abs(tw25 - nv25))), 2),
             "fy2025_office_rank_spearman_fy24_office_ipw": ipw_rho,
             "fy2025_office_rank_p_fy24_office_ipw": ipw_p,
+            "fy2025_office_mae_pt_fy24_office_ipw": round(float(100 * np.mean(np.abs(tw25 - ipw25))), 2),
             "fy2025_office_rank_perm_p_fy24_office_ipw": round(perm_ipw_ge / n_perm, 5),
-            "fy2025_office_rank_boot_95ci_fy24_office_ipw": (
-                [round(float(np.quantile(boot_ipw, 0.025)), 4), round(float(np.quantile(boot_ipw, 0.975)), 4)]
-                if boot_ipw else None
+            "fy2025_office_rank_within_region_perm_p_fy24_office_ipw": round(perm_ipw_wr_ge / n_perm, 5),
+            "fy2025_office_rank_boot_95ci_fy24_office_ipw": _q95(boot_ipw),
+            "fy2025_office_rank_delta_over_photo_fy24_office_ipw": (
+                round(ipw_rho - nv_rho, 4) if ipw_rho is not None and nv_rho is not None else None
             ),
+            "fy2025_office_rank_delta_over_photo_boot_95ci_fy24_office_ipw": _q95(boot_d_off),
             "leave_one_office_out_ipw_rank_range": [min(looo_ipw), max(looo_ipw)] if looo_ipw else None,
+            "fy2025_office_rank_spearman_fy24_regional_ipw": reg_ipw_rho,
+            "fy2025_office_rank_p_fy24_regional_ipw": reg_ipw_p,
+            "fy2025_office_mae_pt_fy24_regional_ipw": round(float(100 * np.mean(np.abs(tw25 - ipw_reg25))), 2),
+            "fy2025_office_rank_spearman_fy24_loo_regional_ipw": loo_reg_rho,
+            "fy2025_office_rank_p_fy24_loo_regional_ipw": loo_reg_p,
+            "fy2025_office_mae_pt_fy24_loo_regional_ipw": round(float(100 * np.mean(np.abs(tw25 - ipw_loo_reg25))), 2),
+            "fy2025_office_rank_perm_p_fy24_loo_regional_ipw": round(perm_loo_reg_ge / n_perm, 5),
+            "fy2025_office_rank_boot_95ci_fy24_loo_regional_ipw": _q95(boot_loo_reg),
+            "fy2025_office_rank_delta_over_photo_fy24_loo_regional_ipw": (
+                round(loo_reg_rho - nv_rho, 4) if loo_reg_rho is not None and nv_rho is not None else None
+            ),
+            "fy2025_office_rank_delta_over_photo_boot_95ci_fy24_loo_regional_ipw": _q95(boot_d_loo),
+            "leave_one_office_out_loo_regional_ipw_rank_range": [min(looo_loo_reg), max(looo_loo_reg)] if looo_loo_reg else None,
         }
 
     return {

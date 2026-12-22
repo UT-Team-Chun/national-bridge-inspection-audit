@@ -149,6 +149,9 @@ def test_national_office_cross_year_persistence() -> None:
         {"offices": offices}, min_same=20, min_paired_fy25=5, n_perm=500, n_boot=300
     )["all_bcd_min20"]
     assert res["offices_evaluated"] == 12
+    assert res["regions_represented"] == 3
     assert res["unchanged_pair_persistence_spearman"] > 0.95
     assert res["within_region_office_demeaned_spearman"] > 0.85
     assert res["within_region_office_permutation_p"] < 0.02
+    assert "fy2025_office_rank_spearman_fy24_loo_regional_ipw" in res
+    assert "fy2025_office_rank_within_region_perm_p_fy24_office_ipw" in res

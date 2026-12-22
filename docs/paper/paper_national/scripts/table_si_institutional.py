@@ -38,7 +38,7 @@ def main() -> None:
         r"Post-test mechanistic, descriptive and sensitivity analyses.",
         r"\textbf{a}, Concrete-cracking longitudinal AUROCs (fine-tuned rater; 95\% site-unit intervals) across all pairs, zero-chalk-cue pairs ($w_1=w_0$ or width absent), written-width deltas (all and dual-width pairs, 30.3\%--44.4\%; rater 0.931 Kanto, 0.716 Chubu, 0.723 FY2024, 0.709 FY2025), and unchanged-grade pairs ($g_0=g_1$) whose chalk width grew versus repeated.",
         r"\textbf{b}, Counterfactual experiment on 900 FY2025 photographs (600 cracking, 300 corrosion): severe-grade (d/e vs b/c) AUROC on unmodified, border-cropped and chalk-suppressed cracking images, and paired width shift $\Delta_{\text{anchor}}$ (\texttt{W=0.5mm} minus \texttt{W=0.1mm}; 95\% bridge-cluster intervals).",
-        r"\textbf{c}, Within-office leave-one-bridge-out Spearman $\rho$ across 477 Kanto bridges by operational tier (raw excess and $>300$~m covariate-adjusted permutation $p$, 2,000 permutations), adjusted variance shares, and cross-year out-of-bridge persistence (FY2024 $\to$ FY2025 separate bridges across 9 regions and 51 offices, with exact $9!$ regional and 10,000 within-region office permutations and leave-one-out ranges).",
+        r"\textbf{c}, Within-office leave-one-bridge-out Spearman $\rho$ across 477 Kanto bridges by operational tier (raw excess and $>300$~m covariate-adjusted permutation $p$, 2,000 permutations), adjusted variance shares, and cross-year out-of-bridge persistence (FY2024 $\to$ FY2025 separate bridges across all 9 regions and 71 harmonized offices, with exact $9!$ regional and 10,000 within-region office permutations, leave-one-office-out regional calibration and leave-one-out ranges).",
         r"\textbf{d}, Five-year Markov mean years to severe damage (d/e) across coupling $\gamma \in \{0, 0.5, 1.0\}$ ($\pi_{\text{grade}}=\gamma\hat{\pi}$; 95\% bridge-cluster intervals), office Soundness III spread on visually severe bridges, and 746-bridge risk-ranking sensitivity.}",
         r"\label{stab:institutional}",
         r"\scriptsize",
@@ -126,8 +126,16 @@ def main() -> None:
     lines.append(
         f"Cross-year 9 regions ($1{{,}}273 \\to 2{{,}}354$ bridges) & Pairing $\\rho={nc['unchanged_pair_persistence_spearman']:.3f}$ ($p={nc['unchanged_pair_persistence_p']:.4f}$) & Rank $\\rho$: photo {nc['fy2025_rank_spearman_photo_only']:.3f}, prior {nc['fy2025_rank_spearman_fy24_prior_regional_rate']:.3f} $\\to$ IPW {nc['fy2025_rank_spearman_fy24_regional_ipw']:.3f} & $9!$ perm.\\ $p={nc['regional_assignment_perm_exact_p']:.4f}$ (LOO {nc['leave_one_region_out_spearman_min']:.3f}--{nc['leave_one_region_out_spearman_max']:.3f}) \\\\"
     )
+    p_wr_s = (
+        "$p<0.0001$"
+        if oc["within_region_office_permutation_p"] == 0
+        else f"$p={oc['within_region_office_permutation_p']:.4f}$"
+    )
     lines.append(
-        f"Cross-year 51 offices ($922 \\to 1{{,}}348$ bridges) & Pairing $\\rho={oc['unchanged_pair_persistence_spearman']:.3f}$ (within-reg.\\ $p={oc['within_region_office_permutation_p']:.4f}$) & Rank $\\rho$: photo {oc['fy2025_office_rank_spearman_photo_only']:.3f}, prior {oc['tabular_worsening_persistence_spearman']:.3f} $\\to$ IPW {oc['fy2025_office_rank_spearman_fy24_office_ipw']:.3f} & Perm.\\ $p={oc['fy2025_office_rank_perm_p_fy24_office_ipw']:.4f}$ (corr.\\ {oc_t['corrosion']['unchanged_pair_persistence_spearman']:.3f}, crack {oc_t['cracking']['unchanged_pair_persistence_spearman']:.3f}) \\\\"
+        f"Cross-year {oc['offices_evaluated']} offices (${oc['fy2024_bridges_bcd']:,} \\to {oc['fy2025_bridges_bcd']:,}$ bridges)".replace(",", "{,}")
+        + f" & Pairing $\\rho={oc['unchanged_pair_persistence_spearman']:.3f}$ (within-reg.\\ {p_wr_s})"
+        + f" & Rank $\\rho$: photo {oc['fy2025_office_rank_spearman_photo_only']:.3f} $\\to$ LOO-reg.\\ {oc['fy2025_office_rank_spearman_fy24_loo_regional_ipw']:.3f} (off.\\ {oc['fy2025_office_rank_spearman_fy24_office_ipw']:.3f})"
+        + f" & LOO-reg.\\ $p={oc['fy2025_office_rank_perm_p_fy24_loo_regional_ipw']:.4f}$ (corr.\\ {oc_t['corrosion']['unchanged_pair_persistence_spearman']:.3f}, crack {oc_t['cracking']['unchanged_pair_persistence_spearman']:.3f}) \\\\"
     )
 
     lines += [
