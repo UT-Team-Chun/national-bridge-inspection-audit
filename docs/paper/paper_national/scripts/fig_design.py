@@ -199,7 +199,7 @@ def panel_noise(ax: plt.Axes, b_tiles: tuple[np.ndarray, np.ndarray]) -> None:
 
 
 def panel_registry(ax: plt.Axes) -> None:
-    steps = [("National\narchive", "white", "0.08"), ("Finding-drafting\nvisual rater", LIGHT, "0.08"),
+    steps = [("National\narchive", "white", "0.08"), ("Frozen\nvisual rater", LIGHT, "0.08"),
              ("Sub-office &\nlot conventions", "white", "0.08"), ("Service-life &\nrepair revision", DARK, "white")]  # fmt: skip
     w, h, gap, y = 0.218, 0.22, 0.039, 0.72
     xs = [0.005 + w / 2 + (w + gap) * i for i in range(len(steps))]

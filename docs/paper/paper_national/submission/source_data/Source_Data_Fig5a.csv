@@ -5,7 +5,7 @@ n,site units or bridges and offices per row (columns)
 Generating script,docs/paper/paper_national/scripts/fig_records.py
 Input files,docs/research/measurements/p1_panel_forecast/confirm/unit.json; docs/research/measurements/national_registry/score/score.json
 Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
-Note,"Dashed reference line: 0.5, the pre-registered threshold."
+Note,"Dashed reference line: 0.5, the pre-specified threshold."
 Note,"Kanto: 12 offices (worsening, site units); nine regions: offices as printed in the row label."
 
 Row,SD estimate (tau),95% CI low,95% CI high,Site units or bridges (groups),Offices (count)

@@ -31,19 +31,19 @@ def main() -> None:
     sp = inst["soundness_and_policy_impact"]
 
     lines = [
-        r"\begin{table}[p]",
+        r"\begin{sidewaystable}[p]",
         r"\singlespacing",
         r"\centering",
         r"\caption{\textbf{Field-chalk forensics, counterfactual interventions, within-office lot structure and Markov sensitivity.}",
-        r"\textbf{a}, Concrete-cracking longitudinal AUROCs (fine-tuned rater; 95\% site-unit intervals) across all pairs, zero-chalk-cue pairs ($w_1=w_0$ or width absent), written-width deltas (30.3\%--44.4\% dual-width; rater 0.931 Kanto, 0.716 Chubu, 0.723 FY2024, 0.709 FY2025), and unchanged-grade pairs ($g_0=g_1$) with expanding versus repeated widths.",
-        r"\textbf{b}, Counterfactual experiment on 900 FY2025 images (600 cracking, 300 corrosion): severe-grade (d/e vs b/c) AUROC across unmodified, border-cropped and chalk-suppressed images, and width shift $\Delta_{\text{anchor}}$ (\texttt{W=0.5mm} minus \texttt{W=0.1mm}; 95\% bridge intervals).",
-        r"\textbf{c}, Within-office leave-one-bridge-out $\rho$ across 477 Kanto bridges ($>300$~m covariate-adjusted $p$, 2,000 permutations), variance shares, cross-year persistence (FY2024 $\to$ FY2025 across 9 regions and 71 offices, exact $9!$ and 10,000 within-region permutations, unified grade-standardized check and $\Delta\rho$ intervals), and equal-budget ($14{,}382$-pair) random retention simulations.",
-        r"\textbf{d}, Five-year Markov mean years to severe damage (d/e) across coupling $\gamma \in \{0, 0.5, 1.0\}$ ($\pi_{\text{grade}}=\gamma\hat{\pi}$; 95\% bridge intervals), covariate-standardized office tertiles (member/bridge structure, 1-km climate and bureau fixed effects), Soundness III spread, and 746-bridge ranking sensitivity.}",
+        r"\textbf{a}, Concrete-cracking AUROCs (fine-tuned rater; 95\% site-unit intervals, 1,000 bootstraps; within-region van Elteren weights nationally) across all pairs, zero-chalk-cue pairs ($w_1=w_0$ or absent), written-width optical character recognition (OCR) deltas (30.3\%--44.4\% dual-width; rater 0.931 Kanto, 0.716 Chubu, 0.723 FY2024, 0.709 FY2025), and unchanged grades ($g_0=g_1$) with expanding versus repeated widths.",
+        r"\textbf{b}, Counterfactual test on 900 FY2025 images (600 cracking, 300 corrosion; one greedy answer per image): point-estimate severe-grade (d/e vs milder) AUROC across unmodified, border-cropped and chalk-suppressed images, and width shift $\Delta_{\text{anchor}}$ (\texttt{W=0.5mm} minus \texttt{W=0.1mm}; 95\% bridge intervals, 2,000 bootstraps).",
+        r"\textbf{c}, Within-office leave-one-bridge-out $\rho$ across 477 Kanto bridges (434 in worsening, 422 in carry-over; $>300$~m adjusted $\rho$ and $p$, 2,000 permutations), variance shares, cross-year persistence (FY2024 $\to$ FY2025 across 9 regions and 71 offices, exact $9!$ and 10,000 within-region permutations, leave-one-region-out [LOO] range, grade-standardized check, $\Delta\rho$ intervals, Hokkaido bimodality), and equal-budget ($14{,}382$-pair) random retention simulations.",
+        r"\textbf{d}, Five-year Markov mean years to severe damage (d/e) across coupling $\gamma \in \{0, 0.5, 1.0\}$ ($\pi_{\text{grade}}=\gamma\hat{\pi}$; 95\% bridge intervals), covariate-standardized office tertiles and 41-office worsening correlations (structure, 1-km climate, bureau fixed effects [FE]), Soundness III spread, and 746-bridge ranking sensitivity.}",
         r"\label{stab:institutional}",
         r"\scriptsize",
-        r"\setlength{\tabcolsep}{2.5pt}",
-        r"\renewcommand{\arraystretch}{0.71}",
-        r"\begin{tabular}{>{\raggedright\arraybackslash}p{0.265\linewidth} >{\raggedright\arraybackslash}p{0.235\linewidth} >{\raggedright\arraybackslash}p{0.235\linewidth} >{\raggedright\arraybackslash}p{0.22\linewidth}}",
+        r"\setlength{\tabcolsep}{3.5pt}",
+        r"\renewcommand{\arraystretch}{0.82}",
+        r"\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\linewidth} >{\raggedright\arraybackslash}p{0.25\linewidth} >{\raggedright\arraybackslash}p{0.24\linewidth} >{\raggedright\arraybackslash}p{0.22\linewidth}}",
         r"\toprule",
         r"\multicolumn{4}{l}{\textbf{a. Longitudinal concrete-cracking forensics (AUROC, 95\% interval)}} \\",
         r"Cohort & All pairs / Zero width cue & Chalk-width OCR (all / both) & Unchanged grade, chalk grew vs equal \\",
@@ -67,13 +67,13 @@ def main() -> None:
     lines += [
         r"\midrule",
         r"\multicolumn{4}{l}{\textbf{b. Counterfactual chalk intervention on 900 FY2025 photographs}} \\",
-        r"Model & Cracking severe AUROC (\texttt{orig} / \texttt{crop} / \texttt{dechalk}) & Cracking shift $\Delta_{\text{anchor}}$ & Corrosion shift / all-photo flip rate \\",
+        r"Model & Cracking severe AUROC (\texttt{orig}/\texttt{crop}/\texttt{dechalk}) & Cracking shift $\Delta_{\text{anchor}}$ & Corrosion shift / all-photo flip rate \\",
         r"\midrule",
     ]
     raters = [
         ("E7", "Fine-tuned rater (27B)"),
         ("E14", "Reinforcement-learned rater (27B)"),
-        ("G4", "Second-family rater (Gemma 4, 31B)"),
+        ("G4", "Second-family (Gemma 4, 31B)"),
         ("Base", "Untuned base model (27B)"),
     ]
     for rk, rname in raters:
@@ -98,10 +98,11 @@ def main() -> None:
     adj_rep = hb.get("lobo_covariate_adjusted_noncolocated_measurement_repeat", {})
     adj_wor = hb.get("lobo_covariate_adjusted_noncolocated_worsening", {})
     mv_hb = hb["measurement_repeat_variance_by_grouping"]
+    wv_hb = hb["worsening_variance_by_grouping"]
     b_axes = [
         ("sub_office", f"Sub-office territory ({mv_hb['sub_office']['distinct_office_groups']} groups)"),
         ("insp_month", f"Inspection-month lot ({mv_hb['insp_month']['distinct_office_groups']} lots)"),
-        ("unit", f"Multi-bridge site unit ({mv_hb['unit']['distinct_office_groups']} units)"),
+        ("unit", f"Site unit ({mv_hb['unit']['distinct_office_groups']} / {wv_hb['unit']['distinct_office_groups']} units)"),
     ]
     for bk, bname in b_axes:
         rp = hb["lobo_within_office_peer_tests_measurement_repeat"][bk]
@@ -111,8 +112,10 @@ def main() -> None:
         if bk in adj_rep:
             ar_p = adj_rep[bk]["within_office_label_permutation_p"]
             aw_p = adj_wor[bk]["within_office_label_permutation_p"]
-            pr_s = "adj.\\ $p<0.0001$" if ar_p == 0 else f"adj.\\ $p={ar_p:.3f}$"
-            pw_s = "adj.\\ $p<0.0001$" if aw_p == 0 else f"adj.\\ $p={aw_p:.3f}$"
+            ar_r = adj_rep[bk]["spearman_adjusted_noncolocated"]
+            aw_r = adj_wor[bk]["spearman_adjusted_noncolocated"]
+            pr_s = f"adj.\\ $\\rho={ar_r:.3f}$, " + ("$p<0.0005$" if ar_p == 0 else f"$p={ar_p:.3f}$")
+            pw_s = f"adj.\\ $\\rho={aw_r:.3f}$, " + ("$p<0.0005$" if aw_p == 0 else f"$p={aw_p:.3f}$")
         else:
             pr_s = "colocated tier"
             pw_s = "colocated tier"
@@ -148,11 +151,18 @@ def main() -> None:
         + f" & Grade-std.\\ 71-off.\\ {uni['office_level_grade_standardized']['photo_only_spearman']:.3f} $\\to$ {uni['office_level_grade_standardized']['regional_ipw_identical_weights_spearman']:.3f} (0--2/7 top-7)"
         + f" & Rand.\\ {sim['preserve_office_photo_counts_random']['mean_spearman']:.3f}/{sim['equalize_office_photo_counts_random']['mean_spearman']:.3f}; chg.+audit {sim['keep_changed_plus_equal_random_audit']['mean_spearman']:.3f} ({sim['keep_changed_plus_equal_random_audit']['mean_top7_match']:.1f}/7) \\\\"
     )
+    hk = pol["hokkaido_unchanged_pairing_bimodality"]
+    hk_lo, hk_hi = hk["low_retention_fy2025_range"], hk["high_retention_fy2025_range"]
+    lines.append(
+        f"Hokkaido unchanged pairing, FY2025 ({hk['offices_total']} offices)"
+        f" & {hk['low_retention_lt10pct_offices']} offices: {hk_lo[0]*100:.1f}\\%--{hk_lo[1]*100:.1f}\\%"
+        f" & {hk['high_retention_gt50pct_offices']} offices: {hk_hi[0]*100:.1f}\\%--{hk_hi[1]*100:.1f}\\% & -- \\\\"
+    )
 
     lines += [
         r"\midrule",
         r"\multicolumn{4}{l}{\textbf{d. Markov lifespan sensitivity across coupling scenarios $\gamma$ and policy gate metrics}} \\",
-        r"Cohort and transition / decision metric & Statutory baseline ($\gamma=0$) & Partial coupling ($\gamma=0.50$) & Upper bound ($\gamma=1.0$) / spread \\",
+        r"Cohort and transition / decision metric & Statutory baseline ($\gamma=0$) & Partial coupling ($\gamma=0.50$) & Full coupling ($\gamma=1.0$) / spread \\",
         r"\midrule",
     ]
     nat = det["national_9_regions"]
@@ -188,9 +198,15 @@ def main() -> None:
             b_lo = f"{bci[0]:.1f}".replace("-", "$-$")
             lines.append(
                 f"\\quad Office tertiles ($n={adj_c['tertiles_26_offices_cracking_transitions']:,}$)".replace(",", "{,}")
-                + f" & Raw 32.1/63.0; +clim.\\ {ts_c['structure_and_climate_adjusted']['low_carryover']:.1f}/{ts_c['structure_and_climate_adjusted']['high_carryover']:.1f}"
-                + f" & +Bureau FE: {ts_c['region_structure_climate_adjusted']['low_carryover']:.1f}/{ts_c['region_structure_climate_adjusted']['high_carryover']:.1f} ($\\Delta$ {b_lo}..+{bci[1]:.1f})"
+                + f" & Raw 32.1/63.0 (32.4/62.2); +clim.\\ {ts_c['structure_and_climate_adjusted']['low_carryover']:.1f}/{ts_c['structure_and_climate_adjusted']['high_carryover']:.1f}"
+                + f" & +Bureau FE: {ts_c['region_structure_climate_adjusted']['low_carryover']:.1f}/{ts_c['region_structure_climate_adjusted']['high_carryover']:.1f} ($\\Delta$ {b_lo} to +{bci[1]:.1f})"
                 + f" & 41-off.\\ {cs_c['region_structure_climate_adjusted']['low_pi_years']:.1f}/{cs_c['region_structure_climate_adjusted']['high_pi_years']:.1f}; in-reg.\\ {ws_c['low_carryover_years']:.1f}/{ws_c['high_carryover_years']:.1f} \\\\"
+            )
+            wc = adj_c["all_defect_41office_covariate_adjusted_worsening"]
+            lines.append(
+                "\\quad 41 offices, carry-over vs worsening $\\rho$ & Raw $-$0.355 ($p=0.023$)"
+                f" & Adj.\\ obs./exp.\\ $-${abs(wc['spearman_pi_vs_obs_over_exp']):.3f} ($p={wc['p_obs_over_exp']:.2f}$)"
+                f" & Adj.\\ obs.$-$exp.\\ $-${abs(wc['spearman_pi_vs_obs_minus_exp']):.3f} ($p={wc['p_obs_minus_exp']:.2f}$) \\\\"
             )
 
     ks = sp["kanto_soundness_discordance"]
@@ -198,11 +214,11 @@ def main() -> None:
     tr = sp["national_10yr_triage_simulation"]
     pol = tr["defer_lowest_50pct_policy_reclassification"]
     lines += [
-        f"Bridge Soundness III repair gate ($928$ bridges) & Top-3 visual AUROC {ks['auroc_vlm_top3_severity_for_soundness_III']:.3f} / {cs['auroc_vlm_top3_severity_for_soundness_III']:.3f} & Office median III rate: 20.5\\% / 11.9\\% & Office III range: 0--68.4\\% / 0--40.9\\% \\\\",
+        f"Bridge Soundness III repair gate ($928$ bridges) & Top-3 visual AUROC {ks['auroc_vlm_top3_severity_for_soundness_III']:.3f} (Kanto/Chubu) & Office median III rate: 20.5\\% / 11.9\\% & Office III range: 0--68.4\\% / 0--40.9\\% \\\\",
         f"Bridge risk-ranking split ($746$ national bridges, 50\\% cut) & Stationary table AUROC {tr['bridge_auroc_for_recorded_severe_worsening']['naive_table_mean']:.3f} & Contextual model AUROC {tr['bridge_auroc_for_recorded_severe_worsening']['contextual_record_mean']:.3f} & Model shift {pol['share_reclassified_table_vs_contextual']*100:.1f}\\% / carry-over shift {pol['share_reclassified_contextual_vs_inertia_debiased']*100:.1f}\\% \\\\",
         r"\bottomrule",
         r"\end{tabular}",
-        r"\end{table}",
+        r"\end{sidewaystable}",
     ]
 
     out = HERE / "figures" / "si_table_institutional.tex"

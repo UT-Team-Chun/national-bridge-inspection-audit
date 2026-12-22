@@ -185,7 +185,7 @@ def panel_c(d: dict) -> list[str]:
 
 
 CAPTION = (
-    "\\textbf{Sensitivity checks after the pre-registered tests.} Descriptive; fine-tuned rater; AUROCs with "
+    "\\textbf{Sensitivity checks after the pre-specified tests.} Descriptive; fine-tuned rater; AUROCs with "
     "95\\% intervals from 2,000 bootstraps over site units within regions. "
     "\\textbf{a}, The two national cohorts: repairs (recorded better against unchanged, all types) and "
     "worsening of concrete cracking and of corrosion (recorded worse against unchanged). The first four "

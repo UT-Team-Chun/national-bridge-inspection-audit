@@ -1,5 +1,5 @@
 "Source Data, Supplementary Fig. 1b"
-Panel,"Each region's repair AUROC (positive control, x) against its AUROC for recorded worsening of concrete cracking (y), FY2024 (exploration) and FY2025 cohort (Fine-tuned rater (internal key E7))"
+Panel,"Each region's repair AUROC (positive control, x) against its AUROC for recorded worsening of concrete cracking (y), FY2024 (exploration) and FY2025 cohort (Fine-tuned rater)"
 Units,"AUROC (dimensionless, 0 to 1), both axes"
 n,recorded improvements and recorded worsenings per region (columns); shown only with >= 15 worsenings; open symbol when < 30 improvements
 Generating script,docs/paper/paper_national/scripts/fig_region_control.py

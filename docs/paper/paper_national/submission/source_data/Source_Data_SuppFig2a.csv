@@ -1,5 +1,5 @@
 "Source Data, Supplementary Fig. 2a"
-Panel,AUROC for recorded corrosion worsening by region (Fine-tuned rater (internal key E7)): FY2024 reports (exploratory) and FY2025 cohort of new bridges (confirmatory)
+Panel,AUROC for recorded corrosion worsening by region (Fine-tuned rater): FY2024 reports (exploratory) and FY2025 cohort of new bridges (confirmatory)
 Units,"AUROC (dimensionless, 0 to 1)"
 n,recorded corrosion worsenings per region and cohort (column 'n'); cells with n < 15 have no symbol
 Generating script,docs/paper/paper_national/scripts/fig_corrosion.py

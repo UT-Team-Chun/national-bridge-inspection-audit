@@ -60,7 +60,7 @@ M = F2.M  # docs/research/measurements
 OUT = HERE / "submission" / "source_data"
 REGIONS = F2.REGIONS  # Japanese bureau name -> English name (as printed in the figures)
 TYPES = {"腐食": "Corrosion", "ひびわれ": "Concrete cracking"}
-RATER_NOTE = "Fine-tuned rater (internal key E7)"
+RATER_NOTE = "Fine-tuned rater"
 PRIVACY_DEFAULT = ("Aggregated values only; no bridge, office or organization names, bridge IDs, "
                    "coordinates, photo file names, rater names or host names.")  # fmt: skip
 
@@ -127,7 +127,7 @@ def fig1d() -> list[Sheet]:
                "Bureau database: damage pairs", "FY2025 cohort: bridges"],
               notes=["All ten regional jurisdictions are included in the study.",
                      "Kanto database count is the confirmation (held-out) half of its sites.",
-                     "FY2025 cohort bridge counts are design numbers from its pre-registration "
+                     "FY2025 cohort bridge counts are design numbers from its pre-specified protocol "
                      "(constants COHORT and COHORT_OTHERS in fig_design.py)."])  # fmt: skip
     for name in FD.TILES:
         s.rows.append([name, national.get(name), kanto if name == "Kanto" else chubu if name == "Chubu" else None,
@@ -159,14 +159,14 @@ def fig2() -> list[Sheet]:
                    "Plotted"],
                   notes=["Bootstrap over site units: 10,000 replicates for the pooled cohort rows, 2,000 for "
                          "the region rows of b and c (figure legend).",
-                         "Reference lines: 0.5 (no separation); in a also 0.70, the pre-registered regional "
+                         "Reference lines: 0.5 (no separation); in a also 0.70, the pre-specified regional "
                          "criterion."])  # fmt: skip
         for name, registered, audit in data:
             r = audit["raters"][F2.RATER]
             block = r["overall"] if damage is None else r["by_type"].get(damage)
             n = int(block["counts"].get(count, 0)) if block else 0
             c = F2.cell(audit, damage, key, count)
-            kind = "pre-registered cohort (pooled)" if registered else "FY2024 single region (exploratory)"
+            kind = "pre-specified cohort (pooled)" if registered else "FY2024 single region (exploratory)"
             if c is None:
                 s.rows.append([name, kind, n, None, None, None, f"no (too few, n < {minimum})"])
             else:
@@ -193,10 +193,10 @@ def fig3_chalk() -> list[Sheet]:
               "concrete-cracking pairs per cohort and stratum (columns)",
               ["Cohort", "Stratum", "Pairs (n)", "Recorded worsenings (n)", "AUROC estimate", "95% CI low",
                "95% CI high"],
-              notes=["95% site-unit bootstrap intervals (2,000 replicates)."])  # fmt: skip
+              notes=["95% site-unit bootstrap intervals (1,000 replicates)."])  # fmt: skip
     strata = [("vlm_all_pairs", "All cracking pairs (VLM)"),
               ("vlm_on_zero_width_cue_equal_or_absent", "Zero width-digit cue (w1 = w0 or absent)"),
-              ("pure_ocr_width_delta_all_pairs", "Pure written chalk-width difference")]  # fmt: skip
+              ("pure_ocr_width_delta_all_pairs", "Written chalk-width difference alone (OCR)")]  # fmt: skip
     for ck, clabel in cohort_names:
         cd = mf[ck]["cracking_causal_decomposition"]["E7"]
         for sk, slabel in strata:
@@ -205,27 +205,29 @@ def fig3_chalk() -> list[Sheet]:
 
     c = Sheet("Fig3c", "Fig. 3c",
               "Sub-grade visual progression inside officially unchanged concrete-cracking grades (g0 = g1): "
-              "AUROC comparing pairs where written chalk width grew (w1 > w0) against pairs where it repeated",
+              "AUROC comparing pairs where written chalk width grew (w1 > w0) against pairs where it repeated (w1 = w0), "
+              "with expanding-width share evaluated over all dual-width unchanged pairs",
               "fig_chalk.py", ["institutional_dynamics.json"], "AUROC (0 to 1); share (%)",
               "unchanged cracking pairs with parsed widths at both cycles",
               ["Cohort", "Model variant", "Dual-width unchanged pairs (n)", "Chalk width grew pairs (n)",
-               "Share with expanding chalk width (%)", "AUROC estimate", "95% CI low", "95% CI high"])  # fmt: skip
+               "Chalk width repeated pairs (n)", "Share with expanding chalk width (%)",
+               "AUROC estimate", "95% CI low", "95% CI high"])  # fmt: skip
     rater_labels = [("E7", "Fine-tuned (27B)"), ("E14", "Reinforcement-learned (27B)"), ("G4", "Gemma 4 (31B)")]
     for ck, clabel in cohort_names:
         block = mf[ck]["cracking_causal_decomposition"]
         unch = mf[ck]["side_by_side_marks"]["cracking"]["same"]
         grew_pct = 100.0 * unch["chalk_width_grew_when_both"]
+        dual_n = int(unch["both_width_mm_pairs"])
         for rk, rlabel in rater_labels:
             if rk not in block:
                 continue
             q = block[rk]["vlm_unchanged_grade_chalk_grew_vs_equal"]
             np_g, nn_e = q.get("pairs_chalk_grew"), q.get("pairs_chalk_equal")
-            dual_n = (np_g + nn_e) if (np_g is not None and nn_e is not None) else None
-            c.rows.append([clabel, rlabel, dual_n, np_g, grew_pct] + ci(q))
+            c.rows.append([clabel, rlabel, dual_n, np_g, nn_e, grew_pct] + ci(q))
 
     d = Sheet("Fig3d", "Fig. 3d",
               "Counterfactual single-photograph experiment on 600 FY2025 concrete-cracking photographs: "
-              "cross-sectional AUROC for severe grades (d or e against b or c)",
+              "cross-sectional AUROC for severe grades (d or e against milder grades; one greedy answer per image)",
               "fig_chalk.py", ["national_s1_confirm/chalk_counterfactual.json"], "AUROC (dimensionless, 0 to 1)",
               "600 FY2025 concrete-cracking photographs evaluated across 3 pixel conditions and 4 models",
               ["Model variant", "Image condition", "Photographs (n)", "AUROC estimate", "Spearman rho with grade"])  # fmt: skip
@@ -287,7 +289,7 @@ def fig4_scoring() -> list[Sheet]:
                           + [counts.get(c, 0) for c, _, _ in FS.CLASSES] + [100 * x for x in shares])  # fmt: skip
 
     sheets = [a]
-    for letter, score, text in (("b", "registered", "registered score (an answer of coating deterioration "
+    for letter, score, text in (("b", "registered", "merged family score (an answer of coating deterioration "
                                  "counts as corrosion at its own grade)"),
                                 ("c", "same_type_only", "counting only the answers that name corrosion or no "
                                  "damage")):  # fmt: skip
@@ -317,7 +319,7 @@ def fig4_scoring() -> list[Sheet]:
               ["Cohort", "Score", "Recorded worsenings", "Scored damage pairs", "AUROC estimate", "95% CI low",
                "95% CI high"],
               notes=["95% intervals from 2,000 bootstraps over site units within regions.",
-                     "Markers: registered score, open circle; coating answers left out, open square; corrosion "
+                     "Markers: merged family score, open circle; coating answers left out, open square; corrosion "
                      "answers only, filled diamond."])  # fmt: skip
     e = Sheet("Fig4e", "Fig. 4e",
               "The other regions minus Hokkaido and Shikoku in the corrosion-worsening AUROC, two national "
@@ -367,7 +369,7 @@ def supp_fig2_corrosion() -> list[Sheet]:
 
     dec = new["decisions"]
     b = Sheet("SuppFig2b", "Supplementary Fig. 2b",
-              "The FY2025 cohort's pre-registered contrast: within-region AUROC minus 0.5 for corrosion worsening "
+              "The FY2025 cohort's pre-specified contrast: within-region AUROC minus 0.5 for corrosion worsening "
               "in the other seven regions and in Hokkaido and Shikoku, and their difference, with sensitivity "
               f"readings ({RATER_NOTE})",
               "fig_corrosion.py", [rel(FC.CONFIRM)],
@@ -377,7 +379,7 @@ def supp_fig2_corrosion() -> list[Sheet]:
               ["Row", "Reading", "Plotted estimate", "Plotted 95% CI low", "Plotted 95% CI high",
                "AUROC or difference (raw)", "Raw 95% CI low", "Raw 95% CI high", "One-sided bootstrap p (p_above)"],
               notes=["95% region-stratified site-bootstrap intervals; 'Offices as clusters' resamples offices.",
-                     f"Holm-adjusted p (pre-registered decisions): difference (V-H3) p = {dec['V-H3']['p_holm']}; "
+                     f"Holm-adjusted p (pre-specified decisions): difference (V-H3) p = {dec['V-H3']['p_holm']}; "
                      f"other seven regions above 0.5 (V-H4) p = {dec['V-H4']['p_holm']}; cracking (V-H2) p = "
                      f"{dec['V-H2']['p_holm']}."])  # fmt: skip
     readings = [("Primary", new)] + [(label, new.get(key)) for key, label in (
@@ -438,7 +440,7 @@ def fig5() -> list[Sheet]:
               "SD of random intercept (log-odds)", "site units or bridges and offices per row (columns)",
               ["Row", "SD estimate (tau)", "95% CI low", "95% CI high", "Site units or bridges (groups)",
                "Offices (count)"],
-              notes=["Dashed reference line: 0.5, the pre-registered threshold.",
+              notes=["Dashed reference line: 0.5, the pre-specified threshold.",
                      "Kanto: 12 offices (worsening, site units); nine regions: offices as printed in the "
                      "row label."])  # fmt: skip
     kanto = FB.load(M / "p1_panel_forecast/confirm/unit.json")["outcomes"]["worse"]["heterogeneity"]["table"]
@@ -491,7 +493,7 @@ def fig5() -> list[Sheet]:
                      "Worsening within-office variance explained (%)", "National 41-office Spearman rho",
                      "National 41-office p value"])  # fmt: skip
     tiers = [("sub_office", "Maintenance sub-office"),
-             ("insp_month", "Inspection year-month"), ("unit", "Multi-bridge site cluster")]  # fmt: skip
+             ("insp_month", "Inspection year-month"), ("unit", "Site unit")]  # fmt: skip
     for tk, tlabel in tiers:
         rp = hb["lobo_within_office_peer_tests_measurement_repeat"][tk]
         wp = hb["lobo_within_office_peer_tests_worsening"][tk]
@@ -515,7 +517,7 @@ def fig5() -> list[Sheet]:
 
 
 # ---------------------------------------------------------------------------------------------
-# Fig. 6 (Markov sensitivity, Soundness II/III overlap and 10-year deferral) and Fig. 7 (registry)
+# Fig. 6 (Markov sensitivity and Soundness III gates) and Extended Data Fig. 1 (out-of-sample forecasts)
 # ---------------------------------------------------------------------------------------------
 
 
@@ -557,7 +559,7 @@ def fig6_markov() -> list[Sheet]:
     trajs = [("Statutory baseline (gamma = 0)", *FMT.cumulative_curve_gamma(mk["naive_statutory"], pi_nat, 0.0)),
              ("Partial coupling (gamma = 0.25)", *FMT.cumulative_curve_gamma(mk["naive_statutory"], pi_nat, 0.25)),
              ("Partial coupling (gamma = 0.50)", *FMT.cumulative_curve_gamma(mk["naive_statutory"], pi_nat, 0.50)),
-             ("Upper envelope (gamma = 1.0)", *FMT.cumulative_curve_gamma(mk["naive_statutory"], pi_nat, 1.0)),
+             ("Full coupling (gamma = 1.0)", *FMT.cumulative_curve_gamma(mk["naive_statutory"], pi_nat, 1.0)),
              ("Low-carry-over office tertile (empirical)",
               *FMT.cumulative_curve_from_markov(ter["cracking_low_inertia_tertile"])),
              ("High-carry-over office tertile (empirical)",
@@ -587,7 +589,7 @@ def fig6_markov() -> list[Sheet]:
 def fig7_registry() -> list[Sheet]:
     score_path = "national_registry/score/score.json"
     score = FB.load(M / score_path)
-    a = Sheet("Fig7a", "Fig. 7a",
+    a = Sheet("ExtDataFig1a", "Extended Data Fig. 1a",
               "Out-of-sample five-year deterioration forecasts scored on FY2024 national records: worsening of "
               "existing damage and new damage on undamaged elements, pooled and by region, with bridge-bootstrap intervals",
               "fig_registry.py", [score_path], "AUROC (dimensionless, 0 to 1)",
@@ -606,7 +608,7 @@ def fig7_registry() -> list[Sheet]:
             a.rows.append([name, label, FG.MODELS[model], block.get("n"), block.get("events"), block.get("groups")]
                           + ci(q) + ["yes" if shown else f"no (< {FG.MIN_EVENTS} events)"])  # fmt: skip
 
-    b = Sheet("Fig7b", "Fig. 7b",
+    b = Sheet("ExtDataFig1b", "Extended Data Fig. 1b",
               "Calibration slope with its bridge-bootstrap interval across forecast models for both outcomes",
               "fig_registry.py", [score_path], "calibration slope (1 = calibrated)",
               f"worsening: {score['worse']['n']:,} records, {score['worse']['events']:,} events; new damage: "
@@ -720,13 +722,13 @@ def supp_fig3_robustness() -> list[Sheet]:
              "Corrosion": lambda r: r["by_type"]["腐食"]["worsening_auroc"]}  # fmt: skip
     c = Sheet("SuppFig3c", "Supplementary Fig. 3c",
               "The fine-tuned (x) and the reinforcement-learned (y) rater's pooled AUROCs for recorded repair, "
-              "cracking worsening and corrosion worsening in the four pre-registered cohorts",
+              "cracking worsening and corrosion worsening in the four pre-specified cohorts",
               "fig_robustness.py", list(cohorts.values()), "AUROC (dimensionless, 0 to 1)",
               "pooled cohorts (see Fig2a-c for counts)",
               ["Cohort", "Quantity", "Fine-tuned rater AUROC (x)", "Reinforcement-learned rater AUROC (y)",
                "Fine-tuned 95% CI low (not plotted)", "Fine-tuned 95% CI high (not plotted)",
                "Reinforcement-learned 95% CI low (not plotted)", "Reinforcement-learned 95% CI high (not plotted)"],
-              notes=["Internal keys: fine-tuned rater E7, reinforcement-learned rater E14."])  # fmt: skip
+              notes=["Fine-tuned and reinforcement-learned rater pooled AUROCs."])  # fmt: skip
     for cohort, path in cohorts.items():
         raters = FRB.load(path)["raters"]
         for quantity, pick in picks.items():
@@ -904,17 +906,17 @@ def cells(sheet: Sheet) -> list[list]:
 
 def readme(sheets: list[Sheet]) -> list[list]:
     rows = [["Source Data for: Physical decay and institutional memory in national bridge-inspection records"],
-            ["Contents", "One sheet per figure panel with data (Figs. 1d, 2-7 and Supplementary Figs. 1-6); each "
-             "sheet starts with a block describing the panel, units, n, generating script and inputs, followed by "
-             "the plotted values (points, bars, intervals). The same tables are given as CSV files "
+            ["Contents", "One sheet per figure panel with data (Figs. 1d, 2-6, Extended Data Fig. 1 and Supplementary "
+             "Figs. 1-6); each sheet starts with a block describing the panel, units, n, generating script and inputs, "
+             "followed by the plotted values (points, bars, intervals). The same tables are given as CSV files "
              "(Source_Data_<sheet>.csv)."],
             ["Generated by", "docs/paper/paper_national/scripts/source_data.py from the committed summaries in "
              "docs/research/measurements (the same inputs and selection rules as the figure scripts)."],
             ["Privacy", "Aggregated by region, damage type and recorded change. No bridge, office or organization "
              "names, bridge IDs, coordinates, photo file names, rater names or host names. Offices appear only as "
              "unnamed sorted values or letters; site units only as unlabelled points."],
-            ["Not included", "Figs. 1a-1c and Fig. 3a are schematics or illustrative Kanto close-ups (Figs. 1a,b and "
-             "3a) without tabular data. Fig. 7a lists dates only."],
+            ["Not included", "Figs. 1a-1c and Fig. 3a are schematics or anonymized inspection close-ups (Figs. 1a,b and "
+             "3a) without tabular data."],
             [], ["Sheet", "Figure panel", "Description"]]  # fmt: skip
     rows += [[s.name, s.figure, s.title] for s in sheets]
     return rows
@@ -1134,9 +1136,9 @@ CHECKS = [
     ("Fig3e Base cracking shift",
      get("Fig3e", "Mean shift", Model_variant="Untuned base (27B)", Damage_type="Concrete cracking"),
      ("approx", 0.107, A3), "Results"),
-    ("Fig3e Fine-tuned cracking shift",
-     get("Fig3e", "Mean shift", Model_variant="Fine-tuned (27B)", Damage_type="Concrete cracking"),
-     ("approx", 0.187, A3), "Results"),
+    ("Fig3e RL-tuned cracking shift",
+     get("Fig3e", "Mean shift", Model_variant="RL-tuned (27B)", Damage_type="Concrete cracking"),
+     ("approx", 0.190, A3), "Results"),
     # Fig. 4 (corrosion-coating boundary)
     ("Fig4a Kanto coating answers (%)", lambda by: pct_coating(by, ["Kanto"]), ("approx", 6, 0.5), "Results"),
     ("Fig4a outside Kanto coating answers, cohort level (%), lowest",
@@ -1274,6 +1276,14 @@ CHECKS = [
      lambda by: [r["Mean years estimate"] for r in rows_of(by, "Fig6a", {
          "Cohort and transition": "Concrete cracking, nine regions", "Coupling gamma": 0.5})][0],
      ("approx", 37.8, A1), "Results"),
+    ("Fig6b 20-year severe cracking at gamma=0.25 (%)",
+     lambda by: [r["Cumulative severe cracking (%)"] for r in rows_of(by, "Fig6b", {
+         "Trajectory": "Partial coupling (gamma = 0.25)"}) if abs(float(r["Elapsed years"]) - 20.0) < 1e-6][0],
+     ("approx", 30.5, A1), "Results"),
+    ("Fig6b 20-year severe cracking at gamma=0.50 (%)",
+     lambda by: [r["Cumulative severe cracking (%)"] for r in rows_of(by, "Fig6b", {
+         "Trajectory": "Partial coupling (gamma = 0.50)"}) if abs(float(r["Elapsed years"]) - 20.0) < 1e-6][0],
+     ("approx", 36.7, A1), "Results"),
     ("Fig6c Kanto max office Soundness III rate (%)",
      lambda by: max(r["Value (%)"] for r in rows_of(by, "Fig6c", {
          "Cohort": "Kanto database",
@@ -1284,22 +1294,22 @@ CHECKS = [
          "Cohort": "Chubu database",
          "Quantity": "One office Soundness III rate on visually severe bridges (point)"})),
      ("approx", 40.9, A1), "Results"),
-    # Fig. 7 (out-of-sample forecasts and calibration compression)
-    ("Fig7a pooled worsening AUROC", get("Fig7a", E, Region="All nine regions", Outcome=WORSE), ("approx", 0.704, A3),
+    # Extended Data Fig. 1 (out-of-sample forecasts and calibration compression)
+    ("ExtDataFig1a pooled worsening AUROC", get("ExtDataFig1a", E, Region="All nine regions", Outcome=WORSE), ("approx", 0.704, A3),
      "Results"),
-    ("Fig7a pooled worsening records", get("Fig7a", "Records (n)", Region="All nine regions", Outcome=WORSE),
+    ("ExtDataFig1a pooled worsening records", get("ExtDataFig1a", "Records (n)", Region="All nine regions", Outcome=WORSE),
      ("eq", 101086), "Results"),
-    ("Fig7a pooled worsening bridges", get("Fig7a", "Bridges (groups)", Region="All nine regions", Outcome=WORSE),
+    ("ExtDataFig1a pooled worsening bridges", get("ExtDataFig1a", "Bridges (groups)", Region="All nine regions", Outcome=WORSE),
      ("eq", 774), "Results"),
-    ("Fig7a pooled new-damage AUROC", get("Fig7a", E, Region="All nine regions", Outcome=NEW), ("approx", 0.676, A3),
+    ("ExtDataFig1a pooled new-damage AUROC", get("ExtDataFig1a", E, Region="All nine regions", Outcome=NEW), ("approx", 0.676, A3),
      "Results"),
-    ("Fig7a pooled new-damage records", get("Fig7a", "Records (n)", Region="All nine regions", Outcome=NEW),
+    ("ExtDataFig1a pooled new-damage records", get("ExtDataFig1a", "Records (n)", Region="All nine regions", Outcome=NEW),
      ("eq", 151042), "Results"),
-    ("Fig7a pooled new-damage bridges", get("Fig7a", "Bridges (groups)", Region="All nine regions", Outcome=NEW),
+    ("ExtDataFig1a pooled new-damage bridges", get("ExtDataFig1a", "Bridges (groups)", Region="All nine regions", Outcome=NEW),
      ("eq", 1024), "Results"),
-    ("Fig7b worsening slopes, lowest", lambda by: min(r["Slope estimate"] for r in rows_of(by, "Fig7b", {"Outcome": WORSE})),
+    ("ExtDataFig1b worsening slopes, lowest", lambda by: min(r["Slope estimate"] for r in rows_of(by, "ExtDataFig1b", {"Outcome": WORSE})),
      ("approx", 0.42, A2), "Results"),
-    ("Fig7b worsening slopes, highest", lambda by: max(r["Slope estimate"] for r in rows_of(by, "Fig7b", {"Outcome": WORSE})),
+    ("ExtDataFig1b worsening slopes, highest", lambda by: max(r["Slope estimate"] for r in rows_of(by, "ExtDataFig1b", {"Outcome": WORSE})),
      ("approx", 0.51, A2), "Results"),
     # Supplementary Fig. 1
     ("SuppFig1 Hokkaido FY2025 repair", lambda by: repair_regions(by, "FY2025 cohort")["Hokkaido"]["Repair AUROC (x)"],

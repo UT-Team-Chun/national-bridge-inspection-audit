@@ -97,7 +97,7 @@ def panel_a(ax: plt.Axes, inst: dict) -> None:
 
     gammas = np.linspace(0.0, 1.0, 101)
     ax.axvspan(0.25, 0.50, color="#eceff3", zorder=0)
-    ax.text(0.375, 7, "25-50%\ncoupling", fontsize=6.0, color="#495057", ha="center", va="bottom")
+    ax.text(0.375, 7, "25\u201350%\ncoupling", fontsize=6.0, color="#495057", ha="center", va="bottom")
 
     specs = [
         (
@@ -160,7 +160,7 @@ def panel_b(ax: plt.Axes, inst: dict) -> None:
     ax.fill_between(yrs, c_25, c_50, color=AMBER, alpha=0.18, lw=0)
     ax.plot(yrs, c_0, "-o", ms=2.8, lw=1.1, color=GREY, mfc="white", mew=0.9, label="Unadjusted ($\\gamma=0$)")
     ax.plot(yrs, c_50, "-s", ms=2.8, lw=1.2, color=AMBER, label="50% coupled ($\\gamma=0.50$)")
-    ax.plot(yrs, c_100, "--^", ms=2.8, lw=1.1, color=RED, label="Upper bound ($\\gamma=1.0$)")
+    ax.plot(yrs, c_100, "--^", ms=2.8, lw=1.1, color=RED, label="Full coupling ($\\gamma=1.0$)")
     ax.plot(yrs, c_lo, ":D", ms=2.6, lw=1.05, color=TEAL, label="Low-carry-over offices")
     ax.plot(yrs, c_hi, ":v", ms=2.6, lw=1.0, color=BLUE, label="High-carry-over offices")
 
@@ -211,7 +211,7 @@ def panel_c(ax: plt.Axes, inst: dict) -> None:
         ax.text(
             bar.get_x() + bar.get_width() / 2,
             max(rates) + 3.0,
-            f"0-{max(rates):.1f}%\n(med. {med:.1f}%)",
+            f"0\u2013{max(rates):.1f}%\n(med. {med:.1f}%)",
             ha="center",
             va="bottom",
             fontsize=5.9,

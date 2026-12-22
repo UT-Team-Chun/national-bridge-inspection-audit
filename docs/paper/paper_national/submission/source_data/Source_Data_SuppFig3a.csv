@@ -1,5 +1,5 @@
 "Source Data, Supplementary Fig. 3a"
-Panel,"Image route: the same damages read from the report photographs and from the bureau databases' original files, AUROC for recorded repair and recorded worsening (Fine-tuned rater (internal key E7))"
+Panel,"Image route: the same damages read from the report photographs and from the bureau databases' original files, AUROC for recorded repair and recorded worsening (Fine-tuned rater)"
 Units,"AUROC (dimensionless, 0 to 1)"
 n,Kanto: 377 damages (755 photographs; 91.0% identical greedy answers); Chubu: 816 damages
 Generating script,docs/paper/paper_national/scripts/fig_robustness.py

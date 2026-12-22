@@ -1,4 +1,4 @@
-"Source Data, Fig. 7a"
+"Source Data, Extended Data Fig. 1a"
 Panel,"Out-of-sample five-year deterioration forecasts scored on FY2024 national records: worsening of existing damage and new damage on undamaged elements, pooled and by region, with bridge-bootstrap intervals"
 Units,"AUROC (dimensionless, 0 to 1)"
 n,events and records per row (columns); rows with fewer than 15 events are not plotted

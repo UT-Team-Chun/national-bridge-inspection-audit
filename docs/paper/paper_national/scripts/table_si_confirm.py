@@ -139,17 +139,35 @@ def raters_table(audit: dict, contrast: dict) -> str:
             q = pick(audit["raters"][rater], contrast["raters"][rater])
             cells += [ci(q, signed), pval(q.get("p_above"))]
         body.append(f"{label} & " + " & ".join(cells) + " \\\\")
-    caption = ("\\textbf{The FY2025 cohort's pre-registered quantities for both raters.} Within-region "
+    g4_path = CONFIRM / "audit_g4" / "audit.json"
+    base_path = CONFIRM / "audit_base" / "audit.json"
+    if g4_path.is_file() and base_path.is_file():
+        g4 = load(g4_path)["raters"]["G4"]
+        bs = load(base_path)["raters"]["B"]
+        n_g4 = sum(int(v) for v in g4["overall"]["counts"].values())
+        n_bs = sum(int(v) for v in bs["overall"]["counts"].values())
+        body += [
+            "\\midrule",
+            f"\\multicolumn{{5}}{{l}}{{\\emph{{Post-test pooled benchmarks (Gemma 4: {n_g4:,} pairs; untuned base: {n_bs:,} pairs)}}}} \\\\",
+            " & \\multicolumn{2}{c}{Gemma 4 (31B, Kanto SFT)} & \\multicolumn{2}{c}{Untuned base (27B, greedy)} \\\\",
+            "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
+            f"Repairs visible (nine regions pooled) & {ci(g4['overall']['repair_auroc'])} & {pval(g4['overall']['repair_auroc'].get('p_above'))} & {ci(bs['overall']['repair_auroc'])} & {pval(bs['overall']['repair_auroc'].get('p_above'))} \\\\",
+            f"Cracking worsening (nine regions pooled) & {ci(g4['by_type'][CRACKING]['worsening_auroc'])} & {pval(g4['by_type'][CRACKING]['worsening_auroc'].get('p_above'))} & {ci(bs['by_type'][CRACKING]['worsening_auroc'])} & {pval(bs['by_type'][CRACKING]['worsening_auroc'].get('p_above'))} \\\\",
+            f"Corrosion worsening (nine regions pooled) & {ci(g4['by_type'][CORROSION]['worsening_auroc'])} & {pval(g4['by_type'][CORROSION]['worsening_auroc'].get('p_above'))} & {ci(bs['by_type'][CORROSION]['worsening_auroc'])} & {pval(bs['by_type'][CORROSION]['worsening_auroc'].get('p_above'))} \\\\",
+        ]
+    caption = ("\\textbf{The FY2025 cohort's pre-specified quantities and post-test model benchmarks.} Within-region "
                "AUROCs combined over regions with van Elteren weights, with 95\\% bootstrap intervals over "
                "site units within regions and one-sided $p$ (share of replicates at or below 0.5, or at or "
                "below 0 for differences), before Holm's correction. The decisions in Supplementary Table~12 are the "
                "fine-tuned rater's. The Hokkaido and Shikoku group and the three sensitivity readings were "
-               "specified as descriptions. The pooled row is the FY2024 test's statistic (one AUROC over all "
-               "damages, intervals over site units), given for comparison.")  # fmt: skip
+               "specified as descriptions. The repairs row and the pooled rows use the FY2024 test's pooled statistic "
+               "(one AUROC over all damages, intervals over site units), including post-test benchmarks for the "
+               "second-family Gemma~4 (31B) rater and the untuned Qwen3.8-27B base model (one greedy answer per photograph, "
+               "omitting 12.0\\% unparseable pairs).")  # fmt: skip
     header = ["& \\multicolumn{2}{c}{Fine-tuned rater} & \\multicolumn{2}{c}{Reinforcement-learned rater} \\\\",
               "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
               "Quantity & Estimate (95\\% interval) & $p$ & Estimate (95\\% interval) & $p$ \\\\"]  # fmt: skip
-    spec = ">{\\raggedright\\arraybackslash}p{0.25\\linewidth}llll"
+    spec = ">{\\raggedright\\arraybackslash}p{0.27\\linewidth}llll"
     return table("tab:si_raters", caption, spec, header, body, wide=False)
 
 

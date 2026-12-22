@@ -99,10 +99,11 @@ def batch_cascade() -> list[dict]:
     inst = json.loads((M / "institutional_dynamics.json").read_text(encoding="utf-8"))
     hb = inst["hierarchical_batch_decomposition"]
     mv = hb["measurement_repeat_variance_by_grouping"]
+    wv = hb["worsening_variance_by_grouping"]
     axes = [
         ("sub_office", f"Sub-office territory\n({mv['sub_office']['distinct_office_groups']} groups)"),
         ("insp_month", f"Inspection-month lot\n({mv['insp_month']['distinct_office_groups']} monthly lots)"),
-        ("unit", f"Multi-bridge site cluster\n({mv['unit']['distinct_office_groups']} site units)"),
+        ("unit", f"Site unit\n({mv['unit']['distinct_office_groups']} / {wv['unit']['distinct_office_groups']} site units)"),
     ]
     rows = []
     for key, label in axes:
@@ -218,8 +219,8 @@ def panel_cascade(ax: plt.Axes) -> None:
     )
     for idx, r in enumerate(rows):
         y0 = ys[idx]
-        p_r = "p < 0.0001" if r["rep_p"] == 0 else f"p = {r['rep_p']:.3f}"
-        p_w = "p < 0.0001" if r["wor_p"] == 0 else f"p = {r['wor_p']:.3f}"
+        p_r = "p < 0.0005" if r["rep_p"] == 0 else f"p = {r['rep_p']:.3f}"
+        p_w = "p < 0.0005" if r["wor_p"] == 0 else f"p = {r['wor_p']:.3f}"
         ax.text(r["rep_rho"] + 0.015, y0 + h / 2, f"{r['rep_rho']:.2f} ({p_r})", va="center", fontsize=6.1, color=BLUE)
         ax.text(r["wor_rho"] + 0.015, y0 - h / 2, f"{r['wor_rho']:.2f} ({p_w})", va="center", fontsize=6.1, color="#1b4f4d")
     ax.axvline(0.0, color="#666666", lw=0.6)
@@ -229,7 +230,7 @@ def panel_cascade(ax: plt.Axes) -> None:
     ax.set_xticks([0.0, 0.2, 0.4, 0.6])
     ax.spines["bottom"].set_bounds(0.0, 0.65)
     ax.set_ylim(-0.55, len(rows) - 0.1)
-    ax.set_xlabel("Within-office peer correlation with lot mates\n(leave-one-bridge-out Spearman rho, 477 Kanto bridges)")
+    ax.set_xlabel("Within-office peer correlation with lot mates\n(leave-one-bridge-out Spearman rho, 422 / 434 of 477 Kanto bridges)")
     ax.legend(frameon=False, loc="upper right", handlelength=1.2, borderaxespad=0.1)
     title(ax, "c  Sub-office and inspection-lot clustering within offices")
 
@@ -242,7 +243,7 @@ def panel_variance(ax: plt.Axes) -> None:
     short_labels = [
         "Sub-office",
         "Inspection\nmonth",
-        "Site\ncluster",
+        "Site\nunit",
     ]
     xs = np.arange(len(rows))
     w = 0.34
@@ -266,7 +267,7 @@ def panel_variance(ax: plt.Axes) -> None:
     ax.text(
         0.02,
         0.96,
-        f"Across {coup['offices']} national offices\n(carry-over vs worsening):\nrho = {coup['spearman_office_pi_vs_worsening_rate']:.2f}, p = {coup['p_value']:.3f}",
+        f"Across {coup['offices']} national offices\n(carry-over vs worsening):\nraw rho = {coup['spearman_office_pi_vs_worsening_rate']:.3f}, p = {coup['p_value']:.3f}",
         transform=ax.transAxes,
         ha="left",
         va="top",

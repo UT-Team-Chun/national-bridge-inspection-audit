@@ -7,7 +7,7 @@ Input files,docs/research/measurements/national_s1/explore_regions/regions.json;
 Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
 Note,All ten regional jurisdictions are included in the study.
 Note,Kanto database count is the confirmation (held-out) half of its sites.
-Note,FY2025 cohort bridge counts are design numbers from its pre-registration (constants COHORT and COHORT_OTHERS in fig_design.py).
+Note,FY2025 cohort bridge counts are design numbers from its pre-specified protocol (constants COHORT and COHORT_OTHERS in fig_design.py).
 
 Regional bureau,FY2024 national reports: damage pairs (FY2019 to FY2024),Bureau database: damage pairs,FY2025 cohort: bridges
 Hokkaido,5453,,806

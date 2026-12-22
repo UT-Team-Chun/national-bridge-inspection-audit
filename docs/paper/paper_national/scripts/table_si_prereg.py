@@ -89,7 +89,7 @@ def main() -> None:
         (
             "FY2024 forecast deposits (three stages)",
             f"\\texttt{{9d0d486}}, \\texttt{{1795782}}, \\texttt{{f7c4d39}} / {_fmt_utc(reg_pushes['9d0d486'])}, {_fmt_utc(reg_pushes['1795782'])}, {_fmt_utc(reg_pushes['f7c4d39'])}",
-            f"FY2024 reports already public on xROAD (blind to authors only); 150 Chubu bridges existed unopened on a lab drive; first FY2024 PDF requested {first_pdf24} (59 s after third push, for Kanto parser check).",
+            f"FY2024 reports already public on xROAD (blind to authors only); 150 Chubu bridges were held unaccessed on university-controlled storage; first FY2024 PDF requested {first_pdf24} (59 s after third push, for Kanto parser check).",
             "Saved GitHub push events; forecast sha256s \\texttt{7781ff1446f1}, \\texttt{d849b2479456}, \\texttt{1d21729880fa}.",
         ),
         (
@@ -135,8 +135,8 @@ def main() -> None:
         r"\begin{sidewaystable}[p]",
         r"\singlespacing",
         r"\centering",
-        r"\caption{\textbf{Pre-registration audit trail, data state at freeze, and third-party timestamps.} "
-        r"All times are UTC. GitHub push timestamps were captured from GitHub's repository activity and events APIs while the repository was private; they become directly checkable alongside the commit history when the repository is made public, whereas OpenTimestamps (\texttt{.ots}) proofs are independently verifiable immediately against Bitcoin block headers with \texttt{ots verify}.}",
+        r"\caption{\textbf{Pre-specified protocol freeze audit trail, data state at freeze, and third-party timestamps.} "
+        r"All times are UTC. GitHub push timestamps were captured from GitHub's repository activity and events APIs for the private development repository, whereas OpenTimestamps (\texttt{.ots}) proofs are independently verifiable immediately against Bitcoin block headers with \texttt{ots verify}.}",
         r"\label{tab:si_prereg}",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{4pt}",

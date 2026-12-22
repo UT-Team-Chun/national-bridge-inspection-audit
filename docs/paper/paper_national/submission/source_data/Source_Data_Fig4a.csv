@@ -1,5 +1,5 @@
 "Source Data, Fig. 4a"
-Panel,"The nine answers per photograph on photographs recorded as corrosion, by what they name (Fine-tuned rater (internal key E7)); national cohorts split into Hokkaido and Shikoku and the other regions"
+Panel,"The nine answers per photograph on photographs recorded as corrosion, by what they name (Fine-tuned rater); national cohorts split into Hokkaido and Shikoku and the other regions"
 Units,count of answers; share of answers (%)
 n,"answers per row (column 'Answers counted'; nine answers per photograph, unparsed answers excluded)"
 Generating script,docs/paper/paper_national/scripts/fig_scoring.py

@@ -2,10 +2,10 @@
 \begin{table}[ht]
 \singlespacing
 \centering
-\caption{\textbf{The FY2025 cohort's pre-registered quantities for both raters.} Within-region AUROCs combined over regions with van Elteren weights, with 95\% bootstrap intervals over site units within regions and one-sided $p$ (share of replicates at or below 0.5, or at or below 0 for differences), before Holm's correction. The decisions in Supplementary Table~12 are the fine-tuned rater's. The Hokkaido and Shikoku group and the three sensitivity readings were specified as descriptions. The pooled row is the FY2024 test's statistic (one AUROC over all damages, intervals over site units), given for comparison.}
+\caption{\textbf{The FY2025 cohort's pre-specified quantities and post-test model benchmarks.} Within-region AUROCs combined over regions with van Elteren weights, with 95\% bootstrap intervals over site units within regions and one-sided $p$ (share of replicates at or below 0.5, or at or below 0 for differences), before Holm's correction. The decisions in Supplementary Table~12 are the fine-tuned rater's. The Hokkaido and Shikoku group and the three sensitivity readings were specified as descriptions. The repairs row and the pooled rows use the FY2024 test's pooled statistic (one AUROC over all damages, intervals over site units), including post-test benchmarks for the second-family Gemma~4 (31B) rater and the untuned Qwen3.8-27B base model (one greedy answer per photograph, omitting 12.0\% unparseable pairs).}
 \label{tab:si_raters}
 \footnotesize
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\linewidth}llll}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}llll}
 \toprule
 & \multicolumn{2}{c}{Fine-tuned rater} & \multicolumn{2}{c}{Reinforcement-learned rater} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
@@ -20,6 +20,13 @@ Difference, other seven minus Hokkaido and Shikoku & 0.003 ($-$0.069 to 0.077) &
 \quad without the site with most corrosion worsenings & $-$0.003 ($-$0.075 to 0.073) & 0.503 & $-$0.021 ($-$0.094 to 0.054) & 0.696 \\
 \quad offices as bootstrap clusters & 0.003 ($-$0.068 to 0.078) & 0.457 & $-$0.017 ($-$0.079 to 0.049) & 0.687 \\
 \quad worsening restricted to grades b to d & $-$0.001 ($-$0.089 to 0.080) & 0.515 & $-$0.021 ($-$0.108 to 0.061) & 0.692 \\
+\midrule
+\multicolumn{5}{l}{\emph{Post-test pooled benchmarks (Gemma 4: 22,614 pairs; untuned base: 19,903 pairs)}} \\
+ & \multicolumn{2}{c}{Gemma 4 (31B, Kanto SFT)} & \multicolumn{2}{c}{Untuned base (27B, greedy)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Repairs visible (nine regions pooled) & 0.768 (0.738--0.792) & $<$0.0001 & 0.628 (0.596--0.663) & $<$0.0001 \\
+Cracking worsening (nine regions pooled) & 0.684 (0.649--0.719) & $<$0.0001 & 0.545 (0.516--0.575) & 0.0010 \\
+Corrosion worsening (nine regions pooled) & 0.586 (0.546--0.627) & $<$0.0001 & 0.568 (0.542--0.592) & $<$0.0001 \\
 \bottomrule
 \end{tabular}
 \end{table}

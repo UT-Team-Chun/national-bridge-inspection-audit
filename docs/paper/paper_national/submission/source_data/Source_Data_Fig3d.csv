@@ -1,5 +1,5 @@
 "Source Data, Fig. 3d"
-Panel,Counterfactual single-photograph experiment on 600 FY2025 concrete-cracking photographs: cross-sectional AUROC for severe grades (d or e against b or c)
+Panel,Counterfactual single-photograph experiment on 600 FY2025 concrete-cracking photographs: cross-sectional AUROC for severe grades (d or e against milder grades; one greedy answer per image)
 Units,"AUROC (dimensionless, 0 to 1)"
 n,600 FY2025 concrete-cracking photographs evaluated across 3 pixel conditions and 4 models
 Generating script,docs/paper/paper_national/scripts/fig_chalk.py

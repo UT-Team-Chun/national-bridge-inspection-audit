@@ -1,5 +1,5 @@
 "Source Data, Supplementary Fig. 4b"
-Panel,"Chubu: shares of damages recorded worse, unchanged and better whose visible change exceeds the same-inspection noise floor upward (looks heavier) or downward (looks milder) (Fine-tuned rater (internal key E7))"
+Panel,"Chubu: shares of damages recorded worse, unchanged and better whose visible change exceeds the same-inspection noise floor upward (looks heavier) or downward (looks milder) (Fine-tuned rater)"
 Units,share of damages (%)
 n,"7,692 damages (column 'Damages' per recorded change)"
 Generating script,docs/paper/paper_national/scripts/fig_floor_shares.py

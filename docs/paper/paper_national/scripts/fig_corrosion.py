@@ -119,7 +119,7 @@ def panel_regions(ax: plt.Axes, old: dict, new: dict | None) -> None:
 
 
 def panel_contrast(ax: plt.Axes, new: dict | None, note: str | None) -> None:
-    title(ax, "b", "Pre-registered contrast, FY2025 cohort")
+    title(ax, "b", "Pre-specified contrast, FY2025 cohort")
     if new is None or note:
         ax.text(0.5, 0.5, note or "Confirmation cohort\nnot yet analysed", ha="center",
                 va="center", transform=ax.transAxes, fontsize=7, color="0.5")  # fmt: skip

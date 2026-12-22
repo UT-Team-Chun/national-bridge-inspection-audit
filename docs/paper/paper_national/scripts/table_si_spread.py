@@ -73,7 +73,7 @@ def main() -> None:
 
     caption = (
         "\\textbf{Between-site spread in recorded worsening, and what the photographs say about it.} "
-        "Descriptive, after the pre-registered tests; fine-tuned rater. Damage pairs recorded worse or "
+        "Descriptive, after the pre-specified tests; fine-tuned rater. Damage pairs recorded worse or "
         "unchanged, with recorded worsening as the outcome and, as offset, the cohort's rate of recorded "
         "worsening for the damage's type and previous grade, with each office's own intercept. "
         "\\emph{SD}: maximum-likelihood standard deviation (log-odds) of a random intercept of site "

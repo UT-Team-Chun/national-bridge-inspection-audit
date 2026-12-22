@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
 M = HERE.parent.parent / "research" / "measurements"
-COHORTS = [("Kanto, half B", "p1_audit/answer_scoring_half_b.json"), ("Chubu", "chubu/answer_scoring.json"),
+COHORTS = [("Kanto confirmation half", "p1_audit/answer_scoring_half_b.json"), ("Chubu", "chubu/answer_scoring.json"),
            ("FY2024, nine regions", "national_s1/answer_scoring.json"),
            ("FY2025 cohort", "national_s1_confirm/answer_scoring.json")]  # fmt: skip
 RATERS = [("E7", "Fine-tuned"), ("E14", "Reinforcement-learned")]
@@ -45,12 +45,12 @@ def main() -> None:
             body.append(" & ".join(row) + " \\\\")
         body.append("\\addlinespace[2pt]")
     body = body[:-1]
-    caption = ("\\textbf{How the rater's answers were scored.} Descriptive, after the pre-registered tests. "
+    caption = ("\\textbf{How the rater's answers were scored.} Descriptive, after the pre-specified tests. "
                "Composition: the share (\\%) of the nine answers per photograph on photographs recorded as "
                "corrosion that name corrosion (C), coating deterioration (CD, the same family), another type "
                "(O) or no damage (N). AUROC: recorded worsening against damages unchanged at the same previous "
                "grade in the same region (van Elteren weights; 95\\% intervals from 2,000 bootstraps over site "
-               "units within regions) under the registered score, which counts an answer naming another type of "
+               "units within regions) under the merged family score, which counts an answer naming another type of "
                "the family at that type's grade; with those answers left out (CD out); and with only the answers "
                "naming the recorded type or no damage (type only), which keeps the share of pairs shown (Kept).")  # fmt: skip
     lines = ["% written by scripts/table_si_scoring.py from the answer_scoring outputs",
@@ -60,7 +60,7 @@ def main() -> None:
              "& & \\multicolumn{4}{c}{Composition, corrosion (\\%)} & \\multicolumn{4}{c}{Corrosion worsening} & "
              "\\multicolumn{2}{c}{Cracking worsening} \\\\",
              "\\cmidrule(lr){3-6}\\cmidrule(lr){7-10}\\cmidrule(lr){11-12}",
-             "Cohort & Rater & C & CD & O & N & Registered & CD out & Type only & Kept (\\%) & Registered & Type only \\\\",
+             "Cohort & Rater & C & CD & O & N & Merged & CD out & Type only & Kept (\\%) & Merged & Type only \\\\",
              "\\midrule", *body, "\\bottomrule", "\\end{tabular}", "\\end{sidewaystable}", ""]  # fmt: skip
     out = HERE / "figures" / "si_table_scoring.tex"
     out.write_text("\n".join(lines), encoding="utf-8")

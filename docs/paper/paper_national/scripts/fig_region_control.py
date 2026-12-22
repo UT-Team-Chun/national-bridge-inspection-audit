@@ -93,12 +93,28 @@ def text_box(t: plt.Annotation, renderer: object) -> Bbox:
     return Text.get_window_extent(t, renderer).expanded(1.18, 1.45)
 
 
-def place_labels(ax: plt.Axes, points: list[tuple[float, float, str, str]], renderer: object) -> None:
+def place_labels(
+    ax: plt.Axes,
+    points: list[tuple[float, float, str, str]],
+    ebars: list[tuple[float, float, float, float]],
+    renderer: object,
+) -> None:
     """Name each point where its label hides no other label and no marker: the first of OFFSETS that
     is free, else the one with the least overlap (greedy, in the order given)."""
     to_px = ax.transData.transform
     r = MARKER_PT * 0.8 * ax.figure.dpi / 72  # the marker with a margin
     markers = [Bbox.from_extents(*(to_px((x, y)) - r), *(to_px((x, y)) + r)) for x, y, _, _ in points]
+    bar_boxes = []
+    for x0, y0, x1, y1 in ebars:
+        p0, p1 = to_px((x0, y0)), to_px((x1, y1))
+        bar_boxes.append(
+            Bbox.from_extents(
+                min(p0[0], p1[0]) - 1.2,
+                min(p0[1], p1[1]) - 1.2,
+                max(p0[0], p1[0]) + 1.2,
+                max(p0[1], p1[1]) + 1.2,
+            )
+        )
     frame = ax.get_window_extent(renderer)
     placed: list[Bbox] = []
     for i, (x, y, text, color) in enumerate(points):
@@ -112,6 +128,7 @@ def place_labels(ax: plt.Axes, points: list[tuple[float, float, str, str]], rend
             box = text_box(t, renderer)
             cost = sum(overlap(box, o) for o in placed) + 3 * sum(
                 overlap(box, m) for j, m in enumerate(markers) if j != i)
+            cost += 0.35 * sum(overlap(box, b) for b in bar_boxes)
             cost += box.width * box.height - overlap(box, frame)  # outside the axes
             cost += 0.004 * box.width * box.height * (dx * dx + dy * dy) ** 0.5 / LEADER_PT  # nearer is better
             # a name closer to another point than to its own would be read as that point's
@@ -138,6 +155,7 @@ def main() -> None:
     fig.get_layout_engine().set(w_pad=0.05, wspace=0.05)
     data = [fy2024(), fy2025()]
     labels: dict[int, list[tuple[float, float, str, str]]] = {0: [], 1: []}
+    ebars: dict[int, list[tuple[float, float, float, float]]] = {0: [], 1: []}
     for k, (ax, (t, title)) in enumerate(zip(axes, TYPES, strict=True)):
         for (label, color, marker), (repairs, types) in zip(COHORTS, data, strict=True):
             for key, name in REGIONS.items():
@@ -148,6 +166,8 @@ def main() -> None:
                 enough = int(rep["counts"].get("better", 0)) >= MIN_BETTER
                 ax.plot([q["low"], q["high"]], [wor["estimate"]] * 2, color=color, lw=0.55, alpha=0.55)
                 ax.plot([q["estimate"]] * 2, [wor["low"], wor["high"]], color=color, lw=0.55, alpha=0.55)
+                ebars[k].append((q["low"], wor["estimate"], q["high"], wor["estimate"]))
+                ebars[k].append((q["estimate"], wor["low"], q["estimate"], wor["high"]))
                 ax.plot(q["estimate"], wor["estimate"], marker, ms=MARKER_PT, color=color, mew=0.9,
                         mfc=color if enough else "white", zorder=3)  # fmt: skip
                 labels[k].append((q["estimate"], wor["estimate"], name, color))
@@ -172,7 +192,7 @@ def main() -> None:
     renderer = canvas.get_renderer()
     for k, ax in enumerate(axes):
         # the FY2025 cohort (confirmation) is named first, then FY2024
-        place_labels(ax, sorted(labels[k], key=lambda p: p[3] != COHORTS[1][1]), renderer)
+        place_labels(ax, sorted(labels[k], key=lambda p: p[3] != COHORTS[1][1]), ebars[k], renderer)
     out = HERE / "figures" / "fig_region_control.pdf"
     fig.savefig(out)
     print(f"wrote {out}")

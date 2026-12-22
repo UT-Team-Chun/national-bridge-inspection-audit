@@ -1,5 +1,5 @@
 "Source Data, Fig. 4c"
-Panel,"Mean score of current photographs by recorded corrosion grade, counting only the answers that name corrosion or no damage (Fine-tuned rater (internal key E7))"
+Panel,"Mean score of current photographs by recorded corrosion grade, counting only the answers that name corrosion or no damage (Fine-tuned rater)"
 Units,mean score (0 to 1; one grade step = 0.25)
 n,current photographs per cohort and grade (column 'Current photographs'; answers / 9)
 Generating script,docs/paper/paper_national/scripts/fig_scoring.py

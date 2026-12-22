@@ -56,11 +56,11 @@ def main() -> None:
         r"\begin{table}[ht]",
         r"\singlespacing",
         r"\centering",
-        r"\caption{\textbf{Pre-registered two-photograph blind expert evaluation across Kanto and Chubu.}",
-        r"Four bridge-inspection engineers (7--13 years' experience; 32/32 attention checks passed; 83.3\% direction consistency across 30 left--right swapped repeats, $\kappa=0.721$) evaluated 313 five-year pairs (226 Kanto confirmation half, 87 Chubu database) and 35 same-inspection controls (25 Kanto, 10 Chubu), two raters per item, blind to temporal order, recorded grades, cohort and control status (10,000 bootstrap replicates, seed 0).",
-        f"\\textbf{{a}}, Pre-registered confirmatory tests and population shares on Kanto confirmation pairs (Holm's correction at one-sided $\\alpha=0.05$ over E-H1 and E-H2 after the repair prerequisite), with pre-specified sensitivity intervals; above the single-photograph noise floor ($|\\Delta V|>0.481$, {n_above_dec} decided items), rater and change-seeing engineer majorities agreed on direction for {n_above_chg_agree}/{n_above_chg} items ({100.0 * n_above_chg_agree / n_above_chg:.1f}\\%, {n_above_rev}/{n_above_dec} = {100.0 * n_above_rev / n_above_dec:.1f}\\% reversals).",
+        r"\caption{\textbf{Pre-specified two-photograph blind expert evaluation across Kanto and Chubu.}",
+        r"Four bridge-inspection engineers (7--13 years' experience; 32/32 attention checks passed; 83.3\% direction consistency across 30 scorable pairs of the 32 left--right swapped repeats, $\kappa=0.721$) evaluated 313 five-year pairs (226 Kanto confirmation half, 87 Chubu database) and 35 same-inspection controls (25 Kanto, 10 Chubu), two raters per item, blind to temporal order, recorded grades, cohort and control status (10,000 bootstrap replicates, seed 0).",
+        f"\\textbf{{a}}, Pre-specified confirmatory tests and population shares on Kanto confirmation pairs (Holm's correction at one-sided $\\alpha=0.05$ over E-H1 and E-H2 after the repair prerequisite), with pre-specified sensitivity intervals; above the single-photograph noise floor ($|\\Delta V|>0.481$, {n_above_dec} decided items), rater and change-seeing engineer majorities agreed on direction for {n_above_chg_agree}/{n_above_chg} items ({100.0 * n_above_chg_agree / n_above_chg:.1f}\\%, {n_above_rev}/{n_above_dec} = {100.0 * n_above_rev / n_above_dec:.1f}\\% reversals).",
         r"\textbf{b}, Pre-specified inverse-probability-weighted (IPW) agreement, continuous human-change correlation $r_{\text{IPW}}(\Delta V, S_{\text{human}})$, and population visual-change shares by cohort and damage type (substantive criterion: $\text{AUROC}_{\text{worse}}$ lower bound $>0.60$ or $\kappa_{\text{IPW}}$ lower bound $>0.20$; cells with $<10$ majority items on either side omit binary AUROC as pre-specified).",
-        f"\\textbf{{c}}, Single-photograph corrosion yardstick independent of official grades (84 Kanto and 50 Chubu corrosion photographs; Kanto expert adjacent-grade AUROCs: b vs.\\ c {au_bc}, c vs.\\ d {au_cd}) and five-option corrosion-versus-coating boundary check.}}",
+        f"\\textbf{{c}}, Single-photograph corrosion yardstick independent of official grades (84 Kanto and 50 Chubu corrosion photographs; Kanto expert adjacent-grade AUROCs: b vs.\\ c {au_bc}, c vs.\\ d {au_cd}) and five-option corrosion-versus-coating boundary check. CI, confidence interval; OOD, out-of-distribution; QWK, quadratic-weighted kappa.}}",
         r"\label{stab:expert}",
         r"\scriptsize",
         r"\setlength{\tabcolsep}{3.2pt}",
@@ -71,13 +71,13 @@ def main() -> None:
         r"Quantity & Primary estimate (95\% interval) & Site-cluster / Unsure-as-same & Decision (Holm $p$) \\",
         r"\midrule",
         f"Prerequisite: repairs seen (better minus unchanged) & +{fmt_ci(e['repairs_contrast'], pct=True)} & "
-        f"+{fmt_num(sb['repairs_contrast']['estimate'], pct=True)} / +{fmt_num(ua['repairs_contrast']['estimate'], pct=True)} & "
+        f"+{fmt_ci(sb['repairs_contrast'], pct=True)} / +{fmt_num(ua['repairs_contrast']['estimate'], pct=True)} & "
         f"Met ($p<0.0001$) \\\\",
         f"E-H1: net unrecorded worsening on unchanged records & +{fmt_ci(e['E1_net'], pct=True)} & "
-        f"+{fmt_num(sb['E1_net']['estimate'], pct=True)} / +{fmt_num(ua['E1_net']['estimate'], pct=True)} & "
+        f"+{fmt_ci(sb['E1_net'], pct=True)} / +{fmt_num(ua['E1_net']['estimate'], pct=True)} & "
         f"Supported ($p={t['E-H1']['p_holm']:.4f}$) \\\\",
         f"E-H2: direction agreement $\\kappa$, rater vs.\\ experts & {fmt_ci(e['kappa_rater'])} & "
-        f"{fmt_num(sb['kappa_rater']['estimate'])} / {fmt_num(ua['kappa_rater']['estimate'])} & "
+        f"{fmt_ci(sb['kappa_rater'])} / {fmt_num(ua['kappa_rater']['estimate'])} & "
         f"Supported ($p<0.0001$) \\\\",
         f"Unchanged records seen worse ($E_1$) / controls false change & {fmt_ci(e['E1'], pct=True)} & "
         f"Controls: {fmt_ci(e['control_false_change'], pct=True)} & Described (excl.\\ 2-place: {fmt_num(w2['E1']['estimate'], pct=True)}) \\\\",
@@ -111,8 +111,11 @@ def main() -> None:
         aw = fmt_num(b["auroc_worse"]["estimate"]) if b["auroc_worse_n"]["reported"] else "n/a"
         awt = fmt_num(b["auroc_worse_tie_inclusive"]["estimate"]) if b["auroc_worse_tie_inclusive_n"]["reported"] else "n/a"
         ab = fmt_num(b["auroc_better"]["estimate"]) if b["auroc_better_n"]["reported"] else "n/a"
-        e1 = fmt_num(b["E1"]["estimate"], pct=True)
+        n_same = sum(int(v) for k, v in b["cells"].items() if k.startswith("same|"))
+        e1 = f"{fmt_ci(b['E1'], pct=True)} ($n={n_same}$)"
         e2 = fmt_num(b["E2"]["estimate"], pct=True)
+        if (coh, tp) == ("chubu", "all"):
+            e2 += f"; net {fmt_ci(d['by_cohort']['chubu']['estimates']['E1_net'], pct=True)}"
         rd = reading_labels.get(b.get("reading", ""), b.get("reading", ""))
         lines.append(
             f"{label} ({n_it}; {rd}) & {kipw} / {rcorr_s} & {aw} ({awt}) / {ab} & {e1} / {e2} \\\\"

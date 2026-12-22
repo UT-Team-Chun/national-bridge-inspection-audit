@@ -1,5 +1,5 @@
 "Source Data, Supplementary Fig. 6b"
-Panel,"AUROC against unchanged records for bulk-recorded worsenings and other worsenings, and for corrosion worsening without the bulk units, FY2024 (Fine-tuned rater (internal key E7))"
+Panel,"AUROC against unchanged records for bulk-recorded worsenings and other worsenings, and for corrosion worsening without the bulk units, FY2024 (Fine-tuned rater)"
 Units,"AUROC (dimensionless, 0 to 1)"
 n,recorded worsenings per row (column 'n worse')
 Generating script,docs/paper/paper_national/scripts/fig_bulk.py

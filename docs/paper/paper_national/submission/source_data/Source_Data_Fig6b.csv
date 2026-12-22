@@ -34,15 +34,15 @@ Partial coupling (gamma = 0.50),25,45.330322904645456
 Partial coupling (gamma = 0.50),30,53.14046203950029
 Partial coupling (gamma = 0.50),35,60.08773283954098
 Partial coupling (gamma = 0.50),40,66.18213708474104
-Upper envelope (gamma = 1.0),0,0.0
-Upper envelope (gamma = 1.0),5,13.87333847842378
-Upper envelope (gamma = 1.0),10,30.69970513322793
-Upper envelope (gamma = 1.0),15,46.44615845496646
-Upper envelope (gamma = 1.0),20,59.68397228945965
-Upper envelope (gamma = 1.0),25,70.1888822384687
-Upper envelope (gamma = 1.0),30,78.23581650581029
-Upper envelope (gamma = 1.0),35,84.25782077380038
-Upper envelope (gamma = 1.0),40,88.69215474354127
+Full coupling (gamma = 1.0),0,0.0
+Full coupling (gamma = 1.0),5,13.87333847842378
+Full coupling (gamma = 1.0),10,30.69970513322793
+Full coupling (gamma = 1.0),15,46.44615845496646
+Full coupling (gamma = 1.0),20,59.68397228945965
+Full coupling (gamma = 1.0),25,70.1888822384687
+Full coupling (gamma = 1.0),30,78.23581650581029
+Full coupling (gamma = 1.0),35,84.25782077380038
+Full coupling (gamma = 1.0),40,88.69215474354127
 Low-carry-over office tertile (empirical),0,0.0
 Low-carry-over office tertile (empirical),5,8.870697399527183
 Low-carry-over office tertile (empirical),10,19.874275385342788

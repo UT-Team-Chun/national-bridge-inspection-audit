@@ -1,12 +1,12 @@
 "Source Data, Supplementary Fig. 2b"
-Panel,"The FY2025 cohort's pre-registered contrast: within-region AUROC minus 0.5 for corrosion worsening in the other seven regions and in Hokkaido and Shikoku, and their difference, with sensitivity readings (Fine-tuned rater (internal key E7))"
+Panel,"The FY2025 cohort's pre-specified contrast: within-region AUROC minus 0.5 for corrosion worsening in the other seven regions and in Hokkaido and Shikoku, and their difference, with sensitivity readings (Fine-tuned rater)"
 Units,plotted: AUROC minus 0.5 (groups) or difference in AUROC (Difference row); raw AUROC also given
 n,"recorded corrosion worsenings: other seven regions 198, Hokkaido and Shikoku 638"
 Generating script,docs/paper/paper_national/scripts/fig_corrosion.py
 Input files,docs/research/measurements/national_s1_confirm/contrast.json
 Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
 Note,95% region-stratified site-bootstrap intervals; 'Offices as clusters' resamples offices.
-Note,Holm-adjusted p (pre-registered decisions): difference (V-H3) p = 0.4481; other seven regions above 0.5 (V-H4) p = 0.0018; cracking (V-H2) p = 0.0.
+Note,Holm-adjusted p (pre-specified decisions): difference (V-H3) p = 0.4481; other seven regions above 0.5 (V-H4) p = 0.0018; cracking (V-H2) p = 0.0.
 
 Row,Reading,Plotted estimate,Plotted 95% CI low,Plotted 95% CI high,AUROC or difference (raw),Raw 95% CI low,Raw 95% CI high,One-sided bootstrap p (p_above)
 Other seven regions,Primary,0.09405640424748463,0.03459417570306356,0.1527992298001074,0.5940564042474846,0.5345941757030636,0.6527992298001074,0.0009

@@ -2,7 +2,7 @@
 \begin{sidewaystable}[p]
 \singlespacing
 \centering
-\caption{\textbf{How the rater's answers were scored.} Descriptive, after the pre-registered tests. Composition: the share (\%) of the nine answers per photograph on photographs recorded as corrosion that name corrosion (C), coating deterioration (CD, the same family), another type (O) or no damage (N). AUROC: recorded worsening against damages unchanged at the same previous grade in the same region (van Elteren weights; 95\% intervals from 2,000 bootstraps over site units within regions) under the registered score, which counts an answer naming another type of the family at that type's grade; with those answers left out (CD out); and with only the answers naming the recorded type or no damage (type only), which keeps the share of pairs shown (Kept).}
+\caption{\textbf{How the rater's answers were scored.} Descriptive, after the pre-specified tests. Composition: the share (\%) of the nine answers per photograph on photographs recorded as corrosion that name corrosion (C), coating deterioration (CD, the same family), another type (O) or no damage (N). AUROC: recorded worsening against damages unchanged at the same previous grade in the same region (van Elteren weights; 95\% intervals from 2,000 bootstraps over site units within regions) under the merged family score, which counts an answer naming another type of the family at that type's grade; with those answers left out (CD out); and with only the answers naming the recorded type or no damage (type only), which keeps the share of pairs shown (Kept).}
 \label{tab:si_scoring}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -10,9 +10,9 @@
 \toprule
 & & \multicolumn{4}{c}{Composition, corrosion (\%)} & \multicolumn{4}{c}{Corrosion worsening} & \multicolumn{2}{c}{Cracking worsening} \\
 \cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-12}
-Cohort & Rater & C & CD & O & N & Registered & CD out & Type only & Kept (\%) & Registered & Type only \\
+Cohort & Rater & C & CD & O & N & Merged & CD out & Type only & Kept (\%) & Merged & Type only \\
 \midrule
-Kanto, half B & Fine-tuned & 76 & 6 & 12 & 6 & 0.627 (0.57--0.68) & 0.643 (0.57--0.71) & 0.635 (0.55--0.71) & 97 & 0.751 (0.62--0.89) & 0.775 (0.65--0.91) \\
+Kanto confirmation half & Fine-tuned & 76 & 6 & 12 & 6 & 0.627 (0.57--0.68) & 0.643 (0.57--0.71) & 0.635 (0.55--0.71) & 97 & 0.751 (0.62--0.89) & 0.775 (0.65--0.91) \\
  & Reinforcement-learned & 78 & 5 & 8 & 10 & 0.611 (0.53--0.68) & 0.619 (0.52--0.70) & 0.604 (0.50--0.69) & 97 & 0.728 (0.58--0.87) & 0.746 (0.60--0.89) \\
 \addlinespace[2pt]
 Chubu & Fine-tuned & 51 & 13 & 16 & 20 & 0.524 (0.45--0.61) & 0.633 (0.56--0.71) & 0.657 (0.58--0.73) & 93 & 0.693 (0.61--0.81) & 0.676 (0.59--0.79) \\

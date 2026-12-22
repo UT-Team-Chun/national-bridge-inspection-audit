@@ -1,11 +1,11 @@
 "Source Data, Supplementary Fig. 3c"
-Panel,"The fine-tuned (x) and the reinforcement-learned (y) rater's pooled AUROCs for recorded repair, cracking worsening and corrosion worsening in the four pre-registered cohorts"
+Panel,"The fine-tuned (x) and the reinforcement-learned (y) rater's pooled AUROCs for recorded repair, cracking worsening and corrosion worsening in the four pre-specified cohorts"
 Units,"AUROC (dimensionless, 0 to 1)"
 n,pooled cohorts (see Fig2a-c for counts)
 Generating script,docs/paper/paper_national/scripts/fig_robustness.py
 Input files,docs/research/measurements/p1_audit/half_b_n8/audit.json; docs/research/measurements/chubu/audit/audit.json; docs/research/measurements/national_s1/audit/audit.json; docs/research/measurements/national_s1_confirm/audit/audit.json
 Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
-Note,"Internal keys: fine-tuned rater E7, reinforcement-learned rater E14."
+Note,Fine-tuned and reinforcement-learned rater pooled AUROCs.
 
 Cohort,Quantity,Fine-tuned rater AUROC (x),Reinforcement-learned rater AUROC (y),Fine-tuned 95% CI low (not plotted),Fine-tuned 95% CI high (not plotted),Reinforcement-learned 95% CI low (not plotted),Reinforcement-learned 95% CI high (not plotted)
 Kanto,Repair,0.7847532095975381,0.7942798240130787,0.7345921986740984,0.8275852925710435,0.7424393755471215,0.834968777336664

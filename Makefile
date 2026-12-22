@@ -1,7 +1,7 @@
 # Reproducibility targets for National Bridge Inspection Audit
 #
 #   make test          -- run synthetic unit tests across alg and cgm_ml
-#   make verify-paper  -- verify all 183 manuscript checks and 0 privacy findings on Source_Data.xlsx
+#   make verify-paper  -- verify all 185 manuscript checks and 0 privacy findings on Source_Data.xlsx
 #                         and regenerate manuscript/SI LaTeX tables from docs/research/measurements/
 
 .PHONY: test verify-paper
@@ -16,4 +16,4 @@ verify-paper:
 	cd ml && PYTHONPATH=src:../alg uv run --group analysis python ../docs/paper/paper_national/scripts/table_si_expert.py
 	cd ml && PYTHONPATH=src:../alg uv run --group analysis python ../docs/paper/paper_national/scripts/table_si_institutional.py
 	@rm -rf tmp_verify
-	@echo "OK: 183/183 Source Data checks and table generators verified from committed aggregate JSONs."
+	@echo "OK: 185/185 Source Data checks and table generators verified from committed aggregate JSONs."

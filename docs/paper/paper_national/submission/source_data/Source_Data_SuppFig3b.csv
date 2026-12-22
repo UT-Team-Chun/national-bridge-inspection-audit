@@ -1,5 +1,5 @@
 "Source Data, Supplementary Fig. 3b"
-Panel,Photograph size: change in the mean visible severity when the same photographs are re-encoded at their own size and reduced to 960 and 640 pixels (Fine-tuned rater (internal key E7))
+Panel,Photograph size: change in the mean visible severity when the same photographs are re-encoded at their own size and reduced to 960 and 640 pixels (Fine-tuned rater)
 Units,change in visible severity (re-encoded minus original; severity on a 0 to 1 scale); share (%)
 n,"1,200 photographs (all types); 150 corrosion photographs"
 Generating script,docs/paper/paper_national/scripts/fig_robustness.py

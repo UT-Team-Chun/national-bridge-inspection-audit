@@ -1,5 +1,5 @@
 "Source Data, Fig. 4e"
-Panel,"The other regions minus Hokkaido and Shikoku in the corrosion-worsening AUROC, two national cohorts, three scores (Fine-tuned rater (internal key E7))"
+Panel,"The other regions minus Hokkaido and Shikoku in the corrosion-worsening AUROC, two national cohorts, three scores (Fine-tuned rater)"
 Units,difference in AUROC (other regions minus Hokkaido and Shikoku)
 n,"as Fig4d, national cohorts"
 Generating script,docs/paper/paper_national/scripts/fig_scoring.py

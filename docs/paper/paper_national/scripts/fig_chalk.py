@@ -133,10 +133,12 @@ def panel_b(ax: plt.Axes, inst: dict) -> None:
     mf = inst["marks_and_chalk_forensics"]
     ys = np.arange(len(COHORT_SPECS))[::-1]
     shares = []
+    denoms = []
     aurocs = []
     for ckey, _ in COHORT_SPECS:
         unch = mf[ckey]["side_by_side_marks"]["cracking"]["same"]
         shares.append(unch["chalk_width_grew_when_both"] * 100.0)
+        denoms.append(int(unch["both_width_mm_pairs"]))
         q = mf[ckey]["cracking_causal_decomposition"]["E7"][
             "vlm_unchanged_grade_chalk_grew_vs_equal"
         ]
@@ -147,11 +149,11 @@ def panel_b(ax: plt.Axes, inst: dict) -> None:
         q = aurocs[idx]
         ax.plot([q["low"], q["high"]], [y0, y0], color=BLUE, lw=1.1)
         ax.plot(q["estimate"], y0, "D", ms=3.8, color=BLUE)
-        np_g, nn_e = q["pairs_chalk_grew"], q["pairs_chalk_equal"]
+        np_g = q["pairs_chalk_grew"]
         ax.text(
             0.805,
             y0,
-            f"{shares[idx]:.1f}% grew\n({np_g}/{np_g + nn_e})",
+            f"{shares[idx]:.1f}% grew\n({np_g}/{denoms[idx]:,})",
             fontsize=6.2,
             va="center",
             ha="left",
@@ -207,7 +209,7 @@ def panel_c(ax: plt.Axes, cf: dict) -> None:
     ax.tick_params(axis="x", length=0)
     ax.set_ylim(0.45, 0.86)
     ax.set_yticks([0.5, 0.6, 0.7, 0.8])
-    ax.set_ylabel("Severe-grade AUROC (d/e vs b/c,\n600 FY2025 cracking photographs)")
+    ax.set_ylabel("Severe-grade AUROC (d/e vs milder,\n600 FY2025 cracking photographs)")
     ax.legend(frameon=False, loc="upper right", handlelength=1.2, borderaxespad=0.1)
     title(ax, "d  Counterfactual de-chalking retains crack signal")
 
@@ -324,8 +326,8 @@ def _load_crack_showcase(npz_path: Path | None) -> list[tuple[str, np.ndarray, t
     # Zoom onto the upper concrete crack & erased white '0.3' chalk region (y=60..240, x=60..240)
     crop = sq[60:240, 60:240].copy()
     dech = sq_dech[60:240, 60:240].copy()
-    w01, box01 = _synth_chalk_rgb(dech, "W=0.1mm")
-    w05, box05 = _synth_chalk_rgb(dech, "W=0.5mm")
+    w01, box01 = _synth_chalk_rgb(crop, "W=0.1mm")
+    w05, box05 = _synth_chalk_rgb(crop, "W=0.5mm")
     return [
         ("Unmodified (orig: chalk '0.3')", crop, None),
         ("Chalk-suppressed (dechalk)", dech, None),

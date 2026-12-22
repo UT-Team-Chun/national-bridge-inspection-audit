@@ -1436,6 +1436,360 @@ def analyse_deterioration_distortion(
                     [t for v in nat_corr_high.values() for t in v], ("b", "c")
                 ),
             },
+            **(
+                {
+                    "covariate_adjusted_office_carryover_checks": analyse_covariate_adjusted_office_carryover_checks(
+                        xroad_cache=xroad_cache,
+                        pdf_rows=pdf_rows,
+                        registry_paths=registry_paths,
+                        offices_json=offices_json,
+                        climate_cache=xroad_cache.parent.parent / "derived/inspection_vlm/v1/climate/zips",
+                    )
+                }
+                if (xroad_cache.parent.parent / "derived/inspection_vlm/v1/climate/zips").is_dir()
+                else {}
+            ),
+        },
+    }
+
+
+def analyse_covariate_adjusted_office_carryover_checks(
+    xroad_cache: Path,
+    pdf_rows: Path,
+    registry_paths: Sequence[Path],
+    offices_json: Path,
+    climate_cache: Path,
+) -> dict[str, Any]:
+    """Covariate-standardized (G-computation) Markov service-life checks across office carry-over
+    regimes and 41-office covariate-adjusted worsening correlations (member class, bridge structure,
+    1-km mesh climate normals, and regional bureau fixed effects)."""
+    from scipy.optimize import minimize
+    from scipy.special import logsumexp
+
+    from cgm_ml.datasets.climate import normals_for
+
+    def _fit_mn(X: np.ndarray, y: np.ndarray, n_classes: int, l2: float = 1.0) -> np.ndarray:
+        n, d = X.shape
+        Xb = np.hstack([X, np.ones((n, 1))])
+        k1 = n_classes - 1
+
+        def loss_grad(w_flat: np.ndarray) -> tuple[float, np.ndarray]:
+            W = w_flat.reshape(d + 1, k1)
+            logits = np.hstack([Xb @ W, np.zeros((n, 1))])
+            lse = logsumexp(logits, axis=1, keepdims=True)
+            probs = np.exp(logits - lse)
+            nll = -np.sum(logits[np.arange(n), y] - lse[:, 0]) + 0.5 * l2 * np.sum(W[:-1] ** 2)
+            y_oh = np.zeros((n, n_classes))
+            y_oh[np.arange(n), y] = 1.0
+            G = Xb.T @ (probs[:, :k1] - y_oh[:, :k1])
+            G[:-1] += l2 * W[:-1]
+            return float(nll), G.ravel()
+
+        return minimize(loss_grad, np.zeros((d + 1) * k1), jac=True, method="L-BFGS-B").x.reshape(d + 1, k1)
+
+    def _pred_mn(X: np.ndarray, W: np.ndarray) -> np.ndarray:
+        Xb = np.hstack([X, np.ones((X.shape[0], 1))])
+        logits = np.hstack([Xb @ W, np.zeros((X.shape[0], 1))])
+        logits -= logsumexp(logits, axis=1, keepdims=True)
+        return np.exp(logits)
+
+    fids_area: dict[str, str] = {}
+    for rp in registry_paths:
+        if rp.exists():
+            for row in read_jsonl_gz(rp):
+                fids_area.setdefault(str(row["bridge"]), str(row["area"]))
+    off_map = json.loads(offices_json.read_text(encoding="utf-8")) if offices_json.exists() else {}
+
+    pts: list[tuple[str, float, float]] = []
+    for fid in sorted(fids_area):
+        try:
+            lat_s, lon_s = fid.split(",")
+            pts.append((fid, float(lat_s), float(lon_s)))
+        except ValueError:
+            pass
+    clim_map = normals_for(pts, climate_cache)
+    n_clim_ok = sum(1 for v in clim_map.values() if v.get("temp_mean") is not None)
+
+    def _read_bridge(fid: str) -> tuple[Any, ...] | None:
+        pair_res = registry_key_pairs(xroad_cache, fid, pdf_rows)
+        if pair_res is None:
+            return None
+        cov, meas_items = pair_res
+        if cov < MIN_COVERAGE:
+            return None
+        off_label = str((off_map.get(fid) or {}).get("office") or office_of(xroad_cache, fid) or "")
+        area = fids_area[fid]
+        area_off = f"{area}|{off_label}" if off_label else ""
+        m_out = [(stratum, mp, mc) for stratum, mp, mc, _g0, _g1 in meas_items]
+        earlier_rows = v0.fold(v0.xroad_raw_rows(xroad_cache, fid, v0.EARLIER))
+        later_rows = v0.fold(v0.xroad_raw_rows(pdf_rows, fid, LATER, v0.FORMS[:1]))
+        by_k = {(r["span"], r["member_code"], r["element"], r["damage_type"]): r for r in later_rows}
+
+        spans = {str(r.get("span") or "").split(".")[0].split("-")[0] for r in earlier_rows if r.get("span") is not None}
+        el_set = {(r.get("span"), r.get("member_code"), r.get("element")) for r in earlier_rows}
+        n_rows = max(len(earlier_rows), 1)
+        n_steel = sum(1 for r in earlier_rows if str(r.get("damage_type") or "") in (CORROSION, COATING))
+        n_crack = sum(1 for r in earlier_rows if str(r.get("damage_type") or "") == CRACKING)
+        n_cde = sum(1 for r in earlier_rows if str(r.get("grade") or "") in ("c", "d", "e"))
+        b_struct = {
+            "log_elements": math.log1p(len(el_set)),
+            "log_spans": math.log1p(len(spans)),
+            "steel_share": n_steel / n_rows,
+            "crack_share": n_crack / n_rows,
+            "init_cde_share": n_cde / n_rows,
+        }
+        w_rows = []
+        crack_rows = []
+        for r in earlier_rows:
+            c = by_k.get((r["span"], r["member_code"], r["element"], r["damage_type"]))
+            if c is None:
+                continue
+            g0, g1 = str(r.get("grade") or ""), str(c.get("grade") or "")
+            dt = str(r.get("damage_type") or "")
+            mc_code = str(r.get("member_code") or "UNK")
+            if g0 in ("b", "c", "d") and g1 in DEGREES and area_off:
+                w_rows.append((dt, mc_code, g0, int(DEGREES.index(g1) > DEGREES.index(g0))))
+            if dt == CRACKING and g0 in ("b", "c") and g1 in ("b", "c", "d", "e"):
+                if DEGREES.index(g1) >= DEGREES.index(g0):
+                    crack_rows.append((mc_code, g0, g1))
+        return fid, area, area_off, b_struct, m_out, w_rows, crack_rows
+
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        fetched = [x for x in pool.map(_read_bridge, sorted(fids_area)) if x is not None]
+
+    nat_meas_by_off: dict[str, list[Any]] = defaultdict(list)
+    nat_off_w: dict[str, list[int]] = defaultdict(list)
+    for _fid, _area, aoff, _bs, m_out, w_rows, _cr in fetched:
+        if aoff:
+            nat_meas_by_off[aoff].extend(m_out)
+            nat_off_w[aoff].extend([w for _, _, _, w in w_rows])
+
+    nat_off_pis: dict[str, float] = {}
+    for aoff, m_list in nat_meas_by_off.items():
+        obs_o, ch_o, cnt_o = chance_level(m_list)
+        w_list = nat_off_w.get(aoff, [])
+        if cnt_o >= 40 and len(w_list) >= 40:
+            nat_off_pis[aoff] = max(0.0, (obs_o - ch_o) / max(1.0 - ch_o, 1e-6))
+
+    s_noffs = sorted(nat_off_pis, key=lambda o: nat_off_pis[o])
+    n_tertile = max(len(s_noffs) // 3, 1)
+    low_offs = set(s_noffs[:n_tertile])
+    high_offs = set(s_noffs[-n_tertile:])
+
+    clim_keys = ("temp_mean", "temp_jan_min", "precip", "snow_depth_max")
+    reg_clim_med: dict[tuple[str, str], float] = {}
+    for k in clim_keys:
+        all_v = [clim_map[fid][k] for fid, *_ in fetched if clim_map.get(fid, {}).get(k) is not None]
+        g_med = float(np.median(all_v)) if all_v else 0.0
+        for area in {a for _, a, *_ in fetched}:
+            av = [clim_map[fid][k] for fid, a, *_ in fetched if a == area and clim_map.get(fid, {}).get(k) is not None]
+            reg_clim_med[(area, k)] = float(np.median(av)) if av else g_med
+
+    def get_clim(fid: str, area: str) -> list[float]:
+        cm = clim_map.get(fid) or {}
+        tm = cm.get("temp_mean") if cm.get("temp_mean") is not None else reg_clim_med[(area, "temp_mean")]
+        tj = cm.get("temp_jan_min") if cm.get("temp_jan_min") is not None else reg_clim_med[(area, "temp_jan_min")]
+        pr = cm.get("precip") if cm.get("precip") is not None else reg_clim_med[(area, "precip")]
+        sn = cm.get("snow_depth_max") if cm.get("snow_depth_max") is not None else reg_clim_med[(area, "snow_depth_max")]
+        return [float(tm), float(tj), math.log1p(max(float(pr), 0.0)), math.log1p(max(float(sn), 0.0))]
+
+    all_areas = sorted({a for _, a, *_ in fetched})
+    top_members = [
+        m for m, _ in Counter(mc for _, _, aoff, _, _, _, cr in fetched if aoff in nat_off_pis for mc, _, _ in cr).most_common(10)
+    ]
+
+    def feat_vec(
+        area: str, mc: str, b_struct: dict[str, float], fid: str,
+        include_region: bool = True, include_struct: bool = True, include_clim: bool = True,
+    ) -> list[float]:
+        v: list[float] = []
+        if include_region:
+            v.extend([1.0 if area == a else 0.0 for a in all_areas[:-1]])
+        if include_struct:
+            v.extend([1.0 if mc == tm else 0.0 for tm in top_members])
+            v.extend([
+                b_struct["log_elements"], b_struct["log_spans"],
+                b_struct["steel_share"], b_struct["crack_share"], b_struct["init_cde_share"],
+            ])
+        if include_clim:
+            v.extend(get_clim(fid, area))
+        return v
+
+    cr_items_lh = []
+    cr_items_41 = []
+    for fid, area, aoff, bs, _, _, cr in fetched:
+        if aoff not in nat_off_pis:
+            continue
+        pi_o = nat_off_pis[aoff]
+        for mc, g0, g1 in cr:
+            dst = "de" if g1 in ("d", "e") else g1
+            rec = (fid, area, aoff, pi_o, mc, bs, g0, dst)
+            cr_items_41.append(rec)
+            if aoff in low_offs or aoff in high_offs:
+                cr_items_lh.append(rec)
+
+    init_lh = [r[6] for r in cr_items_lh]
+    dest_lh = [r[7] for r in cr_items_lh]
+    high_lh = [1 if r[2] in high_offs else 0 for r in cr_items_lh]
+
+    tertile_specs = [
+        ("unadjusted", False, False, False),
+        ("structure_adjusted", False, True, False),
+        ("climate_1km_adjusted", False, False, True),
+        ("structure_and_climate_adjusted", False, True, True),
+        ("region_fe_adjusted", True, False, False),
+        ("region_structure_climate_adjusted", True, True, True),
+    ]
+    tertile_results: dict[str, Any] = {}
+    for key, ir, ist, icl in tertile_specs:
+        cov_mat = (
+            np.array([feat_vec(r[1], r[4], r[5], r[0], ir, ist, icl) for r in cr_items_lh], dtype=np.float64)
+            if (ir or ist or icl)
+            else np.empty((len(cr_items_lh), 0), dtype=np.float64)
+        )
+        tertile_results[key] = standardized_markov_tertile_years(init_lh, dest_lh, high_lh, cov_mat, l2=1.0)
+
+    cov_full = np.array([feat_vec(r[1], r[4], r[5], r[0], True, True, True) for r in cr_items_lh], dtype=np.float64)
+    lh_bridges = sorted({r[0] for r in cr_items_lh})
+    b_to_idx = {b: i for i, b in enumerate(lh_bridges)}
+    row_b_idx = np.array([b_to_idx[r[0]] for r in cr_items_lh], dtype=np.int64)
+    rng = np.random.default_rng(0)
+    boot_lo, boot_hi, boot_diff, boot_ratio = [], [], [], []
+    for _ in range(500):
+        drawn_b = rng.integers(0, len(lh_bridges), size=len(lh_bridges))
+        b_mult = np.bincount(drawn_b, minlength=len(lh_bridges)).astype(np.float64)
+        rb = standardized_markov_tertile_years(
+            init_lh, dest_lh, high_lh, cov_full, l2=1.0, row_weights=b_mult[row_b_idx]
+        )
+        boot_lo.append(rb["low_carryover"])
+        boot_hi.append(rb["high_carryover"])
+        boot_diff.append(rb["diff_years"])
+        boot_ratio.append(rb["ratio_high_over_low"])
+    tertile_results["region_structure_climate_adjusted"]["bridge_bootstrap_500"] = {
+        "low_95ci": [round(float(np.quantile(boot_lo, 0.025)), 2), round(float(np.quantile(boot_lo, 0.975)), 2)],
+        "high_95ci": [round(float(np.quantile(boot_hi, 0.025)), 2), round(float(np.quantile(boot_hi, 0.975)), 2)],
+        "diff_years_95ci": [round(float(np.quantile(boot_diff, 0.025)), 2), round(float(np.quantile(boot_diff, 0.975)), 2)],
+        "ratio_95ci": [round(float(np.quantile(boot_ratio, 0.025)), 3), round(float(np.quantile(boot_ratio, 0.975)), 3)],
+        "p_one_sided_high_le_low": round(float(np.mean(np.array(boot_diff) <= 0.0)), 4),
+    }
+
+    def _fit_continuous_pi_markov(inc_reg: bool, inc_str: bool, inc_cli: bool, pi_lo: float = 0.2265, pi_hi: float = 0.7371) -> dict[str, float]:
+        models_p = {0: np.zeros((2, 3)), 1: np.zeros((2, 3))}
+        for g0_state in ("b", "c"):
+            sub = [r for r in cr_items_41 if r[6] == g0_state]
+            X_cov = (
+                np.array([feat_vec(r[1], r[4], r[5], r[0], inc_reg, inc_str, inc_cli) for r in sub], dtype=np.float64)
+                if (inc_reg or inc_str or inc_cli)
+                else np.empty((len(sub), 0), dtype=np.float64)
+            )
+            if X_cov.shape[1] > 0:
+                sd = np.std(X_cov, axis=0)
+                sd[sd == 0] = 1.0
+                X_cov = (X_cov - np.mean(X_cov, axis=0)) / sd
+            P = np.array([[r[3]] for r in sub], dtype=np.float64)
+            X = np.hstack([P, X_cov]) if X_cov.shape[1] > 0 else P
+            if g0_state == "b":
+                ym = {"b": 0, "c": 1, "de": 2}
+                W = _fit_mn(X, np.array([ym[r[7]] for r in sub]), 3, l2=1.0)
+                for idx_p, p_val in ((0, pi_lo), (1, pi_hi)):
+                    Xh = X.copy()
+                    Xh[:, 0] = p_val
+                    models_p[idx_p][0, :] = _pred_mn(Xh, W).mean(axis=0)
+            else:
+                ym = {"c": 0, "de": 1}
+                W = _fit_mn(X, np.array([ym[r[7]] for r in sub]), 2, l2=1.0)
+                for idx_p, p_val in ((0, pi_lo), (1, pi_hi)):
+                    Xh = X.copy()
+                    Xh[:, 0] = p_val
+                    pr = _pred_mn(Xh, W).mean(axis=0)
+                    models_p[idx_p][1, 1] = pr[0]
+                    models_p[idx_p][1, 2] = pr[1]
+        yrs_lo = float(np.linalg.inv(np.eye(2) - models_p[0][:, :2]).sum(axis=1)[0] * 5.0)
+        yrs_hi = float(np.linalg.inv(np.eye(2) - models_p[1][:, :2]).sum(axis=1)[0] * 5.0)
+        return {"low_pi_years": round(yrs_lo, 2), "high_pi_years": round(yrs_hi, 2), "ratio": round(yrs_hi / yrs_lo, 3)}
+
+    cont_results = {
+        key: _fit_continuous_pi_markov(ir, ist, icl)
+        for key, ir, ist, icl in (
+            ("unadjusted", False, False, False),
+            ("structure_and_climate_adjusted", False, True, True),
+            ("region_structure_climate_adjusted", True, True, True),
+        )
+    }
+
+    wr_low, wr_high = set(), set()
+    by_reg_off: dict[str, list[tuple[float, str]]] = defaultdict(list)
+    for aoff, pi_v in nat_off_pis.items():
+        by_reg_off[aoff.split("|")[0]].append((pi_v, aoff))
+    for _reg, lst in by_reg_off.items():
+        if len(lst) >= 2:
+            lst.sort()
+            mid = len(lst) // 2
+            wr_low.update(ao for _, ao in lst[:mid])
+            wr_high.update(ao for _, ao in lst[-mid:])
+    wr_low_tr = [(g0, g1) for _, _, aoff, _, _, _, cr in fetched if aoff in wr_low for _, g0, g1 in cr]
+    wr_high_tr = [(g0, g1) for _, _, aoff, _, _, _, cr in fetched if aoff in wr_high for _, g0, g1 in cr]
+    wr_lo_y = markov_sojourn_years(wr_low_tr, ("b", "c"))["mean_years_to_severe_from_each_state"]["b"]
+    wr_hi_y = markov_sojourn_years(wr_high_tr, ("b", "c"))["mean_years_to_severe_from_each_state"]["b"]
+
+    all_w_items = [
+        (fid, area, aoff, nat_off_pis[aoff], dt, mc, g0, bs, w)
+        for fid, area, aoff, bs, _, w_rows, _ in fetched
+        if aoff in nat_off_pis
+        for dt, mc, g0, w in w_rows
+    ]
+    top_dt = [d for d, _ in Counter(r[4] for r in all_w_items).most_common(12)]
+    top_mc_all = [m for m, _ in Counter(r[5] for r in all_w_items).most_common(12)]
+    yw = np.array([r[8] for r in all_w_items], dtype=np.int64)
+    Xw_np = np.asarray(
+        [
+            [1.0 if area == a else 0.0 for a in all_areas[:-1]]
+            + [1.0 if dt == d else 0.0 for d in top_dt]
+            + [1.0 if g0 == g else 0.0 for g in ("c", "d")]
+            + [1.0 if mc == m else 0.0 for m in top_mc_all]
+            + [bs["log_elements"], bs["log_spans"], bs["steel_share"], bs["crack_share"], bs["init_cde_share"]]
+            + get_clim(fid, area)
+            for fid, area, _aoff, _pi_o, dt, mc, g0, bs, _w in all_w_items
+        ],
+        dtype=np.float64,
+    )
+    sd_w = np.std(Xw_np, axis=0)
+    sd_w[sd_w == 0] = 1.0
+    Xw_np = (Xw_np - np.mean(Xw_np, axis=0)) / sd_w
+    W_base = _fit_mn(Xw_np, 1 - yw, 2, l2=1.0)
+    p_hat = _pred_mn(Xw_np, W_base)[:, 0]
+    off_obs: dict[str, list[float]] = defaultdict(list)
+    off_exp: dict[str, list[float]] = defaultdict(list)
+    for (_fid, _area, aoff, *_), y_i, p_i in zip(all_w_items, yw, p_hat):
+        off_obs[aoff].append(float(y_i))
+        off_exp[aoff].append(float(p_i))
+    offs41 = sorted(nat_off_pis)
+    pis41 = [nat_off_pis[o] for o in offs41]
+    oe_diff = [float(np.mean(off_obs[o]) - np.mean(off_exp[o])) for o in offs41]
+    oe_ratio = [float((np.sum(off_obs[o]) + 0.5) / (np.sum(off_exp[o]) + 0.5)) for o in offs41]
+    sp_diff = spearmanr(pis41, oe_diff)
+    sp_rat = spearmanr(pis41, oe_ratio)
+
+    return {
+        "bridges_scored": len(fetched),
+        "climate_1km_matched_bridges": n_clim_ok,
+        "offices_41_cracking_transitions": len(cr_items_41),
+        "tertiles_26_offices_cracking_transitions": len(cr_items_lh),
+        "tertile_standardized_markov_years_b_to_de": tertile_results,
+        "continuous_41office_standardized_markov_years_b_to_de": cont_results,
+        "within_region_balanced_split_markov_years_b_to_de": {
+            "low_offices": len(wr_low),
+            "high_offices": len(wr_high),
+            "low_carryover_years": round(wr_lo_y, 2),
+            "high_carryover_years": round(wr_hi_y, 2),
+            "ratio_high_over_low": round(wr_hi_y / wr_lo_y, 3),
+        },
+        "all_defect_41office_covariate_adjusted_worsening": {
+            "keys": len(all_w_items),
+            "spearman_pi_vs_obs_minus_exp": round(float(sp_diff.statistic), 4),
+            "p_obs_minus_exp": round(float(sp_diff.pvalue), 4),
+            "spearman_pi_vs_obs_over_exp": round(float(sp_rat.statistic), 4),
+            "p_obs_over_exp": round(float(sp_rat.pvalue), 4),
         },
     }
 
@@ -2593,15 +2947,184 @@ def analyse_national_office_cross_year_persistence(
     }
 
 
+def build_office_pair_selection_cross_year(repo_root: Path) -> dict[str, Any]:
+    """Build anonymized office-level pre-existing defect (prior grades b, c, d) and previous-photo
+    print/pair counts across FY2024 national registry reports (1,273 bridges) and FY2025 confirmation
+    reports (2,354 separate bridges), harmonized by the cover-page maintenance-office line."""
+    import hashlib
+    import urllib.parse
+
+    import pymupdf
+
+    from alg.core.inspection_record.taxonomy import spec_for
+    from cgm_ml.datasets import xroad_confirm, xroad_pairs
+    from cgm_ml.datasets.inspection_pairs import change
+
+    region_en = {
+        "北海道": "Hokkaido",
+        "東北": "Tohoku",
+        "北陸": "Hokuriku",
+        "中部": "Chubu",
+        "近畿": "Kinki",
+        "中国": "Chugoku",
+        "四国": "Shikoku",
+        "九州": "Kyushu",
+        "沖縄": "Okinawa",
+    }
+    groups = {CORROSION: "corrosion", CRACKING: "cracking"}
+
+    def _norm(text: object) -> str:
+        return "".join(unicodedata.normalize("NFKC", str(text or "")).split())
+
+    def _pdf_office_line(path: Path) -> str | None:
+        if not path.is_file():
+            return None
+        with pymupdf.open(path) as doc:
+            lines = doc[0].get_text().splitlines() if len(doc) else []
+        for line in lines:
+            t = _norm(line)
+            if t.endswith("事務所") and len(t) > len("事務所"):
+                return t
+        return None
+
+    offices24_raw = json.loads((repo_root / "data/xroad/registry/offices.json").read_text(encoding="utf-8"))
+    pdf24_dir = repo_root / "data/xroad/cache/pdf/2024"
+    places24: dict[str, dict[str, str]] = {}
+    for fid, info in offices24_raw.items():
+        qfid = urllib.parse.quote(fid, safe="")
+        p_off = _pdf_office_line(pdf24_dir / f"{qfid}.pdf")
+        places24[fid] = {"area": info["area"], "office": p_off if p_off is not None else _norm(info.get("office"))}
+
+    places25_raw = json.loads((repo_root / "data/xroad/photos/confirm2025/places.json").read_text(encoding="utf-8"))
+    places25 = {fid: {"area": info["area"], "office": _norm(info.get("office"))} for fid, info in places25_raw.items()}
+
+    def _collect(blocks_path: Path, places: dict[str, dict[str, str]], window: Any) -> tuple[Any, Any]:
+        blocks = read_jsonl_gz(blocks_path)
+        orig_win = xroad_pairs.WINDOW
+        if window is not None:
+            xroad_pairs.WINDOW = window
+        try:
+            per_image, bridges = xroad_pairs.image_counts(blocks)
+            current: dict[Any, list[dict[str, Any]]] = defaultdict(list)
+            previous: dict[Any, list[dict[str, Any]]] = defaultdict(list)
+            for b in blocks:
+                (previous if b.get("previous_no") is not None else current)[xroad_pairs.damage_key(b)].append(b)
+            acc: dict[Any, Any] = defaultdict(
+                lambda: defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: [0, 0, 0])))
+            )
+            b_set: dict[tuple[str, str], set[str]] = defaultdict(set)
+            for key, blocks_of in current.items():
+                records = [b for b in blocks_of if not xroad_pairs.record_reasons(b)]
+                if not records:
+                    continue
+                damage_type = xroad_pairs.damage_type_of(records[0])
+                if damage_type is None or spec_for(damage_type) is None:
+                    continue
+                g1s = {str(b.get("grade", "")).lower() for b in records}
+                g0s = {str(b.get("previous_grade", "")).lower() for b in records}
+                if len(g1s) != 1 or len(g0s) != 1:
+                    continue
+                g1, g0 = next(iter(g1s)), next(iter(g0s))
+                if g1 not in DEGREES or g0 not in DEGREES or g0 not in ("b", "c", "d"):
+                    continue
+                printed = bool(previous[key])
+                prev_images = {b["image_sha256"] for b in previous[key] if b.get("image_sha256")}
+                cur_images = {b["image_sha256"] for b in records if b.get("image_sha256")}
+                photos = [
+                    b for b in records
+                    if xroad_pairs.unusable(b, per_image, bridges) is None and b["image_sha256"] not in prev_images
+                ]
+                prev = [
+                    b for b in previous[key]
+                    if xroad_pairs.unusable(b, per_image, bridges) is None and b["image_sha256"] not in cur_images
+                ]
+                paired = bool(printed and photos and prev)
+                pl = places.get(key[0]) or {}
+                reg_en = region_en[str(pl.get("area"))]
+                okey = (reg_en, str(pl.get("office") or "UNKNOWN"))
+                b_set[okey].add(key[0])
+                chg = change(damage_type, g0, g1)
+                for dt_grp in ("all", groups.get(damage_type)):
+                    if dt_grp is not None:
+                        cell = acc[okey][dt_grp][chg][g0]
+                        cell[0] += 1
+                        cell[1] += int(printed)
+                        cell[2] += int(paired)
+            return acc, b_set
+        finally:
+            xroad_pairs.WINDOW = orig_win
+
+    acc24, b24 = _collect(repo_root / "data/xroad/photos/registry/blocks.jsonl.gz", places24, None)
+    acc25, b25 = _collect(repo_root / "data/xroad/photos/confirm2025/blocks.jsonl.gz", places25, xroad_confirm.WINDOW)
+
+    def _pack(dmap: dict[str, Any]) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        for dt in ("all", "corrosion", "cracking"):
+            if dt not in dmap:
+                continue
+            dt_out: dict[str, Any] = {}
+            for chg in ("worse", "same", "better"):
+                if chg not in dmap[dt]:
+                    continue
+                chg_out = {
+                    g: {"damages": dmap[dt][chg][g][0], "printed": dmap[dt][chg][g][1], "paired": dmap[dt][chg][g][2]}
+                    for g in ("b", "c", "d")
+                    if g in dmap[dt][chg] and dmap[dt][chg][g][0] > 0
+                }
+                if chg_out:
+                    dt_out[chg] = chg_out
+            if dt_out:
+                out[dt] = dt_out
+        return out
+
+    entries = []
+    for reg_en, off in sorted(set(acc24) | set(acc25)):
+        oid = hashlib.sha256(f"cgm-national-office-pdfline-v1|{reg_en}|{off}".encode("utf-8")).hexdigest()[:12]
+        entries.append(
+            {
+                "office_id": oid,
+                "region": reg_en,
+                "fy2024_bridges_bcd": len(b24.get((reg_en, off), ())),
+                "fy2025_bridges_bcd": len(b25.get((reg_en, off), ())),
+                "fy2024": _pack(acc24.get((reg_en, off), {})),
+                "fy2025": _pack(acc25.get((reg_en, off), {})),
+            }
+        )
+    entries.sort(key=lambda x: x["office_id"])
+    return {
+        "description": (
+            "Anonymized office-level pre-existing defect (prior grades b, c, d) counts and previous-photograph "
+            "print/pair counts across FY2024 national registry reports (1,273 bridges) and FY2025 out-of-sample "
+            "national reports (2,354 separate bridges, zero bridge overlap), using the harmonized cover-page "
+            "maintenance-office line across all nine regional jurisdictions including Hokkaido. Office identifiers "
+            "are salted SHA-256 digests; no office or bridge name appears."
+        ),
+        "offices_fy2024": sum(1 for e in entries if e["fy2024_bridges_bcd"] > 0),
+        "offices_fy2025": sum(1 for e in entries if e["fy2025_bridges_bcd"] > 0),
+        "offices_in_both_years": sum(
+            1 for e in entries if e["fy2024_bridges_bcd"] > 0 and e["fy2025_bridges_bcd"] > 0
+        ),
+        "offices": entries,
+    }
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--repo-root", type=Path, default=Path(".."))
     parser.add_argument("--n-boot", type=int, default=1000)
     parser.add_argument("--only-batch", action="store_true", help="update only section 2 in --out")
     parser.add_argument("--only-cross-year", action="store_true", help="update only cross-year persistence in --out")
+    parser.add_argument("--build-office-cross-year", action="store_true", help="rebuild office_pair_selection_cross_year.json when raw blocks exist")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     R = args.repo_root.resolve()
+
+    if args.build_office_cross_year:
+        off_cy_p = R / "docs/research/measurements/national_s1_confirm/office_pair_selection_cross_year.json"
+        off_doc = build_office_pair_selection_cross_year(R)
+        off_cy_p.parent.mkdir(parents=True, exist_ok=True)
+        off_cy_p.write_text(json.dumps(off_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"wrote {off_cy_p}")
 
     if args.only_cross_year and args.out.exists():
         report = json.loads(args.out.read_text(encoding="utf-8"))

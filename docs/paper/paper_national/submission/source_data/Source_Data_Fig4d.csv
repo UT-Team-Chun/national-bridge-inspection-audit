@@ -1,12 +1,12 @@
 "Source Data, Fig. 4d"
-Panel,"AUROC of recorded worsening of corrosion against damages unchanged at the same previous grade in the same region, under three scores (Fine-tuned rater (internal key E7))"
+Panel,"AUROC of recorded worsening of corrosion against damages unchanged at the same previous grade in the same region, under three scores (Fine-tuned rater)"
 Units,"AUROC (dimensionless, 0 to 1)"
 n,recorded corrosion worsenings (column 'Recorded worsenings') among the scored damage pairs
 Generating script,docs/paper/paper_national/scripts/fig_scoring.py
 Input files,docs/research/measurements/p1_audit/answer_scoring_half_b.json; docs/research/measurements/chubu/answer_scoring.json; docs/research/measurements/national_s1/answer_scoring.json; docs/research/measurements/national_s1_confirm/answer_scoring.json
 Privacy,"Aggregated values only; no bridge, office or organization names, bridge IDs, coordinates, photo file names, rater names or host names."
 Note,"95% intervals from 2,000 bootstraps over site units within regions."
-Note,"Markers: registered score, open circle; coating answers left out, open square; corrosion answers only, filled diamond."
+Note,"Markers: merged family score, open circle; coating answers left out, open square; corrosion answers only, filled diamond."
 
 Cohort,Score,Recorded worsenings,Scored damage pairs,AUROC estimate,95% CI low,95% CI high
 Kanto,Merged family score,134,726,0.6266868927756247,0.5698546053052235,0.6816671945922602
